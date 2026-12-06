@@ -264,7 +264,7 @@ code{font-family:var(--f-mono)}
     <label for="bpmr" class="note">ความเร็ว <span id="bpmr-v">60</span> BPM (40–200)</label>
     <input type="range" id="bpmr" min="40" max="200" step="1" value="60">
     <div class="row">
-      <button class="btn" id="subbtn" aria-pressed="false">เขบ็ต 1 ชั้น: ปิด</button>
+      <button class="btn" id="subbtn" aria-pressed="false">แบ่งจังหวะ: ปิด</button>
       <button class="btn ghost" data-set="60">60</button>
       <button class="btn ghost" data-set="70">70</button>
       <button class="btn ghost" data-set="80">80</button>
@@ -498,7 +498,22 @@ E|-----------------5-5-5-5-5-5-5-5-----------------3-3-3-3-3-3-3-3-|`}],
 D|-----2-4-2-------|
 A|---4-------4-2-4-|
 E|-2---------------|`}],
-  how:['โน้ต: F# C# E F# E C# B C# (8 โน้ต = 1 ห้อง)','เล่นโน้ตสั้นและหยุดเสียงให้คม ใช้เทคนิคจากบทที่ 7','ฝึกที่ 60 ก่อน เพลงจริงเร็วประมาณ 117 BPM']}
+  how:['โน้ต: F# C# E F# E C# B C# (8 โน้ต = 1 ห้อง)','เล่นโน้ตสั้นและหยุดเสียงให้คม ใช้เทคนิคจากบทที่ 7','ฝึกที่ 60 ก่อน เพลงจริงเร็วประมาณ 117 BPM']},
+
+ {id:"l14-16th",code:"14.1",name:"เขบ็ต 2 ชั้นบนสายเปล่า",en:"16th notes",min:5,bpm:50,sub:4,goal:"ดีด 4 โน้ตต่อ 1 คลิก ให้ทุกตัวดังเท่ากันและห่างเท่ากัน",rh:"มือขวา: <b>ชี้ – กลาง – ชี้ – กลาง</b> สลับตลอด ไม่เริ่มใหม่ทุกคลิก",dia:[{"cap": "ใช้สายเปล่า E และ A มือซ้ายพักไว้ ตั้งใจที่มือขวาอย่างเดียว", "from": 0, "to": 3, "dots": [{"s": "E", "f": 0, "fi": 0}, {"s": "A", "f": 0, "fi": 0}]}],tabs:[{"l": "ห้องละ 16 โน้ต: สาย E 1 ห้อง แล้วสาย A 1 ห้อง", "t": "   1 e & a 2 e & a 3 e & a 4 e & a \nE|-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-|\nA|-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-|"}],how:["ตั้งเมโทรนอมโหมดเขบ็ต 2 ชั้น จะได้ยินคลิกเบา 3 ตัวระหว่างคลิกหลัก", "นับออกเสียง \"หนึ่ง-อี-แอนด์-อะ\" แล้วดีดทุกพยางค์", "ถ้ายังไม่ทัน ลดเหลือ 40 BPM ความสม่ำเสมอสำคัญกว่าความเร็ว"]},
+ {id:"l14-gallop",code:"14.2",name:"จังหวะควบม้า (1 – & a)",en:"Gallop rhythm",min:6,bpm:50,sub:4,goal:"เล่นกรูฟ 16th ที่ใช้ในเพลงร็อกและป๊อปจังหวะเร็ว",rh:"มือขวา: <b>ชี้</b> ตรงคลิก · <b>กลาง – ชี้</b> ตรง \"แอนด์-อะ\"",dia:[{"cap": "G = E3 และ C = A3 ใช้นิ้วนางทั้งคู่ (นิ้วชี้อยู่เฟร็ต 1)", "from": 0, "to": 4, "dots": [{"s": "E", "f": 3, "fi": 3}, {"s": "A", "f": 3, "fi": 3}]}],tabs:[{"t": "   1 e & a 2 e & a 3 e & a 4 e & a 1 e & a 2 e & a 3 e & a 4 e & a\nA|---------------------------------3---3-3-3---3-3-3---3-3-3---3-3-|\nE|-3---3-3-3---3-3-3---3-3-3---3-3---------------------------------|"}],how:["แต่ละคลิกเล่น 3 ตัว: ตรงคลิก, \"แอนด์\" และ \"อะ\" เว้นตัว \"อี\" ไว้", "พูดตาม \"ตึ๊ก — ตะกะ\" ก่อนจับเบส", "ห้องแรก G (สาย E) ห้องที่สอง C (สาย A) แล้ววนซ้ำ"]},
+ {id:"l15-kick",code:"15.1",name:"เล่นตามกระเดื่องร็อก",en:"Lock with the kick",min:6,bpm:70,sub:2,goal:"ดีดเฉพาะตอนที่กลองกระเดื่องเหยียบ ให้เบสกับกลองเป็นเสียงเดียวกัน",dia:[{"cap": "G = E3 และ C = A3 นิ้วนางทั้งคู่", "from": 0, "to": 4, "dots": [{"s": "E", "f": 3, "fi": 3}, {"s": "A", "f": 3, "fi": 3}]}],tabs:[{"t": "   1 & 2 & 3 & 4 & 1 & 2 & 3 & 4 & \nA|-----------------3-------3-3-----|\nE|-3-------3-3---------------------|"}],how:["กระเดื่องร็อกพื้นฐาน: ตรง 1, ตรง 3 และ \"แอนด์\" หลัง 3 · สแนร์ตรง 2 และ 4", "ก่อนเล่น พูดตามกลอง \"ตุ้ม แต้ก ตุ้ม-ตุ้ม แต้ก\"", "ช่องที่ว่างให้หยุดเสียง (บทที่ 7) ให้เงียบชัด ๆ", "เปิดเพลงร็อกที่ชอบ ฟังแค่กระเดื่องแล้วดีดตาม"]},
+ {id:"l15-pop",code:"15.2",name:"กระเดื่องเพลงป๊อป",en:"Pop kick pattern",min:6,bpm:70,sub:2,goal:"เล่นจังหวะที่มาก่อนคลิก (ตรง \"แอนด์\") ให้ตรงกับกระเดื่อง",dia:[{"cap": "C = A3 และ G = E3 นิ้วนางทั้งคู่", "from": 0, "to": 4, "dots": [{"s": "A", "f": 3, "fi": 3}, {"s": "E", "f": 3, "fi": 3}]}],tabs:[{"t": "   1 & 2 & 3 & 4 & 1 & 2 & 3 & 4 & \nA|-3-----3-3-----------------------|\nE|-----------------3-----3-3-------|"}],how:["กระเดื่องป๊อป: ตรง 1, \"แอนด์\" หลัง 2 และตรง 3", "พูดตามกลอง \"ตุ้ม แต้ก-ตุ้ม ตุ้ม แต้ก\"", "โน้ตตรง \"แอนด์\" ให้ดีดตอนเท้ายกขึ้น (เหมือนบทที่ 5)", "ฟังเพลงป๊อปไทยแทบทุกเพลง จะได้ยินกระเดื่องแบบนี้"]},
+ {id:"l16-dead",code:"16.1",name:"Dead note (x)",en:"Dead notes",min:5,bpm:60,sub:2,goal:"ทำเสียง \"ตึ\" ไม่มีโน้ตสลับกับโน้ตจริง ให้ไลน์มีเสียงกลองในตัว",dia:[{"cap": "กด E3 ด้วยนิ้วนาง ตอนเล่น x ให้ผ่อนแรงจนแค่แตะสาย", "from": 0, "to": 4, "dots": [{"s": "E", "f": 3, "fi": 3}, {"s": "A", "f": 3, "fi": 3}]}],tabs:[{"t": "   1 & 2 & 3 & 4 & 1 & 2 & 3 & 4 & \nA|-----------------3-x-3-x-3-x-3-x-|\nE|-3-x-3-x-3-x-3-x-----------------|"}],how:["x = ปล่อยแรงกดนิ้วซ้าย ให้แค่แตะสาย (ไม่กดถึงเฟร็ต) แล้วดีดตามปกติ", "อย่ายกนิ้วออกจากสาย ไม่งั้นจะได้เสียงสายเปล่าแทน", "x ต้องดังพอ ๆ กับโน้ตจริง ให้เป็นเสียงกลองในมือเบส"]},
+ {id:"l16-ghost",code:"16.2",name:"Ghost note ในกรูฟฟังก์",en:"Ghost notes",min:6,bpm:50,sub:4,goal:"ใส่โน้ตเบา ๆ แทรกในเขบ็ต 2 ชั้น ให้กรูฟลื่นและมีชีวิต",dia:[{"cap": "D = A5 และ A = E5 ใช้นิ้วชี้ (ตำแหน่งเฟร็ต 5)", "from": 4, "to": 7, "dots": [{"s": "A", "f": 5, "fi": 1}, {"s": "E", "f": 5, "fi": 1}]}],tabs:[{"t": "   1 e & a 2 e & a 3 e & a 4 e & a 1 e & a 2 e & a 3 e & a 4 e & a \nA|-5---x-5-5---x-5-5---x-5-5---x-5---------------------------------|\nE|---------------------------------5---x-5-5---x-5-5---x-5-5---x-5-|"}],how:["แต่ละคลิก: โน้ตจริงตรงคลิก – เว้น \"อี\" – ghost ตรง \"แอนด์\" – โน้ตจริงตรง \"อะ\"", "ghost (x) ให้ดีดเบากว่าโน้ตจริงชัด ๆ ได้ยินแค่แผ่ว ๆ", "ใช้เทคนิค dead note จาก 16.1 แต่ดีดเบาลง"]},
+ {id:"l17-appr",code:"17.1",name:"โน้ตนำทาง",en:"Chromatic approach",min:6,bpm:70,goal:"ใช้โน้ตตัวสุดท้ายของห้องพาเข้าคอร์ดถัดไป ให้ไลน์เบสเชื่อมกัน",dia:[{"cap": "ตำแหน่งเฟร็ต 1: ตัวต้นสีปกติ ตัวนำทางคือโน้ตที่ต่ำกว่าคอร์ดถัดไป 1 เฟร็ต", "from": 0, "to": 4, "dots": [{"s": "A", "f": 3, "fi": 3, "l": "C"}, {"s": "E", "f": 0, "fi": 0, "l": "E"}, {"s": "E", "f": 1, "fi": 1, "l": "F"}, {"s": "E", "f": 2, "fi": 2, "l": "F#"}, {"s": "E", "f": 3, "fi": 3, "l": "G"}, {"s": "A", "f": 2, "fi": 2, "l": "B"}]}],tabs:[{"t": "   C       F       G       C\nA|-3-3-3-----------------2-3-------|\nE|-------0-1-1-1-2-3-3-3-----------|"}],how:["3 ตัวแรกเล่นตัวต้นของคอร์ด ตัวที่ 4 เล่นโน้ตที่<b>ต่ำกว่าคอร์ดถัดไป 1 เฟร็ต</b>", "C → F ใช้ E (สายเปล่า E) · F → G ใช้ F# (E2) · G → C ใช้ B (A2)", "โน้ตนำทางทำให้คนฟังรู้ล่วงหน้าว่าคอร์ดกำลังจะเปลี่ยน"]},
+ {id:"l17-walk",code:"17.2",name:"Walking bass แรก",en:"Walking bass",min:6,bpm:60,goal:"เดินไลน์ 4 โน้ตต่อห้องแบบแจ๊ส/บลูส์ ด้วยสูตร 1 – 3 – 5 – นำทาง",dia:[{"cap": "ตำแหน่งเฟร็ต 4: นิ้วชี้เฟร็ต 4 นิ้วกลาง 5 นิ้วก้อย 7 ไม่ต้องย้ายมือ", "from": 3, "to": 8, "dots": [{"s": "E", "f": 5, "fi": 2, "l": "A"}, {"s": "A", "f": 4, "fi": 1, "l": "C#"}, {"s": "A", "f": 7, "fi": 4, "l": "E"}, {"s": "A", "f": 5, "fi": 2, "l": "D"}, {"s": "D", "f": 4, "fi": 1, "l": "F#"}, {"s": "D", "f": 7, "fi": 4, "l": "A"}, {"s": "E", "f": 4, "fi": 1, "l": "G#"}]}],tabs:[{"t": "   A       D       A       D\nD|-----------4-7-------------4-7---|\nA|---4-7-4-5---------4-7-4-5-------|\nE|-5-------------4-5-------------4-|"}],how:["คอร์ด A: A – C# – E แล้ว C# นำเข้า D", "คอร์ด D: D – F# – A แล้ว G# นำกลับเข้า A", "ทุกโน้ตยาวเต็มคลิก ดีดเท่ากันทุกตัว ไม่ต้องหยุดเสียง"]},
+ {id:"l18-chart",code:"18.1",name:"อ่านชาร์ตคอร์ด",en:"Reading chord charts",min:6,bpm:70,goal:"อ่านชาร์ตแบบที่วงดนตรีใช้จริง แล้วเล่นตัวต้นได้ไม่หลงห้อง",dia:[{"cap": "ตัวต้นทั้ง 4 คอร์ดอยู่ในตำแหน่งเฟร็ต 1–5", "from": 0, "to": 5, "dots": [{"s": "E", "f": 3, "fi": 3, "l": "G"}, {"s": "E", "f": 0, "fi": 0, "l": "E"}, {"s": "A", "f": 3, "fi": 3, "l": "C"}, {"s": "A", "f": 5, "fi": 4, "l": "D"}]}],tabs:[{"l": "ชาร์ต (1 ช่อง = 1 ห้อง = 4 คลิก)", "t": "Intro  | G    | C    | G    | D    |\nVerse  | G    | Em   | C    | D    |  x2\nChorus | C    | D    | G    | Em   |\n       | C    | D    | G    | G    |"}, {"l": "ตัวต้นที่ใช้: G, Em, C, D", "t": "   G   Em  C   D\nA|---------3---5---|\nE|-3---0-----------|"}],how:["อ่านทีละช่อง: 1 ช่องคือ 1 ห้อง เล่นตัวต้นคอร์ดนั้น 4 ครั้งตามคลิก", "\"x2\" คือเล่นแถวนั้นซ้ำ 2 รอบ", "นับห้องออกเสียง \"หนึ่ง-2-3-4, สอง-2-3-4\" จะรู้ตลอดว่าอยู่ห้องไหน", "เล่นตั้งแต่ Intro จนจบ Chorus โดยไม่หยุด"]},
+ {id:"l18-form",code:"18.2",name:"โครงเพลงและ fill ก่อนเข้าฮุก",en:"Song form & fills",min:8,bpm:70,sub:2,goal:"เล่นเพลงครบทุกท่อน รู้ว่าอยู่ท่อนไหน และส่งเข้าฮุกด้วย fill",dia:[{"cap": "Fill: D (A5) – C# (A4) แล้วลงที่ C (A3) พอดีห้องแรกของฮุก", "from": 2, "to": 6, "dots": [{"s": "A", "f": 5, "fi": 3, "l": "D"}, {"s": "A", "f": 4, "fi": 2, "l": "C#"}, {"s": "A", "f": 3, "fi": 1, "l": "C"}]}],tabs:[{"l": "ใช้ชาร์ตจาก 18.1 ตามลำดับ Intro – Verse ×2 – Chorus – Verse ×2 – Chorus – จบที่ G", "t": "Intro  | G    | C    | G    | D    |\nVerse  | G    | Em   | C    | D    |  x2\nChorus | C    | D    | G    | Em   |\n       | C    | D    | G    | G    |"}, {"l": "Fill ห้องสุดท้ายของ Verse เข้า Chorus", "t": "   D               C\nA|-5---5---5---4---3-3-3-3-3-3-3-3-|"}],how:["Verse: ตัวต้นคลิกละ 1 ตัว เล่นเบา ๆ ให้เสียงร้องเด่น", "Chorus: เปลี่ยนเป็นเขบ็ต 1 ชั้น 2 ตัวต่อคลิก ดันพลังให้ท่อนฮุก", "ห้องสุดท้ายก่อนเข้าฮุก เล่น fill ตามแท็บ", "จบเพลง: ดีด G ตัวเดียวแล้วปล่อยเสียงยาว"]},
+ {id:"l19-move",code:"19.1",name:"รูปมือเดียว ทุกคีย์",en:"Moveable shapes",min:6,bpm:60,goal:"ย้ายรูปมือ ตัวต้น – 5 – octave ไปได้ทุกคอร์ด โดยไม่ต้องจำโน้ตใหม่",dia:[{"cap": "รูปมือ (ตัวอย่างคอร์ด G): 1 = ตัวต้น, 5 = ตัวที่ 5, 8 = octave", "from": 2, "to": 6, "dots": [{"s": "E", "f": 3, "fi": 1, "l": "1"}, {"s": "A", "f": 5, "fi": 3, "l": "5"}, {"s": "D", "f": 5, "fi": 4, "l": "8"}]}],tabs:[{"t": "   G       A       C       D\nG|---------------------5-------7---|\nD|-----5-------7-----5---5---7---7-|\nA|---5---5---7---7-3-------5-------|\nE|-3-------5-----------------------|"}],how:["รูปมือ L เดิมจากบท 10.2: ตัวต้น – 5 – octave – 5", "ตัวต้นสาย E: G = เฟร็ต 3, A = เฟร็ต 5 · ตัวต้นสาย A: C = เฟร็ต 3, D = เฟร็ต 5", "ย้ายทั้งมือตามตัวต้น รูปมือไม่เปลี่ยน", "ลองต่อเอง: F (E1), B♭ (A1), E (A7)"]},
+ {id:"l19-145",code:"19.2",name:"ระบบตัวเลข 1 – 4 – 5",en:"Number system",min:6,bpm:70,goal:"รู้คีย์เพลงตัวเดียว ก็หาคอร์ดหลักทั้ง 3 ตัวบนคอเบสได้ทันที",dia:[{"cap": "คีย์ G: 1 = G (E3), 4 = C (A3), 5 = D (A5)", "from": 2, "to": 6, "dots": [{"s": "E", "f": 3, "fi": 1, "l": "1"}, {"s": "A", "f": 3, "fi": 1, "l": "4"}, {"s": "A", "f": 5, "fi": 3, "l": "5"}]}],tabs:[{"l": "คีย์ G", "t": "   1 (G)   4 (C)   5 (D)   1 (G)\nA|---------3-3-3-3-5-5-5-5---------|\nE|-3-3-3-3-----------------3-3-3-3-|"}, {"l": "คีย์ A: รูปเดิม ย้ายขึ้น 2 เฟร็ต", "t": "   1 (A)   4 (D)   5 (E)   1 (A)\nA|---------5-5-5-5-7-7-7-7---------|\nE|-5-5-5-5-----------------5-5-5-5-|"}],how:["เพลงส่วนใหญ่ใช้คอร์ด 1 – 4 – 5 ของคีย์", "4 อยู่<b>เฟร็ตเดิม สายถัดขึ้นไป</b> · 5 อยู่<b>สายเดียวกับ 4 ขึ้นอีก 2 เฟร็ต</b>", "ลองคีย์ C เอง: A3 – D3 – D5 · คีย์ D: A5 – D5 – D7"]},
+ {id:"l20-ear",code:"20.1",name:"หาโน้ตด้วยหู",en:"Ear training",min:6,bpm:60,goal:"ฟังเสียงแล้วหาโน้ตนั้นบนคอเบสได้เอง",dia:[{"cap": "โน้ตบนสาย E (เฟร็ตที่มีจุดคือ 3, 5, 7)", "from": 0, "to": 8, "dots": [{"s": "E", "f": 0, "fi": 0, "l": "E"}, {"s": "E", "f": 1, "fi": 1, "l": "F"}, {"s": "E", "f": 3, "fi": 3, "l": "G"}, {"s": "E", "f": 5, "fi": 1, "l": "A"}, {"s": "E", "f": 7, "fi": 3, "l": "B"}, {"s": "E", "f": 8, "fi": 4, "l": "C"}]}],tabs:[{"l": "โน้ตบนสาย E", "t": "   E F G A B C\nE|-0-1-3-5-7-8-|"}],how:["จูนเบสก่อน (หน้าเตรียมตัว) แล้วกด <button class=\"btn ghost sm\" data-act=\"pluck\" data-f=\"41.2\">ฟัง E สายเปล่า</button> จำเสียงตั้งต้น", "กดโน้ตปริศนาทีละตัว แล้วไล่หาบนสาย E จนเสียงตรงกัน: <button class=\"btn ghost sm\" data-act=\"pluck\" data-f=\"49\">? 1</button> <button class=\"btn ghost sm\" data-act=\"pluck\" data-f=\"55\">? 2</button> <button class=\"btn ghost sm\" data-act=\"pluck\" data-f=\"43.65\">? 3</button> <button class=\"btn ghost sm\" data-act=\"pluck\" data-f=\"65.41\">? 4</button>", "ถ้าเสียงเราต่ำกว่า เลื่อนขึ้น 1 เฟร็ต ถ้าสูงกว่า เลื่อนลง", "<details><summary>ดูเฉลย</summary>? 1 = G (เฟร็ต 3) · ? 2 = A (เฟร็ต 5) · ? 3 = F (เฟร็ต 1) · ? 4 = C (เฟร็ต 8)</details>"]},
+ {id:"l20-song",code:"20.2",name:"แกะไลน์เบสเพลงที่ชอบ",en:"Transcribe a song",min:10,bpm:60,goal:"แกะเบสท่อนฮุก 4 ห้องของเพลงที่ชอบด้วยตัวเอง โดยไม่ดูแท็บ",dia:[{"cap": "โน้ตที่เจอบ่อยในตำแหน่งเฟร็ต 0–5 ของสาย E และ A", "from": 0, "to": 5, "dots": [{"s": "E", "f": 0, "fi": 0, "l": "E"}, {"s": "E", "f": 1, "fi": 1, "l": "F"}, {"s": "E", "f": 3, "fi": 3, "l": "G"}, {"s": "E", "f": 5, "fi": 4, "l": "A"}, {"s": "A", "f": 0, "fi": 0, "l": "A"}, {"s": "A", "f": 2, "fi": 2, "l": "B"}, {"s": "A", "f": 3, "fi": 3, "l": "C"}, {"s": "A", "f": 5, "fi": 4, "l": "D"}]}],tabs:[{"l": "แบบฟอร์มเปล่า: จดลงกระดาษแบบนี้", "t": "   ห้อง 1          ห้อง 2\nG|----------------|----------------|\nD|----------------|----------------|\nA|----------------|----------------|\nE|----------------|----------------|"}],how:["เลือกเพลงช้า ๆ ที่ได้ยินเบสชัด ฟังเฉพาะท่อนฮุก", "หาโน้ตแรก: ฮัมตามเบส แล้วไล่หาบนสาย E และ A แบบข้อ 20.1", "เบสมักเล่นตัวต้นของคอร์ด เปิดเว็บคอร์ดช่วยได้ แล้วใช้รูปมือจากบท 19", "จับจังหวะ: ดีดพร้อมกระเดื่องไหม (บท 15) เป็นตัวยาวหรือเขบ็ต (บท 14)", "จดแท็บของตัวเอง แล้วเล่นตามเพลงจริง ผิดตรงไหนแก้ตรงนั้น"]}
 ];
 /* fun break lessons: play a whole song along with the built-in player */
 const FUNHOW=['เปิดเล่นตามเพลงที่ความเร็ว 60% ก่อน ฟังเสียงเบสตัวอย่าง 1 รอบ','รอบต่อไปปิด "เสียงเบสตัวอย่าง" แล้วเล่นเองตามไฟที่ขึ้นบนคอเบส','ผิดไม่เป็นไร เล่นต่อไปเลย ไม่ต้องหยุด แค่สนุกกับมัน'];
@@ -529,7 +544,14 @@ const LESSONS=[
  {id:'F5',fun:5,name:'พักสมองกับ Zombie',ex:['f5-zombie']},
  {id:'L12',n:12,name:'บลูส์ 12 ห้อง',ex:['l12-boogie','l12-12bar']},
  {id:'F6',fun:6,name:'Hit the Road Jack',ex:['f6-jack']},
- {id:'L13',n:13,name:'เล่นเพลงจริง',ex:['l13-wowy','l13-bj']}
+ {id:'L13',n:13,name:'เล่นเพลงจริง',ex:['l13-wowy','l13-bj']},
+ {id:'L14',n:14,name:"เขบ็ต 2 ชั้นและกรูฟ",ex:["l14-16th", "l14-gallop"]},
+ {id:'L15',n:15,name:"เล่นคู่กับกลอง",ex:["l15-kick", "l15-pop"]},
+ {id:'L16',n:16,name:"Dead note และ Ghost note",ex:["l16-dead", "l16-ghost"]},
+ {id:'L17',n:17,name:"โน้ตนำทางและ Walking bass",ex:["l17-appr", "l17-walk"]},
+ {id:'L18',n:18,name:"อ่านชาร์ตและโครงเพลง",ex:["l18-chart", "l18-form"]},
+ {id:'L19',n:19,name:"เปลี่ยนคีย์",ex:["l19-move", "l19-145"]},
+ {id:'L20',n:20,name:"แกะเพลงด้วยหู",ex:["l20-ear", "l20-song"]}
 ];
 const lname=L=>L.fun?'เล่นสนุก ★'+L.fun:'บทที่ '+L.n;
 /* memory tricks shown on exercise cards */
@@ -554,7 +576,21 @@ const TRICK={
  'l11-arp':'ไมเนอร์ = เมเจอร์ที่<b>ตัวที่ 3 ต่ำลง 1 เฟร็ต</b>',
  'l12-boogie':'ท่อง "<b>1 – 3 – 5 – 6 – ♭7</b>" ขึ้นแล้วลง เหมือนเดินขึ้นบันไดแล้วเดินกลับ',
  'l12-12bar':'12 ห้องบลูส์จำเป็นตัวเลข <b>4 – 2 – 2 – 1 – 1 – 1 – 1</b>: A×4, D×2, A×2, E, D, A, E',
- 'l13-bj':'8 โน้ตของ Billie Jean จำเป็น<b>รูปภูเขา</b>: ขึ้น 3 ตัว ลง 3 ตัว แล้วเด้งกลับ'
+ 'l13-bj':'8 โน้ตของ Billie Jean จำเป็น<b>รูปภูเขา</b>: ขึ้น 3 ตัว ลง 3 ตัว แล้วเด้งกลับ',
+ 'l14-16th':"เขบ็ต 2 ชั้นท่อง \"<b>หนึ่ง-อี-แอนด์-อะ</b>\" หรือ \"<b>ตะ-กะ-ตะ-กะ</b>\" ให้เท่ากันเหมือนเสียงฝนตก",
+ 'l14-gallop':"จังหวะควบม้า = \"<b>ตึ๊ก — ตะกะ</b>\" ยาว 1 สั้น 2 เหมือนเสียงกีบม้า",
+ 'l15-kick':"<b>เบสคือคู่หูของกระเดื่อง</b>: ได้ยิน \"ตุ้ม\" เมื่อไหร่ ดีดเมื่อนั้น",
+ 'l15-pop':"กระเดื่องตัวที่ 2 มา<b>ก่อนคลิก 3 ครึ่งจังหวะ</b> เหมือนกระโดดข้ามแอ่งน้ำ",
+ 'l16-dead':"x = \"<b>แตะ ไม่ใช่กด</b>\" นิ้วยังอยู่บนสาย แค่ไม่ออกแรง",
+ 'l16-ghost':"Ghost note เหมือน<b>กระซิบ</b> โน้ตจริงเหมือนพูด ให้ต่างกันชัด ๆ",
+ 'l17-appr':"โน้ตนำทาง = \"<b>ยืนรอหน้าประตู</b>\" ห่างคอร์ดถัดไปแค่ 1 เฟร็ต",
+ 'l17-walk':"Walking สูตร <b>1 – 3 – 5 – นำทาง</b> ขึ้นบันได 3 ขั้น แล้วก้าวไปบ้านหลังถัดไป",
+ 'l18-chart':"<b>1 ช่อง = 1 ห้อง = 4 คลิก</b> รอบแรกใช้นิ้วจิ้มตามช่องขณะฟัง",
+ 'l18-form':"โครงเพลงส่วนใหญ่: <b>Intro – Verse – Chorus – Verse – Chorus – จบ</b>",
+ 'l19-move':"รูปมือเหมือน<b>ตรายาง</b> ย้ายไปไหนก็ปั๊มรูปเดิม",
+ 'l19-145':"<b>4 = สายถัดไป เฟร็ตเดิม · 5 = จาก 4 ขึ้นอีก 2 เฟร็ต</b>",
+ 'l20-ear':"เสียงต่ำไป → <b>เลื่อนขึ้น</b> · สูงไป → <b>เลื่อนลง</b> ทีละ 1 เฟร็ต",
+ 'l20-song':"เริ่มจาก<b>โน้ตสุดท้ายของท่อนฮุก</b> มักเป็นตัวต้นของคีย์เพลง"
 };
 const BYID=Object.fromEntries(EX.map(e=>[e.id,e]));
 const LOF=Object.fromEntries(LESSONS.flatMap((L,i)=>L.ex.map(id=>[id,i])));
@@ -637,8 +673,8 @@ function unlockAudio(){const c=ac();
  if(c.state==='running'){['touchend','pointerup','keydown','click'].forEach(t=>document.removeEventListener(t,unlockAudio,true))}}
 ['touchend','pointerup','keydown','click'].forEach(t=>document.addEventListener(t,unlockAudio,true));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&M.ctx&&M.ctx.state!=='running'){try{M.ctx.resume()}catch(e){}}});
-function click(t,k){const c=M.ctx,o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.value=k===0?1760:k===1?880:660;const v=k===0?.32:k===1?.2:.09;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.05);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.06)}
-function sched(){const c=M.ctx;while(M.next<c.currentTime+.12){const n=4*M.sub,s=M.step%n,beat=Math.floor(s/M.sub),off=s%M.sub;click(M.next,off?2:beat===0?0:1);M.q.push({t:M.next,beat,off});M.next+=60/M.bpm/M.sub;M.step=(s+1)%n}}
+function click(t,k){const c=M.ctx,o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.value=k===0?1760:k===1?880:660;const v=k===0?.32:k===1?.2:k===2?.09:.045;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.05);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.06)}
+function sched(){const c=M.ctx;while(M.next<c.currentTime+.12){const n=4*M.sub,s=M.step%n,beat=Math.floor(s/M.sub),off=s%M.sub;click(M.next,off?(M.sub===4&&off!==2?3:2):beat===0?0:1);M.q.push({t:M.next,beat,off});M.next+=60/M.bpm/M.sub;M.step=(s+1)%n}}
 function drawM(){if(!M.on||!M.ctx)return;const now=M.ctx.currentTime;while(M.q.length&&M.q[0].t<=now){const e=M.q.shift();const L=document.querySelectorAll('#lights .lt'),A=document.querySelectorAll('#lights .and');if(!e.off){L.forEach((l,i)=>l.classList.toggle('on',i===e.beat));A.forEach(a=>a.classList.remove('on'))}else{A.forEach((a,i)=>a.classList.toggle('on',i===e.beat))}}}
 async function mStart(){if(SPL.on)spStop();ac();M.on=true;M.step=0;M.q=[];M.next=M.ctx.currentTime+.1;sched();M.iv=setInterval(()=>{sched();drawM()},25);paintDock();try{M.wl=await navigator.wakeLock.request('screen')}catch(e){}}
 function mStop(){M.on=false;clearInterval(M.iv);M.q=[];document.querySelectorAll('#lights .on').forEach(l=>l.classList.remove('on'));paintDock();try{M.wl&&M.wl.release();M.wl=null}catch(e){}}
@@ -646,14 +682,14 @@ function setBpm(v,quiet){M.bpm=Math.max(40,Math.min(200,Math.round(v)));saveM();
 function paintDock(){$('#bpmn').textContent=M.bpm;$('#bpmr').value=M.bpm;$('#bpmr-v').textContent=M.bpm;
  $('#play').innerHTML=M.on?'<svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="2" fill="currentColor"/></svg>':'<svg viewBox="0 0 20 20"><path d="M5 2.5v15l13-7.5z" fill="currentColor"/></svg>';
  $('#play').setAttribute('aria-label',M.on?'หยุดเมโทรนอม':'เริ่มเมโทรนอม');
- $('#subbtn').textContent='เขบ็ต 1 ชั้น (1-และ-2-และ): '+(M.sub===2?'เปิด':'ปิด');$('#subbtn').setAttribute('aria-pressed',M.sub===2);
- document.querySelectorAll('#lights .and').forEach(a=>a.hidden=M.sub!==2)}
+ $('#subbtn').textContent='แบ่งจังหวะ: '+(M.sub===4?'เขบ็ต 2 ชั้น (1-e-&-a)':M.sub===2?'เขบ็ต 1 ชั้น (1-และ)':'ปิด');$('#subbtn').setAttribute('aria-pressed',M.sub>1);
+ document.querySelectorAll('#lights .and').forEach(a=>a.hidden=M.sub===1)}
 $('#lights').innerHTML=[1,2,3,4].map(i=>`<span class="lt${i===1?' one':''}">${i}</span><span class="and"></span>`).join('');
 $('#play').onclick=()=>M.on?mStop():mStart();
 $('#minus').onclick=()=>setBpm(M.bpm-1);$('#plus').onclick=()=>setBpm(M.bpm+1);
 $('#bpmr').oninput=e=>setBpm(+e.target.value,true);$('#bpmr').onchange=()=>refreshRuns();
 $('#bpmv').onclick=()=>{const d=$('#dmore');d.hidden=!d.hidden;$('#bpmv').setAttribute('aria-expanded',!d.hidden)};
-$('#subbtn').onclick=()=>{M.sub=M.sub===2?1:2;saveM();paintDock();if(M.on){mStop();mStart()}};
+$('#subbtn').onclick=()=>{M.sub=M.sub===1?2:M.sub===2?4:1;saveM();paintDock();if(M.on){mStop();mStart()}};
 document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>setBpm(+b.dataset.set));
 function startAt(bpm,id,sub){M.sub=sub||1;saveM();setBpm(bpm,true);M.last=id||null;if(M.on)mStop();mStart();refreshRuns();toast('เมโทรนอม '+bpm+' BPM — ฟัง 1 ห้องก่อน แล้วเริ่มดีดตรงเสียงสูง')}
 
@@ -703,7 +739,7 @@ function card(e){if(e.fun)return funCard(e);const s=st(e.id),[sc,sl]=status(e.id
  <ul class="how">${e.how.map(h=>`<li>${h}</li>`).join('')}</ul>
  ${TRICK[e.id]?`<p class="trick"><b>ทริคช่วยจำ:</b> ${TRICK[e.id]}</p>`:''}
  <div class="tools">
-  <div class="row"><button class="btn hot" data-act="start" data-id="${e.id}">▶ เริ่มเมโทรนอมที่ ${recBpm(e)} BPM${e.sub===2?' (เขบ็ต 1 ชั้น)':''}</button></div>
+  <div class="row"><button class="btn hot" data-act="start" data-id="${e.id}">▶ เริ่มเมโทรนอมที่ ${recBpm(e)} BPM${e.sub===2?' (เขบ็ต 1 ชั้น)':e.sub===4?' (เขบ็ต 2 ชั้น)':''}</button></div>
   <div class="timer"><span class="clock" data-clock="${e.id}">${fmt(e.min*60)}</span><button class="btn sm" data-act="tgo" data-id="${e.id}">เริ่มจับเวลา</button><button class="btn ghost sm" data-act="treset" data-id="${e.id}">รีเซ็ต</button></div>
   <div data-runwrap="${e.id}">${runsHTML(e)}</div>
  </div>
@@ -931,7 +967,7 @@ function metro(){return `<section><h1>เข้าใจเมโทรนอม
  <div class="row"><button class="btn" data-act="sub8">▶ ลองโหมดเขบ็ต 1 ชั้นที่ 60 BPM</button></div></section>
  <section class="card"><h2>กฎเพิ่มความเร็ว</h2><p>เล่นได้ 3 รอบติดโดยไม่ผิด แล้วค่อยเพิ่ม 5 BPM · เล่นช้าแต่ถูก ดีกว่าเร็วแต่ผิด</p></section>`}
 function nextv(){return `<section><h1>ขั้นต่อไป</h1><p class="lead">หลังจบทุกบทเรียน</p></section>
- <section class="card"><h2>เส้นทางต่อไป</h2><ul class="how"><li><b>จำโน้ตบนคอเบสให้ครบ</b> ขยายจากสาย E และ A ไปสาย D และ G</li><li><b>เขบ็ต 2 ชั้น</b> (16th notes) นับ "1-e-&-a" และ ghost notes</li><li><b>สเกลและ arpeggio ในหลายตำแหน่ง</b> เชื่อมรูปมือไปทั้งคอเบส</li><li><b>เล่นตามเพลงจริง</b> เลือกเพลงที่ชอบ หาแท็บ แล้วฝึกช้าก่อนค่อยเร่ง</li></ul>
+ <section class="card"><h2>เส้นทางต่อไป</h2><ul class="how"><li><b>จำโน้ตบนคอเบสให้ครบ</b> ขยายจากสาย E และ A ไปสาย D และ G</li><li><b>Slap และ pop</b> เทคนิคเบสฟังก์ ฝึกหลังจากกรูฟ 16th แน่นแล้ว</li><li><b>สเกลและ arpeggio ในหลายตำแหน่ง</b> เชื่อมรูปมือไปทั้งคอเบส</li><li><b>เล่นตามเพลงจริง</b> เลือกเพลงที่ชอบ หาแท็บ แล้วฝึกช้าก่อนค่อยเร่ง</li></ul>
  <h3>แหล่งเรียนเพิ่ม</h3><div class="row"><a class="btn" href="https://www.youtube.com/@BassBuzz" target="_blank" rel="noopener">BassBuzz (YouTube) ↗</a><a class="btn" href="https://www.songsterr.com" target="_blank" rel="noopener">Songsterr ↗</a><a class="btn" href="https://www.ultimate-guitar.com" target="_blank" rel="noopener">Ultimate Guitar ↗</a></div></section>
  <section class="card"><h2>ทิปส์ทั่วไป</h2><ul class="how"><li>เล่นช้าแต่ถูก ดีกว่าเร็วแต่ผิด</li><li>ซ้อมทุกวัน วันละ 20–30 นาที ได้ผลดีกว่าซ้อมนานแค่อาทิตย์ละครั้ง</li><li>หน้าที่หลักของเบสคือเล่นคู่กับกลองให้แน่น</li><li>ฝึกหู: ฟังเพลงแล้วตั้งใจฟังแค่เบส นับ 1-2-3-4 ตามกลอง</li><li>ไม่ได้เสียบแอมป์ก็ฝึกนิ้วได้ ตอนดูคลิปหรืออ่านแท็บ</li><li>เจ็บปลายนิ้วนิดหน่อยเป็นเรื่องปกติ แต่ถ้าเจ็บข้อมือให้หยุดพัก</li></ul></section>
  <section class="card"><h2>ล้างข้อมูลความคืบหน้า</h2><p class="note">ข้อมูลเก็บไว้ในเบราว์เซอร์นี้เท่านั้น ถ้าเปลี่ยนเครื่องหรือล้างข้อมูลเบราว์เซอร์ ความคืบหน้าจะหายไป</p><div class="row" id="resetrow"><button class="btn ghost" data-act="reset1">ล้างข้อมูลทั้งหมด…</button></div></section>`}
