@@ -244,6 +244,19 @@ code{font-family:var(--f-mono)}
 .sheet{background:var(--wood);border:1px solid var(--line);border-radius:16px;max-width:520px;width:100%;padding:18px;display:grid;gap:12px;box-shadow:0 20px 60px #000c}
 .btn[aria-disabled=true]{opacity:.45;pointer-events:none}
 .reqline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted)}
+.guide{gap:14px}
+.gd-art{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px}
+.gd-art svg{display:block;width:100%;height:auto}
+.gd-art text{font-family:var(--f-body)}
+.gd-art .mono{font-family:var(--f-mono)}
+.g-card{fill:var(--wood);stroke:var(--line)}.g-in{fill:var(--wood2);stroke:var(--line)}.g-ly{fill:#4a3830}
+.g-tx{fill:var(--bone)}.g-mu{fill:var(--muted)}.g-hot{fill:var(--led)}.g-ok{fill:var(--ok)}.g-bg{fill:var(--bg)}
+.g-str{stroke:var(--string)}.g-fr{stroke:var(--fret)}.g-hl{fill:none;stroke:var(--wait);stroke-width:2;stroke-dasharray:5 4}
+.gd-list{margin:0;padding-left:20px;display:grid;gap:6px}
+.gd-dots{display:flex;gap:6px;justify-content:center}.gd-dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.gd-dots i.on{background:var(--led);width:22px;border-radius:4px}
+.gd-foot{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.gd-skip{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:14px}
+.gd-skip input{width:20px;height:20px;accent-color:var(--led)}
 @media (max-width:420px){.reqbtn{padding:8px 12px;font-size:15px}.brand{font-size:0;gap:0}.brand i{width:12px;height:12px}}
 @media (prefers-reduced-motion:reduce){.reqbtn{animation:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -265,6 +278,17 @@ code{font-family:var(--f-mono)}
   <div class="row"><a class="btn hot" id="r-send" href="#" target="_blank" rel="noopener" aria-disabled="true">ส่งคำขอ ↗</a><button class="btn ghost" data-act="req-copy">คัดลอกข้อความ</button></div>
   <p class="note">การส่งต้องเข้าสู่ระบบ GitHub (สมัครฟรี) ถ้าไม่มีบัญชี กด "คัดลอกข้อความ" แล้วส่งให้เจ้าของเว็บทางช่องทางอื่น · ระหว่างรอ ลอง <a href="#songs" data-act="req-close">ใส่คอร์ดเอง</a> ในเมนูเล่นเพลงได้เลย</p>
   <p class="err" id="r-err"></p>
+ </div>
+</div>
+<div class="modal" id="gdm" hidden role="dialog" aria-modal="true" aria-labelledby="gd-h">
+ <div class="sheet guide">
+  <div class="row" style="justify-content:space-between"><span class="note" id="gd-n">ขั้นที่ 1 / 5</span><button class="btn ghost sm" data-act="gd-close" aria-label="ปิดวิธีใช้">✕ ปิด</button></div>
+  <h2 id="gd-h"></h2>
+  <div class="gd-art" id="gd-art"></div>
+  <ul class="gd-list" id="gd-txt"></ul>
+  <div class="gd-dots" id="gd-dots"></div>
+  <div class="gd-foot"><label class="gd-skip"><input type="checkbox" id="gd-skip">ไม่ต้องแสดงอีก</label>
+   <div class="row"><button class="btn ghost" data-act="gd-prev" id="gd-prev">← ย้อนกลับ</button><button class="btn hot" data-act="gd-next" id="gd-next">ถัดไป →</button></div></div>
  </div>
 </div>
 <main class="wrap" id="view"><p class="lead">กำลังโหลด…</p></main>
@@ -623,7 +647,21 @@ function dia(d){const S=['G','D','A','E'],fr=[];for(let f=d.from;f<=d.to;f++)fr.
 const M={bpm:60,sub:1,on:false,ctx:null,next:0,step:0,iv:0,q:[],last:null,wl:null};
 try{const m=JSON.parse(localStorage.getItem(KEY+'-m')||'null');if(m){M.bpm=m.bpm||60;M.sub=m.sub||1}}catch(e){}
 const saveM=()=>{try{localStorage.setItem(KEY+'-m',JSON.stringify({bpm:M.bpm,sub:M.sub}))}catch(e){}};
-function ac(){if(!M.ctx){const C=window.AudioContext||window.webkitAudioContext;M.ctx=new C()}if(M.ctx.state==='suspended')M.ctx.resume();return M.ctx}
+/* iPad/iPhone: ask for "playback" audio so the silent switch does not mute the app, and unlock audio on the first touch */
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+let silentEl=null;
+function silentWav(){const n=4410,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+ w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,44100,true);v.setUint32(28,88200,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+ return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+function ac(){if(!M.ctx){const C=window.AudioContext||window.webkitAudioContext;M.ctx=new C()}
+ if(M.ctx.state!=='running'){try{M.ctx.resume()}catch(e){}}return M.ctx}
+function unlockAudio(){const c=ac();
+ try{const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0)}catch(e){}
+ /* older iOS: a playing <audio> element moves the page to the playback channel, so sound works with the silent switch on */
+ if(!navigator.audioSession&&!silentEl&&/iP(ad|hone|od)|Macintosh/.test(navigator.userAgent)&&'ontouchend' in document){try{silentEl=new Audio(silentWav());silentEl.loop=true;silentEl.setAttribute('playsinline','');silentEl.volume=0.01;const pr=silentEl.play();if(pr&&pr.catch)pr.catch(()=>{silentEl=null})}catch(e){silentEl=null}}
+ if(c.state==='running'){['touchend','pointerup','keydown','click'].forEach(t=>document.removeEventListener(t,unlockAudio,true))}}
+['touchend','pointerup','keydown','click'].forEach(t=>document.addEventListener(t,unlockAudio,true));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&M.ctx&&M.ctx.state!=='running'){try{M.ctx.resume()}catch(e){}}});
 function click(t,k){const c=M.ctx,o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.value=k===0?1760:k===1?880:660;const v=k===0?.32:k===1?.2:.09;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.05);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.06)}
 function sched(){const c=M.ctx;while(M.next<c.currentTime+.12){const n=4*M.sub,s=M.step%n,beat=Math.floor(s/M.sub),off=s%M.sub;click(M.next,off?2:beat===0?0:1);M.q.push({t:M.next,beat,off});M.next+=60/M.bpm/M.sub;M.step=(s+1)%n}}
 function drawM(){if(!M.on||!M.ctx)return;const now=M.ctx.currentTime;while(M.q.length&&M.q[0].t<=now){const e=M.q.shift();const L=document.querySelectorAll('#lights .lt'),A=document.querySelectorAll('#lights .and');if(!e.off){L.forEach((l,i)=>l.classList.toggle('on',i===e.beat));A.forEach(a=>a.classList.remove('on'))}else{A.forEach((a,i)=>a.classList.toggle('on',i===e.beat))}}}
@@ -813,7 +851,7 @@ const ytLink=(q,label)=>`<a class="btn ghost sm" href="https://www.youtube.com/r
 const chordLink=q=>`<a class="btn ghost sm" href="https://www.google.com/search?q=${encodeURIComponent('คอร์ด '+q)}" target="_blank" rel="noopener">หาคอร์ด ↗</a>`;
 function songRow(sg){return `<div class="sg" data-q="${esc((sg.title+' '+(sg.artist||'')).toLowerCase())}"><div class="t"><b>${esc(sg.title)}</b><small>${esc(sg.artist||'')} · ${+sg.bpm} BPM · ${sg.lvl>1?'ปานกลาง':'ง่าย'}${sg.tag==='riff'?' · ริฟฟ์ต้นฉบับ':''}</small></div><a class="btn sm" href="#song-${esc(sg.id)}">▶ เล่น</a></div>`}
 function formHTML(){const f=form;const {list,bad}=parseChords(f.chords,+f.beats||4);const prev=list.length?tabFrom(songRes({chords:f.chords,beats:+f.beats||4},f.style),2):'';
- return `<section class="card" id="songform"><h2>${f.editId?'แก้ไขเพลง':'เพิ่มเพลงของฉัน'}</h2>
+ return `<section class="card" id="songform"><div class="row" style="justify-content:space-between"><h2>${f.editId?'แก้ไขเพลง':'เพิ่มเพลงของฉัน'}</h2><button class="btn ghost sm" data-act="gd-open">? วิธีใช้</button></div>
  <p class="note">หาคอร์ดเพลงจากเว็บคอร์ด แล้วพิมพ์ทางคอร์ดลงมา เว็บจะสร้างไลน์เบส (โน้ตตัวต้นตามคอร์ด) และเล่นตามได้ทันที</p>
  <div class="grid2"><div class="fld"><label for="f-title">ชื่อเพลง</label><input id="f-title" value="${esc(f.title||'')}"></div><div class="fld"><label for="f-artist">ศิลปิน</label><input id="f-artist" value="${esc(f.artist||'')}"></div></div>
  <div class="grid2"><div class="fld"><label for="f-bpm">ความเร็ว (BPM)</label><input id="f-bpm" type="number" inputmode="numeric" min="40" max="200" value="${+f.bpm||90}"></div>
@@ -990,8 +1028,9 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');i
   if(a==='sp-opt')SPL.opt[b.dataset.k]=!SPL.opt[b.dataset.k];else if(a==='sp-speed')SPL.speed=+b.dataset.v;else if(sg)SPL.style[sg.id]=b.dataset.v;
   saveSP();render(null,true);if(was)spStart()}
  else if(a==='sfilter'){songFilter=b.dataset.k;render(null,true)}
- else if(a==='thai-add'){form={title:b.dataset.t,artist:b.dataset.a,bpm:90,beats:4,chords:'',style:'r4'};songFilter='my';render('songform')}
- else if(a==='my-new'){form={title:'',artist:'',bpm:90,beats:4,chords:'',style:'r4'};render('songform')}
+ else if(a==='thai-add'){form={title:b.dataset.t,artist:b.dataset.a,bpm:90,beats:4,chords:'',style:'r4'};songFilter='my';render('songform');if(!P.noGuide)gdOpen()}
+ else if(a==='my-new'){form={title:'',artist:'',bpm:90,beats:4,chords:'',style:'r4'};render('songform');if(!P.noGuide)gdOpen()}
+ else if(a==='gd-open')gdOpen();else if(a==='gd-close')gdClose();else if(a==='gd-prev')gdGo(gdI-1);else if(a==='gd-next'){if(gdI<GUIDE.length-1)gdGo(gdI+1);else gdClose()}
  else if(a==='my-cancel'){form=null;render(null,true)}
  else if(a==='my-edit'){const sg=songById(id);form={title:sg.title,artist:sg.artist,bpm:sg.bpm,beats:sg.beats,chords:sg.chords,style:sg.style,editId:id};songFilter='my';location.hash='#songs';setTimeout(()=>{const f=$('#songform');f&&f.scrollIntoView()},50)}
  else if(a==='my-save'){const f=form,err=$('#f-err'),{list,bad}=parseChords(f.chords,+f.beats||4),bpm=Math.round(+f.bpm);
@@ -1033,6 +1072,70 @@ document.addEventListener('input',ev=>{const id=ev.target.id;if(id==='r-title'||
   document.querySelectorAll('main .songs').forEach(g=>{const any=[...g.children].some(c=>!c.hidden);g.hidden=!any;const h=g.previousElementSibling;if(h&&h.tagName==='H3')h.hidden=!any});
   const n=$('#s-none');if(n)n.firstChild.textContent=q&&!shown?'ไม่เจอ "'+ev.target.value.trim()+'" ในรายการ ':'ไม่เจอเพลงที่อยากเล่น? '}});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('#reqm').hidden)reqClose()});
+
+/* how-to guide for adding chords: step-by-step popup with pictures */
+const GUIDE=[
+ {h:'1. หาคอร์ดของเพลง',art:`<svg viewBox="0 0 320 170" role="img" aria-label="หน้าเว็บคอร์ด ชื่อคอร์ดสีส้มอยู่เหนือเนื้อเพลง">
+  <rect class="g-card" x="8" y="6" width="304" height="158" rx="10"/>
+  <rect class="g-in" x="20" y="16" width="280" height="26" rx="13"/><circle cx="36" cy="29" r="6" fill="none" class="g-str" stroke-width="2"/><path d="M40 33l5 5" class="g-str" stroke-width="2"/>
+  <text x="52" y="34" font-size="13" class="g-mu">คอร์ด ชื่อเพลง ศิลปิน</text>
+  <g font-size="16" font-weight="700" class="g-hot mono"><text x="28" y="70">C</text><text x="104" y="70">G</text><text x="176" y="70">Am</text><text x="256" y="70">F</text>
+  <text x="28" y="112">F</text><text x="104" y="112">G</text><text x="176" y="112">C</text><text x="256" y="112">C</text></g>
+  <rect class="g-ly" x="28" y="78" width="262" height="8" rx="4"/><rect class="g-ly" x="28" y="120" width="230" height="8" rx="4"/>
+  <rect class="g-hl" x="20" y="52" width="282" height="24" rx="6"/><rect class="g-hl" x="20" y="94" width="282" height="24" rx="6"/>
+  <text x="160" y="152" font-size="13" text-anchor="middle" class="g-ok">ใช้แค่ชื่อคอร์ดตัวสีส้ม ไม่ต้องสนเนื้อเพลง</text></svg>`,
+  t:['กดปุ่ม <b>หาคอร์ด ↗</b> ข้างชื่อเพลง ระบบจะค้นเว็บคอร์ดให้','ดูชื่อคอร์ดที่อยู่ <b>เหนือเนื้อเพลง</b> เช่น C G Am F','ไล่จากต้นเพลงไปท้ายเพลง (หรือเอาแค่ท่อนฮุกก่อนก็ได้)']},
+ {h:'2. พิมพ์คอร์ดลงช่อง "ทางคอร์ด"',art:`<svg viewBox="0 0 320 170" role="img" aria-label="พิมพ์คอร์ดเรียงกัน เว้นวรรคระหว่างคอร์ด">
+  <g font-size="15" font-weight="700" class="g-hot mono"><text x="40" y="26">C</text><text x="100" y="26">G</text><text x="160" y="26">Am</text><text x="230" y="26">F</text></g>
+  <rect class="g-ly" x="40" y="33" width="220" height="6" rx="3"/>
+  <path d="M160 46v22" class="g-str" stroke-width="2"/><path d="M152 62l8 9 8-9" fill="none" class="g-str" stroke-width="2"/>
+  <text x="20" y="90" font-size="12" class="g-mu">ทางคอร์ด</text>
+  <rect class="g-in" x="20" y="96" width="280" height="66" rx="8" style="stroke:var(--led);stroke-width:2"/>
+  <g font-size="16" class="g-tx mono"><text x="34" y="122">C G Am F</text><text x="34" y="148">F G C <tspan class="g-ok">G:2 G:2</tspan></text></g>
+  <rect x="200" y="134" width="2" height="18" class="g-hot"/></svg>`,
+  t:['พิมพ์ชื่อคอร์ดเรียงกัน <b>เว้นวรรค</b> คั่นแต่ละคอร์ด ขึ้นบรรทัดใหม่ได้','ปกติ 1 คอร์ด = 1 ห้อง (4 จังหวะ)','คอร์ดที่สั้นกว่าปกติ ใส่ <code>:จังหวะ</code> ต่อท้าย เช่น <code>G:2</code> = เล่น 2 จังหวะ','ใช้ได้ทั้ง Am, C7, Dm7, Asus4, D/F#']},
+ {h:'3. ตั้งความเร็วและรูปแบบ',art:`<svg viewBox="0 0 320 170" role="img" aria-label="ช่องความเร็ว คอร์ดละกี่จังหวะ และรูปแบบไลน์เบส">
+  <g font-size="12" class="g-mu"><text x="20" y="22">ความเร็ว (BPM)</text><text x="20" y="74">คอร์ดละกี่จังหวะ</text><text x="20" y="126">รูปแบบไลน์เบส</text></g>
+  <rect class="g-in" x="20" y="28" width="130" height="32" rx="8" style="stroke:var(--led);stroke-width:2"/><text x="34" y="50" font-size="16" class="g-tx mono">80</text>
+  <text x="166" y="50" font-size="13" class="g-ok">มือใหม่: 70–90</text>
+  <rect class="g-in" x="20" y="80" width="280" height="32" rx="8"/><text x="34" y="101" font-size="14" class="g-tx">4 จังหวะ (1 ห้อง)</text><path d="M276 92l6 6 6-6" fill="none" class="g-str" stroke-width="2"/>
+  <rect class="g-in" x="20" y="132" width="280" height="32" rx="8"/><text x="34" y="153" font-size="14" class="g-tx">โน้ตตัวต้น</text><text x="200" y="153" font-size="12" class="g-ok">ง่ายสุด</text><path d="M276 144l6 6 6-6" fill="none" class="g-str" stroke-width="2"/></svg>`,
+  t:['<b>ความเร็ว</b>: ดูจากเพลงจริง ถ้าไม่รู้ใส่ 80 ไว้ก่อน แล้วค่อยปรับ','<b>คอร์ดละกี่จังหวะ</b>: เพลงส่วนใหญ่ใช้ 4 จังหวะ ถ้าคอร์ดเปลี่ยนเร็วมากเลือก 2','<b>รูปแบบ</b>: เริ่มที่ "โน้ตตัวต้น" คล่องแล้วค่อยลอง Root–5th']},
+ {h:'4. อ่านตัวอย่างไลน์เบส (แท็บ)',art:`<svg viewBox="0 0 320 170" role="img" aria-label="แท็บเบส 4 เส้น ตัวเลขคือเฟรตที่กด">
+  <g font-size="14" font-weight="700" class="g-hot mono"><text x="60" y="22">C</text><text x="125" y="22">G</text><text x="185" y="22">Am</text><text x="252" y="22">F</text></g>
+  <g font-size="13" class="g-mu mono"><text x="16" y="38">G</text><text x="16" y="60">D</text><text x="16" y="82">A</text><text x="16" y="104" class="g-ok">E</text></g>
+  <g class="g-str" stroke-width="1.4"><path d="M34 34h270M34 56h270M34 78h270"/><path d="M34 100h270" stroke-width="2.6"/></g>
+  <g class="g-fr" stroke-width="1.5"><path d="M34 34v66M110 34v66M172 34v66M238 34v66M304 34v66"/></g>
+  <g font-size="16" font-weight="700" class="mono" text-anchor="middle">
+   <rect class="g-bg" x="56" y="68" width="16" height="20"/><text x="64" y="84" class="g-tx">3</text>
+   <rect class="g-bg" x="122" y="90" width="16" height="20"/><text x="130" y="106" class="g-tx">3</text>
+   <rect class="g-bg" x="188" y="68" width="16" height="20"/><text x="196" y="84" class="g-tx">0</text>
+   <rect class="g-bg" x="254" y="90" width="16" height="20"/><text x="262" y="106" class="g-tx">1</text></g>
+  <text x="16" y="132" font-size="13" class="g-ok">เส้นล่างสุด = สาย E (สายใหญ่สุด อยู่บนสุดตอนถือเบส)</text>
+  <text x="16" y="154" font-size="13" class="g-tx">ตัวเลข = เฟรตที่กด · 0 = ดีดสายเปล่า</text></svg>`,
+  t:['แท็บมี 4 เส้นแทน 4 สาย <b>เส้นล่างสุดคือสาย E</b> (สายใหญ่สุด)','ตัวเลขบอกว่ากดเฟรตไหน เช่น 3 บนเส้น A = กดสาย A เฟรต 3','ตัวอย่างจะเปลี่ยนตามคอร์ดที่พิมพ์ทันที ถ้าพิมพ์ผิดจะมีตัวแดงเตือน']},
+ {h:'5. บันทึกแล้วเล่นตาม',art:`<svg viewBox="0 0 320 170" role="img" aria-label="ปุ่มเล่นตามเพลง ไฟบอกจังหวะ และโน้ตที่ไฟขึ้นบนคอเบส">
+  <rect class="g-hot" x="16" y="10" width="150" height="36" rx="10"/><text x="91" y="33" font-size="14" font-weight="700" text-anchor="middle" fill="#1b0b07">▶ เล่นตามเพลง</text>
+  <circle cx="196" cy="28" r="8" class="g-hot"/><circle cx="222" cy="28" r="8" class="g-ly"/><circle cx="248" cy="28" r="8" class="g-ly"/><circle cx="274" cy="28" r="8" class="g-ly"/>
+  <rect x="16" y="60" width="288" height="60" rx="6" style="fill:#3b2a22"/>
+  <g class="g-fr" stroke-width="2"><path d="M88 60v60M160 60v60M232 60v60"/></g>
+  <g class="g-str"><path d="M16 68h288" stroke-width="1"/><path d="M16 84h288" stroke-width="1.4"/><path d="M16 100h288" stroke-width="1.8"/><path d="M16 114h288" stroke-width="2.2"/></g>
+  <circle cx="196" cy="100" r="13" class="g-hot" style="filter:drop-shadow(0 0 6px #ff5b45)"/><text x="196" y="105" font-size="13" font-weight="700" text-anchor="middle" fill="#1b0b07">3</text>
+  <rect class="g-in" x="16" y="132" width="88" height="28" rx="14" style="stroke:var(--led);stroke-width:2"/><text x="60" y="151" font-size="12" text-anchor="middle" class="g-tx">ช้า 60%</text>
+  <rect class="g-in" x="112" y="132" width="70" height="28" rx="14"/><text x="147" y="151" font-size="12" text-anchor="middle" class="g-mu">80%</text>
+  <rect class="g-in" x="190" y="132" width="90" height="28" rx="14"/><text x="235" y="151" font-size="12" text-anchor="middle" class="g-mu">เล่นวน</text></svg>`,
+  t:['กด <b>บันทึกแล้วเล่นเลย</b> แล้วกด <b>▶ เล่นตามเพลง</b>','ระบบนับเข้า 4 จังหวะ (ไฟกลม 4 ดวง) แล้วเริ่ม','<b>เล่นโน้ตที่ไฟสีแดงขึ้นบนคอเบส</b> ตัวเลขในวงคือเฟรต','เริ่มที่ความเร็ว "ช้า 60%" และเปิด "เล่นวน" คล่องแล้วค่อยเร่ง']}
+];
+let gdI=0,gdBack=null;
+function gdGo(i){gdI=Math.max(0,Math.min(GUIDE.length-1,i));const g=GUIDE[gdI];
+ $('#gd-n').textContent='ขั้นที่ '+(gdI+1)+' / '+GUIDE.length;$('#gd-h').textContent=g.h;$('#gd-art').innerHTML=g.art;$('#gd-txt').innerHTML=g.t.map(x=>'<li>'+x+'</li>').join('');
+ $('#gd-dots').innerHTML=GUIDE.map((_,k)=>'<i'+(k===gdI?' class="on"':'')+'></i>').join('');
+ $('#gd-prev').hidden=gdI===0;$('#gd-next').textContent=gdI===GUIDE.length-1?'เริ่มใส่คอร์ด ✓':'ถัดไป →'}
+function gdOpen(){gdBack=document.activeElement;$('#gd-skip').checked=!!P.noGuide;$('#gdm').hidden=false;gdGo(0);setTimeout(()=>$('#gd-next').focus(),30)}
+function gdClose(){$('#gdm').hidden=true;const t=$('#f-title'),c=$('#f-chords');if(t&&c)(t.value?c:t).focus();else try{gdBack&&gdBack.focus()}catch(e){}}
+$('#gdm').addEventListener('click',ev=>{if(ev.target.id==='gdm')gdClose()});
+$('#gd-skip').addEventListener('change',ev=>{P.noGuide=ev.target.checked;save()});
+document.addEventListener('keydown',ev=>{if($('#gdm').hidden)return;if(ev.key==='Escape')gdClose();else if(ev.key==='ArrowRight')gdGo(gdI+1);else if(ev.key==='ArrowLeft')gdGo(gdI-1)});
 
 /* song form: keep typed values and refresh the bass line preview */
 document.addEventListener('input',ev=>{const t=ev.target;if(!form||!t.id||!t.id.startsWith('f-'))return;const k={'f-title':'title','f-artist':'artist','f-bpm':'bpm','f-beats':'beats','f-chords':'chords','f-style':'style'}[t.id];if(!k)return;form[k]=t.value;
