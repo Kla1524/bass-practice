@@ -234,6 +234,11 @@ pre.tab .s{color:var(--string)}
 .ex.fun{border-color:#7a6430;background:linear-gradient(180deg,#36281a,var(--wood) 60%)}
 .ex.fun .ex-h code{color:var(--f2)}
 .seg2{display:flex;flex-wrap:wrap;gap:6px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fpui{display:grid;gap:10px}
+#fp-seek{width:100%;accent-color:var(--led);height:32px}
+.mono{font-family:var(--f-mono)}
+.chl{display:block;font-family:var(--f-mono);font-size:13px;color:var(--wait);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .chip{border:1px solid var(--line);background:transparent;border-radius:20px;padding:6px 12px;min-height:40px;color:var(--muted);font-weight:600;font-size:15px}
 .chip[aria-pressed=true]{background:var(--wood2);color:var(--bone);border-color:var(--muted)}
 .songs{display:grid;background:var(--wood);border-radius:12px;overflow:hidden}
@@ -813,6 +818,16 @@ const THAI=[
  ['ลาลาลอย','The Toys','new'],['ก่อนฤดูฝน','The Toys','new'],['ทางของฝุ่น','Atom ชนกันต์','new'],['Good Morning Teacher','Atom ชนกันต์','new'],['ลมหนาวและเธอ','Bowkylion','new'],
  ['คุกกี้เสี่ยงทาย','BNK48','new'],['ฝนตกไหม','Three Man Down','new'],['ถ้าเราเจอกันอีก','Tilly Birds','new'],['เพื่อนเล่น ไม่เล่นเพื่อน','Tilly Birds','new']
 ];
+THAI.push(
+ ['ดอกไม้ให้คุณ','คาราบาว','life'],['คนกับควาย','คาราวาน','life'],['มนต์รักลูกทุ่ง','ไวพจน์ เพชรสุพรรณ','life'],['ด่วนพิศวาส','พุ่มพวง ดวงจันทร์','life'],
+ ['วัดใจ','Bodyslam','old'],['คราม','Bodyslam','old'],['ปลิว','Bodyslam','old'],['ทิ้งไว้กลางทาง','Potato','old'],['แพ้ทาง','Labanoon','old'],
+ ['ทุกอย่าง','Scrubb','old'],['เธอหมุนรอบฉัน ฉันหมุนรอบเธอ','Scrubb','old'],['คิดมาก','ปาล์มมี่','old'],['อยากร้องดังดัง','ปาล์มมี่','old'],
+ ['สองใจ','Da Endorphine','old'],['ปีศาจ','Retrospect','old'],['ไม่เคย','25hours','old'],
+ ['นะหน้าทอง','โจอี้ ภูวศิษฐ์','new'],['ภาพจำ','ป๊อบ ปองกูล','new'],['ลูกอม','วัชราวลี','new'],['ทรงอย่างแบด','Paper Planes','new'],
+ ['ใจความสำคัญ','Musketeers','new'],['แค่คนโทรผิด','Three Man Down','new'],['หมอกหรือควัน','เบล วริศรา','new'],['ถ้าเธอรักใครคนหนึ่ง','Ink Waruntorn','new']);
+/* Thai songs with checked chords go here as {title,artist,bpm,beats,chords,style}; they then show their chords and a play button */
+const THAI_CH=[];
+THAI_CH.forEach((x,i)=>SONGS.push(Object.assign({id:'th-'+(i+1),tag:'thai',lvl:1,style:'r4'},x)));
 const ERA={life:'ลูกทุ่ง / เพื่อชีวิต',old:'เพลงเก่า',new:'เพลงใหม่'};
 const REPO='https://github.com/Kla1524/bass-practice';
 const songById=id=>SONGS.find(s=>s.id===id)||P.songs.find(s=>s.id===id);
@@ -897,25 +912,40 @@ function formHTML(){const f=form;const {list,bad}=parseChords(f.chords,+f.beats|
  <div class="row"><button class="btn hot" data-act="my-save">บันทึกแล้วเล่นเลย</button><button class="btn ghost" data-act="my-cancel">ยกเลิก</button><span class="err" id="f-err"></span></div></section>`}
 function songsView(){const F=[['all','ทั้งหมด'],['riff','ริฟฟ์ดัง'],['intl','เพลงสากล'],['prog','ทางคอร์ดฝึก'],['thai','เพลงไทย'],['my','เพลงของฉัน']];
  const show=k=>songFilter==='all'||songFilter===k;const grp=(k,title,sub)=>{const L=SONGS.filter(s=>s.tag===k);return show(k)&&L.length?`<section><h2>${title}</h2>${sub?`<p class="note">${sub}</p>`:''}<div class="songs">${L.map(songRow).join('')}</div></section>`:''};
- const thaiRow=([t,a,era])=>`<div class="sg" data-q="${esc((t+' '+a).toLowerCase())}"><div class="t"><b>${t}</b><small>${a} · ${ERA[era]}</small></div><div class="row" style="justify-content:flex-end;gap:6px">${chordLink(t+' '+a)}${ytLink(t+' '+a)}<button class="btn sm" data-act="thai-add" data-t="${t}" data-a="${a}">ใส่คอร์ด</button></div></div>`;
+ const thaiRow=([t,a,era])=>{const sg=SONGS.find(x=>x.tag==='thai'&&x.title===t)||P.songs.find(x=>x.title===t&&(x.artist||'')===a);
+  return `<div class="sg" data-q="${esc((t+' '+a).toLowerCase())}"><div class="t"><b>${t}</b><small>${a} · ${ERA[era]}${sg?(sg.my?' · คอร์ดของฉัน':' · มีคอร์ด'):''}</small>${sg?`<code class="chl">${esc(String(sg.chords).replace(/\s+/g,' ').trim())}</code>`:''}</div>
+  <div class="row" style="justify-content:flex-end;gap:6px">${sg?`<a class="btn sm hot" href="#song-${esc(sg.id)}">▶ เล่น</a>`:`${chordLink(t+' '+a)}<button class="btn sm" data-act="thai-add" data-t="${t}" data-a="${a}">ใส่คอร์ด</button>`}${ytLink(t+' '+a)}</div></div>`};
  return `<section><h1>เล่นเพลง</h1><p class="lead">เลือกเพลง กด ▶ แล้วเล่นตามไฟที่ขึ้นบนคอเบส มีเสียงเบสตัวอย่างและเมโทรนอมเล่นไปพร้อมกัน</p>
  <div class="fld"><label for="s-q">ค้นหาเพลงหรือศิลปิน</label><input id="s-q" type="search" placeholder="เช่น Bodyslam, ทะเลใจ" autocomplete="off"></div>
  <div class="seg2" role="group" aria-label="กรองเพลง">${F.map(([k,v])=>`<button class="chip" data-act="sfilter" data-k="${k}" aria-pressed="${songFilter===k}">${v}</button>`).join('')}</div>
  <p class="reqline" id="s-none">ไม่เจอเพลงที่อยากเล่น? <button class="btn sm hot" data-act="req-open">ขอเพลง</button></p></section>
+ ${fpHTML()}
  ${form&&show('my')?formHTML():''}
  ${grp('riff','ริฟฟ์ดังที่มือใหม่เล่นได้','โน้ตตามริฟฟ์ต้นฉบับ')}
  ${grp('intl','เพลงสากลฮิต','ไลน์เบสแบบง่ายตามคอร์ดของเพลง เล่นเข้ากับเพลงจริงได้')}
  ${grp('prog','ทางคอร์ดยอดฮิต','รู้ทางคอร์ดพวกนี้แล้ว จะเล่นตามเพลงไทยและสากลได้อีกมาก')}
- ${show('thai')?`<section><h2>เพลงไทยยอดฮิต</h2><p class="note">เพลงไทยใช้วิธี "หาคอร์ด → ใส่คอร์ด → เว็บสร้างไลน์เบสให้" เพราะเว็บนี้ไม่เดาโน้ตเพลงไทยเอง จะได้ไม่สอนผิด กด "ใส่คอร์ด" แล้ววางทางคอร์ดท่อนที่ชอบ (เช่นท่อนฮุก) ลงไป</p>
+ ${show('thai')?`<section><h2>เพลงไทยยอดฮิต</h2><p class="note">เพลงที่มีคอร์ดแล้วจะโชว์คอร์ดและกด ▶ เล่นได้ทันที เพลงที่ยังไม่มี กด "หาคอร์ด" แล้ว "ใส่คอร์ด" เว็บจะสร้างไลน์เบสให้ (เว็บไม่เดาคอร์ดเพลงไทยเอง จะได้ไม่สอนผิด) ใส่แล้วกด "ส่งคอร์ดให้ทุกคน" ในหน้าเพลง เพื่อให้เพลงนั้นมีคอร์ดสำหรับทุกคน</p>
   ${Object.entries(ERA).map(([k,v])=>`<h3>${v} <span class="en">${THAI.filter(x=>x[2]===k).length} เพลง</span></h3><div class="songs">${THAI.filter(x=>x[2]===k).map(thaiRow).join('')}</div>`).join('')}</section>`:''}
  ${show('my')?`<section><h2>เพลงของฉัน</h2>${P.songs.length?`<div class="songs">${P.songs.map(songRow).join('')}</div>`:'<p class="note">ยังไม่มีเพลง เพิ่มเพลงที่ชอบได้เลย ใส่แค่ชื่อเพลงกับทางคอร์ด</p>'}${form?'':'<div class="row"><button class="btn" data-act="my-new">+ เพิ่มเพลงของฉัน</button></div>'}<p class="note">เพลงของฉันเก็บไว้ในเครื่องนี้เท่านั้น</p></section>`:''}`}
+const shareLink=sg=>`<a class="btn sm hot" target="_blank" rel="noopener" href="${REPO}/issues/new?title=${encodeURIComponent('[คอร์ด] '+sg.title+(sg.artist?' – '+sg.artist:''))}&body=${encodeURIComponent('ชื่อเพลง: '+sg.title+'\nศิลปิน: '+(sg.artist||'-')+'\nBPM: '+sg.bpm+'\nคอร์ดละ: '+(sg.beats||4)+' จังหวะ\n\nทางคอร์ด:\n'+sg.chords+'\n\n(ส่งจากเว็บฝึกเบสทุกวัน)')}">ส่งคอร์ดให้ทุกคน ↗</a>`;
+function fpHTML(){return `<section class="card" id="fp"><h2>เล่นตามเพลงจริง (ไฟล์ของคุณ)</h2>
+ <p class="note">เลือกไฟล์เพลงในเครื่อง (mp3, m4a, wav) แล้วกด "ลดเบส" เพื่อเล่นเบสแทน ไฟล์เปิดในเครื่องนี้เท่านั้น ไม่ถูกส่งไปไหน</p>
+ <div class="row"><label class="btn" for="fp-file">เลือกไฟล์เพลง</label><input type="file" id="fp-file" class="vh" accept="audio/*"><span class="note" id="fp-name">ยังไม่ได้เลือกไฟล์</span></div>
+ <div id="fp-ui" class="fpui" hidden>
+  <div class="row"><button class="btn sm ghost" data-act="fp-back" aria-label="ถอยหลัง 5 วินาที">−5 วิ</button><button class="btn hot" data-act="fp-play" id="fp-btn">▶ เล่น</button><button class="btn sm ghost" data-act="fp-fwd" aria-label="ข้ามไป 5 วินาที">+5 วิ</button><span class="mono" id="fp-time">0:00 / 0:00</span></div>
+  <input type="range" id="fp-seek" min="0" max="1" step="0.1" value="0" aria-label="ตำแหน่งในเพลง">
+  <p class="lbl">เสียงเบสในเพลง</p><div class="seg2">${[['off','ปกติ'],['cut','ลดเบส'],['strong','ลดเบสมาก']].map(([k,l])=>`<button class="chip" data-act="fp-bass" data-v="${k}" aria-pressed="false">${l}</button>`).join('')}</div>
+  <p class="lbl">ความเร็ว (เสียงไม่เพี้ยน)</p><div class="seg2">${[.5,.75,.9,1].map(v=>`<button class="chip" data-act="fp-speed" data-v="${v}" aria-pressed="false">${v*100}%</button>`).join('')}</div>
+  <p class="lbl">วนท่อนที่ยาก</p><div class="row"><button class="btn sm" data-act="fp-a">ตั้งจุด A</button><button class="btn sm" data-act="fp-b">ตั้งจุด B</button><button class="btn sm ghost" data-act="fp-ab0">เลิกวน</button><span class="note" id="fp-ab">ยังไม่วน</span></div>
+ </div>
+ <p class="note">"ลดเบส" ตัดเสียงย่านต่ำออก (กลองเตะจะเบาลงด้วย) ถ้าอยากได้เวอร์ชันตัดเบสเป๊ะ ใช้แอปแยกเสียงเครื่องดนตรี (stem separation) ทำไฟล์ก่อน แล้วเปิดที่นี่ · ใช้ไฟล์ที่คุณมีสิทธิ์ใช้</p></section>`}
 function songView(id){const sg=songById(id);if(!sg)return `<section><h1>ไม่พบเพลงนี้</h1><div class="row"><a class="btn" href="#songs">← เพลงทั้งหมด</a></div></section>`;
  if(SPL.id!==id&&SPL.on)spStop();SPL.id=id;const style=styleOf(sg),r=songRes(sg,style),chordSong=!sg.notes&&!sg.tab;
  const tg=(k,l)=>`<button class="chip" data-act="sp-opt" data-k="${k}" aria-pressed="${!!SPL.opt[k]}">${l}</button>`;
  return `<section><a href="#songs" class="note">← เพลงทั้งหมด</a><h1>${esc(sg.title)}</h1><p class="lead">${esc(sg.artist||'')}</p>
  <div class="meta"><span class="pill n">${+sg.bpm} BPM</span><span class="pill ${sg.lvl>1?'p':'y'}">${sg.lvl>1?'ปานกลาง':'ง่าย'}</span>${sg.my?'<span class="pill n">เพลงของฉัน</span>':''}</div>
  ${sg.note?`<p class="note">${esc(sg.note)}</p>`:''}
- <div class="row">${sg.tag!=='prog'?ytLink(sg.title+' '+(sg.artist||''),'ฟังเพลงจริงบน YouTube'):''}${sg.my?`<button class="btn ghost sm" data-act="my-edit" data-id="${esc(id)}">แก้ไข</button><span id="delrow"><button class="btn ghost sm" data-act="my-del1" data-id="${esc(id)}">ลบเพลงนี้</button></span>`:''}</div></section>
+ <div class="row">${sg.my?shareLink(sg):''}${sg.tag!=='prog'?ytLink(sg.title+' '+(sg.artist||''),'ฟังเพลงจริงบน YouTube'):''}${sg.my?`<button class="btn ghost sm" data-act="my-edit" data-id="${esc(id)}">แก้ไข</button><span id="delrow"><button class="btn ghost sm" data-act="my-del1" data-id="${esc(id)}">ลบเพลงนี้</button></span>`:''}</div></section>
  <section class="player">
   <div class="row"><button class="btn ${SPL.on?'':'hot'} big" data-act="sp-play" id="sp-btn">${SPL.on?'■ หยุด':'▶ เล่นตามเพลง'}</button><span class="dots" id="sp-beats"><i></i><i></i><i></i><i></i></span></div>
   ${r.ch.length?`<div class="chords" id="sp-ch">${r.ch.map((c,i)=>`<span class="cc" data-ci="${i}">${esc(c.name)}</span>`).join('')}</div>`:''}
@@ -926,7 +956,8 @@ function songView(id){const sg=songById(id);if(!sg)return `<section><h1>ไม�
   ${chordSong?`<p class="lbl">รูปแบบไลน์เบส</p><div class="seg2">${STYLES.map(([k,l])=>`<button class="chip" data-act="sp-style" data-v="${k}" aria-pressed="${style===k}">${l}</button>`).join('')}</div>`:''}
  </section>
  <section><p class="lbl">Tab</p>${sg.tab?`<pre class="tab">${tabHTML(sg.tab)}</pre>`:tabFrom(r)}
- <p class="note">${chordSong?'นิ้ว: โน้ตตัวต้นใช้นิ้วชี้ · ตัวที่ 5 ใช้นิ้วนาง (ขึ้น 1 สาย ขึ้น 2 เฟร็ต) · octave ใช้นิ้วก้อย · 0 = สายเปล่า':'ใช้หนึ่งนิ้วต่อหนึ่งเฟร็ต ดูผังนิ้วเพิ่มเติมได้ในหน้าบทเรียน'}</p></section>`}
+ <p class="note">${chordSong?'นิ้ว: โน้ตตัวต้นใช้นิ้วชี้ · ตัวที่ 5 ใช้นิ้วนาง (ขึ้น 1 สาย ขึ้น 2 เฟร็ต) · octave ใช้นิ้วก้อย · 0 = สายเปล่า':'ใช้หนึ่งนิ้วต่อหนึ่งเฟร็ต ดูผังนิ้วเพิ่มเติมได้ในหน้าบทเรียน'}</p></section>
+ ${fpHTML()}`}
 
 /* ---------- memory tricks page ---------- */
 function tricks(){const T=(h,items)=>`<section class="card"><h2>${h}</h2><ul class="how">${items.map(i=>`<li>${i}</li>`).join('')}</ul></section>`;
@@ -1036,7 +1067,8 @@ function nextv(){return `<section><h1>ขั้นต่อไป</h1><p class="
 const VIEWS={home,practice,songs:songsView,progress,lessons,tricks,setup,metronome:metro,next:nextv};
 function render(jump,keep){let r=location.hash.slice(1),html;
  if(r.startsWith('song-')){html=songView(r.slice(5));r='songs'}else{if(SPL.on)spStop();if(!VIEWS[r])r='home';html=VIEWS[r]()}
- $('#view').innerHTML=html;
+ if(r!=='songs'&&FP.el&&!FP.el.paused)FP.el.pause();
+ $('#view').innerHTML=html;fpPaint();
  $('#nav').innerHTML=ROUTES.map(([k,v,ic])=>`<a href="#${k}" ${k===r?'aria-current="page"':''}><svg viewBox="0 0 20 20" aria-hidden="true">${ic}</svg>${v}</a>`).join('');
  tPaint();if(jump){const el=document.getElementById(jump);el&&el.scrollIntoView()}else if(!keep)window.scrollTo(0,0)}
 window.addEventListener('hashchange',()=>{navOpen(false);render()});
@@ -1176,6 +1208,39 @@ function gdClose(){$('#gdm').hidden=true;const t=$('#f-title'),c=$('#f-chords');
 $('#gdm').addEventListener('click',ev=>{if(ev.target.id==='gdm')gdClose()});
 $('#gd-skip').addEventListener('change',ev=>{P.noGuide=ev.target.checked;save()});
 document.addEventListener('keydown',ev=>{if($('#gdm').hidden)return;if(ev.key==='Escape')gdClose();else if(ev.key==='ArrowRight')gdGo(gdI+1);else if(ev.key==='ArrowLeft')gdGo(gdI-1)});
+
+/* play along with the student's own audio file: bass cut (high-pass), slower speed, A-B loop. The file never leaves the device */
+const FP={el:null,url:null,name:'',node:null,hp:[],bass:'off',speed:1,A:null,B:null,iv:0,drag:false};
+const fmtT=t=>{t=Math.max(0,t||0);return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')};
+function fpEnsure(){if(FP.el)return;const el=FP.el=new Audio();el.preload='auto';el.setAttribute('playsinline','');
+ el.addEventListener('loadedmetadata',fpPaint);el.addEventListener('ended',fpPaint);
+ el.addEventListener('play',()=>{clearInterval(FP.iv);FP.iv=setInterval(fpTick,50);fpPaint()});
+ el.addEventListener('pause',()=>{clearInterval(FP.iv);fpPaint()})}
+function fpGraph(){if(FP.node)return;const c=ac();FP.node=c.createMediaElementSource(FP.el);let n=FP.node;
+ FP.hp=[0,1].map(()=>{const f=c.createBiquadFilter();f.type='highpass';f.Q.value=.707;f.frequency.value=10;n.connect(f);n=f;return f});n.connect(c.destination);fpBass()}
+function fpBass(){const hz={off:10,cut:150,strong:260}[FP.bass];FP.hp.forEach(f=>f.frequency.setTargetAtTime(hz,f.context.currentTime,.03))}
+function fpRate(){const el=FP.el;if(!el)return;el.playbackRate=FP.speed;el.preservesPitch=true;el.webkitPreservesPitch=true;el.mozPreservesPitch=true}
+function fpTick(){const el=FP.el;if(!el)return;if(FP.A!=null&&FP.B!=null&&el.currentTime>=FP.B)el.currentTime=FP.A;
+ const tm=$('#fp-time'),sk=$('#fp-seek');if(tm)tm.textContent=fmtT(el.currentTime)+' / '+fmtT(el.duration);if(sk&&!FP.drag){sk.max=el.duration||1;sk.value=el.currentTime}}
+function fpPaint(){if(!$('#fp'))return;const el=FP.el,has=!!FP.url;$('#fp-name').textContent=has?FP.name:'ยังไม่ได้เลือกไฟล์';$('#fp-ui').hidden=!has;if(!has)return;
+ $('#fp-btn').textContent=el.paused?'▶ เล่น':'❚❚ หยุด';
+ document.querySelectorAll('[data-act=fp-bass]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===FP.bass));
+ document.querySelectorAll('[data-act=fp-speed]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===FP.speed));
+ $('#fp-ab').textContent=FP.A==null?'ยังไม่วน':FP.B==null?'จุด A '+fmtT(FP.A)+' · เล่นไปถึงจุดจบท่อนแล้วกด "ตั้งจุด B"':'วน '+fmtT(FP.A)+' – '+fmtT(FP.B);fpTick()}
+document.addEventListener('change',ev=>{if(ev.target.id!=='fp-file')return;const f=ev.target.files&&ev.target.files[0];if(!f)return;fpEnsure();
+ if(!FP.el.paused)FP.el.pause();if(FP.url)URL.revokeObjectURL(FP.url);FP.url=URL.createObjectURL(f);FP.name=f.name;FP.A=FP.B=null;FP.el.src=FP.url;fpRate();fpPaint()});
+document.addEventListener('input',ev=>{if(ev.target.id!=='fp-seek'||!FP.el)return;FP.drag=true;FP.el.currentTime=+ev.target.value;$('#fp-time').textContent=fmtT(FP.el.currentTime)+' / '+fmtT(FP.el.duration)});
+document.addEventListener('change',ev=>{if(ev.target.id==='fp-seek')FP.drag=false});
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act^="fp-"]');if(!b||!FP.el||!FP.url)return;const a=b.dataset.act,el=FP.el;
+ if(a==='fp-play'){fpGraph();if(el.paused){fpRate();const pr=el.play();pr&&pr.catch&&pr.catch(()=>toast('เล่นไฟล์นี้ไม่ได้ ลองไฟล์ mp3 หรือ m4a'))}else el.pause()}
+ else if(a==='fp-back')el.currentTime=Math.max(0,el.currentTime-5);
+ else if(a==='fp-fwd')el.currentTime=Math.min(el.duration||0,el.currentTime+5);
+ else if(a==='fp-bass'){FP.bass=b.dataset.v;if(FP.node)fpBass()}
+ else if(a==='fp-speed'){FP.speed=+b.dataset.v;fpRate()}
+ else if(a==='fp-a'){FP.A=el.currentTime;if(FP.B!=null&&FP.B<=FP.A)FP.B=null}
+ else if(a==='fp-b'){if(FP.A==null)FP.A=0;if(el.currentTime>FP.A+.5){FP.B=el.currentTime;el.currentTime=FP.A}else toast('เล่นให้เลยจุด A ก่อน แล้วค่อยกดตั้งจุด B')}
+ else if(a==='fp-ab0'){FP.A=FP.B=null}
+ fpPaint()});
 
 /* song form: keep typed values and refresh the bass line preview */
 document.addEventListener('input',ev=>{const t=ev.target;if(!form||!t.id||!t.id.startsWith('f-'))return;const k={'f-title':'title','f-artist':'artist','f-bpm':'bpm','f-beats':'beats','f-chords':'chords','f-style':'style'}[t.id];if(!k)return;form[k]=t.value;
