@@ -208,6 +208,35 @@ pre.tab .s{color:var(--string)}
 .tchip{font:600 14px var(--f-mono);color:var(--ok)}
 @media (max-width:420px){.bpmc button{width:36px}.lights{gap:4px}.stat b{font-size:22px}}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(110px + env(safe-area-inset-bottom,0px));background:var(--bone);color:#1b0b07;padding:10px 16px;border-radius:10px;font-weight:600;z-index:50;max-width:calc(100% - 32px);box-shadow:0 8px 24px #000a}
+/* tricks, fun lessons, songs */
+.trick{background:#1c2b29;border:1px solid #3c5a57;color:#d4efea;border-radius:10px;padding:10px 12px;font-size:15px}
+.trick b{color:var(--f3)}
+.ex.fun{border-color:#7a6430;background:linear-gradient(180deg,#36281a,var(--wood) 60%)}
+.ex.fun .ex-h code{color:var(--f2)}
+.seg2{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:20px;padding:6px 12px;min-height:40px;color:var(--muted);font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--wood2);color:var(--bone);border-color:var(--muted)}
+.songs{display:grid;background:var(--wood);border-radius:12px;overflow:hidden}
+.sg{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;justify-content:space-between;padding:12px 14px}
+.sg+.sg{border-top:1px solid var(--line)}
+.sg .t{flex:1 1 180px}
+.sg .t small{display:block;color:var(--muted);font-size:13px}
+.chords{display:flex;flex-wrap:wrap;gap:6px}
+.cc{font:700 15px var(--f-mono);padding:6px 10px;border-radius:8px;background:var(--wood);border:1px solid var(--line);transition:background .05s}
+.cc.on{background:var(--led);color:#1b0b07;border-color:var(--led)}
+.player{display:grid;gap:12px;background:var(--wood);border-radius:14px;padding:16px}
+.now{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.now b{font:700 clamp(40px,12vw,60px)/1 var(--f-head);color:var(--led);min-width:2ch}
+.now span{color:var(--muted)}
+.dt.gh{background:var(--wood2);color:var(--muted);box-shadow:none;border:1px solid var(--line)}
+.dc.hit .dt.gh{background:var(--led);color:#1b0b07;border-color:var(--led);box-shadow:0 0 16px var(--led)}
+.fld{display:grid;gap:6px}
+.fld label{font-size:14px;color:var(--muted);font-weight:600}
+.fld input,.fld textarea,.fld select{font:16px var(--f-body);background:var(--bg);color:var(--bone);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+.fld textarea{font-family:var(--f-mono);min-height:110px;resize:vertical}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.err{color:#ffb3a6;font-size:14px}
+code{font-family:var(--f-mono)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -459,30 +488,75 @@ A|---4-------4-2-4-|
 E|-2---------------|`}],
   how:['โน้ต: F# C# E F# E C# B C# (8 โน้ต = 1 ห้อง)','เล่นโน้ตสั้นและหยุดเสียงให้คม ใช้เทคนิคจากบทที่ 7','ฝึกที่ 60 ก่อน เพลงจริงเร็วประมาณ 117 BPM']}
 ];
+/* fun break lessons: play a whole song along with the built-in player */
+const FUNHOW=['เปิดเล่นตามเพลงที่ความเร็ว 60% ก่อน ฟังเสียงเบสตัวอย่าง 1 รอบ','รอบต่อไปปิด "เสียงเบสตัวอย่าง" แล้วเล่นเองตามไฟที่ขึ้นบนคอเบส','ผิดไม่เป็นไร เล่นต่อไปเลย ไม่ต้องหยุด แค่สนุกกับมัน'];
+EX.push(
+ {id:'f1-sbm',code:'★1',fun:true,song:'stand-by-me',name:'Stand By Me',en:'Ben E. King',min:8,bpm:60,goal:'เล่นตามเพลงทั้งรอบด้วยโน้ตแค่ 4 ตัว — วันนี้ไม่ต้องจำอะไรใหม่',how:FUNHOW},
+ {id:'f2-lib',code:'★2',fun:true,song:'let-it-be',name:'Let It Be',en:'The Beatles',min:8,bpm:60,goal:'พักจากการท่องโน้ต ใช้คอร์ด C G Am F ที่เคยเล่นในบทที่ 3 มาเล่นเป็นเพลง',how:FUNHOW},
+ {id:'f3-canon',code:'★3',fun:true,song:'canon',name:'Canon in D',en:'Pachelbel',min:8,bpm:60,goal:'ไลน์เบสช้า ๆ สวย ๆ ที่ใช้ในเพลงงานแต่งงาน เล่นสบาย ๆ หลังบทสเกล',how:FUNHOW},
+ {id:'f4-teen',code:'★4',fun:true,song:'teen-spirit',name:'Smells Like Teen Spirit',en:'Nirvana',min:8,bpm:60,goal:'ปลดปล่อยหลังฝึกเทคนิค ดีดเขบ็ต 1 ชั้นแบบร็อก 4 คอร์ด',how:FUNHOW},
+ {id:'f5-zombie',code:'★5',fun:true,song:'zombie',name:'Zombie',en:'The Cranberries',min:8,bpm:60,goal:'เพลงร็อกช้า 4 คอร์ด เล่นง่ายแต่ฟังเท่ หลังบทสเกลไมเนอร์',how:FUNHOW},
+ {id:'f6-jack',code:'★6',fun:true,song:'hit-road',name:'Hit the Road Jack',en:'Ray Charles',min:8,bpm:60,goal:'ไลน์เบสไล่ลง A – G – F – E ที่ทุกคนรู้จัก หลังบทบลูส์ที่ต้องจำเยอะ',how:FUNHOW}
+);
 const LESSONS=[
- {n:1,name:'พื้นฐานมือขวาและมือซ้าย',ex:['l1-open','l1-1234','l1-sna']},
- {n:2,name:'วอร์มนิ้วและข้ามสาย',ex:['d-a','d-b']},
- {n:3,name:'Octave และโน้ตตัวต้นคอร์ด',ex:['d-c','d-d']},
- {n:4,name:'ริฟฟ์เพลงแรก ๆ',ex:['d-e1','d-e2']},
- {n:5,name:'เขบ็ต 1 ชั้น และจำโน้ต',ex:['l5-8th','l5-notes']},
- {n:6,name:'สเกลและ Arpeggio แรก',ex:['l6-gmaj','l6-arp']},
- {n:7,name:'จังหวะพักและการหยุดเสียง',ex:['l7-rest','l7-mute']},
- {n:8,name:'Hammer-on และ Pull-off',ex:['l8-ham','l8-pull']},
- {n:9,name:'Slide และรวมเทคนิค',ex:['l9-slide','l9-combo']},
- {n:10,name:'ไลน์เบส Root – 5th',ex:['l10-r5','l10-r58']},
- {n:11,name:'สเกลไมเนอร์',ex:['l11-min','l11-arp']},
- {n:12,name:'บลูส์ 12 ห้อง',ex:['l12-boogie','l12-12bar']},
- {n:13,name:'เล่นเพลงจริง',ex:['l13-wowy','l13-bj']}
+ {id:'L1',n:1,name:'พื้นฐานมือขวาและมือซ้าย',ex:['l1-open','l1-1234','l1-sna']},
+ {id:'L2',n:2,name:'วอร์มนิ้วและข้ามสาย',ex:['d-a','d-b']},
+ {id:'F1',fun:1,name:'Stand By Me ด้วย 4 โน้ต',ex:['f1-sbm']},
+ {id:'L3',n:3,name:'Octave และโน้ตตัวต้นคอร์ด',ex:['d-c','d-d']},
+ {id:'L4',n:4,name:'ริฟฟ์เพลงแรก ๆ',ex:['d-e1','d-e2']},
+ {id:'L5',n:5,name:'เขบ็ต 1 ชั้น และจำโน้ต',ex:['l5-8th','l5-notes']},
+ {id:'F2',fun:2,name:'พักสมองกับ Let It Be',ex:['f2-lib']},
+ {id:'L6',n:6,name:'สเกลและ Arpeggio แรก',ex:['l6-gmaj','l6-arp']},
+ {id:'F3',fun:3,name:'Canon in D สบาย ๆ',ex:['f3-canon']},
+ {id:'L7',n:7,name:'จังหวะพักและการหยุดเสียง',ex:['l7-rest','l7-mute']},
+ {id:'L8',n:8,name:'Hammer-on และ Pull-off',ex:['l8-ham','l8-pull']},
+ {id:'L9',n:9,name:'Slide และรวมเทคนิค',ex:['l9-slide','l9-combo']},
+ {id:'F4',fun:4,name:'ร็อกกับ Teen Spirit',ex:['f4-teen']},
+ {id:'L10',n:10,name:'ไลน์เบส Root – 5th',ex:['l10-r5','l10-r58']},
+ {id:'L11',n:11,name:'สเกลไมเนอร์',ex:['l11-min','l11-arp']},
+ {id:'F5',fun:5,name:'พักสมองกับ Zombie',ex:['f5-zombie']},
+ {id:'L12',n:12,name:'บลูส์ 12 ห้อง',ex:['l12-boogie','l12-12bar']},
+ {id:'F6',fun:6,name:'Hit the Road Jack',ex:['f6-jack']},
+ {id:'L13',n:13,name:'เล่นเพลงจริง',ex:['l13-wowy','l13-bj']}
 ];
+const lname=L=>L.fun?'เล่นสนุก ★'+L.fun:'บทที่ '+L.n;
+/* memory tricks shown on exercise cards */
+const TRICK={
+ 'l1-open':'ชื่อสายจากหนาไปบาง E – A – D – G จำว่า "<b>E</b>at <b>A</b>ll <b>D</b>ay, <b>G</b>irl" หรือท่อง "อี เอ ดี จี" ให้เข้าจังหวะ 4 คลิก',
+ 'l1-1234':'หนึ่งนิ้วต่อหนึ่งเฟร็ต: ถ้านิ้วชี้อยู่เฟร็ต 1 <b>เลขนิ้ว = เลขเฟร็ต</b> พอดี',
+ 'l1-sna':'จำเป็นภาพ "<b>ขึ้นเขา 7 → 10</b> แล้ว<b>ลงบันได 7 – 5 – 3 – 2</b>"',
+ 'd-a':'1-3-2-4 ท่องว่า "<b>ชี้ นาง กลาง ก้อย</b>" เป็นจังหวะ',
+ 'd-b':'E – D – G – D คือ "<b>ล่าง กลาง บน กลาง</b>" ข้ามสาย A ไปเสมอ',
+ 'd-c':'Octave = "<b>ข้าม 2 สาย ขึ้น 2 เฟร็ต</b>" ใช้ได้กับทุกโน้ตบนสาย E และ A',
+ 'd-d':'C กับ G อยู่<b>เฟร็ต 3 เหมือนกัน</b> ต่างกันแค่สาย (C สาย A, G สาย E)',
+ 'l5-8th':'"และ" อยู่กลางระหว่างคลิกเสมอ เคาะเท้าตามคลิก แล้วดีด "และ" <b>ตอนเท้ายกขึ้น</b>',
+ 'l5-notes':'โน้ตมี 7 ตัว A B C D E F G แล้ววนกลับ · <b>B→C และ E→F ห่างแค่ 1 เฟร็ต</b> คู่อื่นห่าง 2 เฟร็ต',
+ 'l6-gmaj':'สเกลเมเจอร์ = <b>เต็ม เต็ม ครึ่ง เต็ม เต็ม เต็ม ครึ่ง</b> (เต็ม = 2 เฟร็ต, ครึ่ง = 1 เฟร็ต)',
+ 'l6-arp':'Arpeggio = ตัวที่ 1, 3, 5 ของสเกล คือ<b>ข้ามทีละตัว</b> เหมือน โด – มี – ซอล',
+ 'l7-rest':'จังหวะพักก็ต้องนับ: พูดออกเสียง "1 2 <b>(หยุด)</b> 3 4"',
+ 'l8-ham':'<b>h = hammer = ตอกเหมือนค้อน</b>, p = pull = ดึงออก',
+ 'l9-slide':'<b>/ เอียงขึ้น = ไถขึ้น</b>, \\ เอียงลง = ไถลง',
+ 'l10-r5':'ตัวที่ 5 = "<b>ขึ้น 1 สาย ขึ้น 2 เฟร็ต</b>" จากตัวต้นเสมอ',
+ 'l10-r58':'รูปมือตัว L: ตัวต้นนิ้วชี้, 5 นิ้วนาง, <b>octave นิ้วก้อยเฟร็ตเดียวกับตัว 5</b>',
+ 'l11-min':'A minor ใช้<b>โน้ตชุดเดียวกับ C major</b> (ไม่มี # หรือ ♭) แค่เริ่มที่ A',
+ 'l11-arp':'ไมเนอร์ = เมเจอร์ที่<b>ตัวที่ 3 ต่ำลง 1 เฟร็ต</b>',
+ 'l12-boogie':'ท่อง "<b>1 – 3 – 5 – 6 – ♭7</b>" ขึ้นแล้วลง เหมือนเดินขึ้นบันไดแล้วเดินกลับ',
+ 'l12-12bar':'12 ห้องบลูส์จำเป็นตัวเลข <b>4 – 2 – 2 – 1 – 1 – 1 – 1</b>: A×4, D×2, A×2, E, D, A, E',
+ 'l13-bj':'8 โน้ตของ Billie Jean จำเป็น<b>รูปภูเขา</b>: ขึ้น 3 ตัว ลง 3 ตัว แล้วเด้งกลับ'
+};
 const BYID=Object.fromEntries(EX.map(e=>[e.id,e]));
 const LOF=Object.fromEntries(LESSONS.flatMap((L,i)=>L.ex.map(id=>[id,i])));
-const ROUTES=[['home','วันนี้'],['practice','ฝึก'],['progress','ความคืบหน้า'],['lessons','บทเรียน'],['setup','เตรียมตัว'],['metronome','เมโทรนอม'],['next','ขั้นต่อไป']];
+const ROUTES=[['home','วันนี้'],['practice','ฝึก'],['songs','เล่นเพลง'],['progress','ความคืบหน้า'],['lessons','บทเรียน'],['tricks','ทริคช่วยจำ'],['setup','เตรียมตัว'],['metronome','เมโทรนอม'],['next','ขั้นต่อไป']];
 
 /* ---------- storage ---------- */
 const KEY='bass-practice-v1';
 let P={ex:{},days:[],log:{},start:{},sess:null};
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&typeof r==='object')P=Object.assign(P,r)}catch(e){}
-P.log=P.log||{};P.start=P.start||{};
+P.log=P.log||{};P.start=P.start||{};P.songs=P.songs||[];
+/* older saves keyed lesson start dates by position; convert them to lesson ids */
+{const OLD=['L1','L2','L3','L4','L5','L6','L7','L8','L9','L10','L11','L12','L13'],ns={};for(const [k,v] of Object.entries(P.start))ns[/^\d+$/.test(k)?OLD[+k]:k]=v;P.start=ns}
+const gs=k=>P.start[LESSONS[k].id];
+const ss=(k,v)=>{P.start[LESSONS[k].id]=v};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
 const st=id=>{const s=P.ex[id]||(P.ex[id]={});s.best=s.best||0;s.done=s.done||0;s.last=s.last||'';s.clean=s.clean||{bpm:0,n:0};return s};
 const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -494,17 +568,17 @@ function streak(){const s=new Set(P.days);let i=s.has(today())?0:1,c=0;while(s.h
 const days=()=>[...P.days].sort();
 const dayNo=d=>{const D=days(),i=D.indexOf(d);return i<0?D.filter(x=>x<d).length+1:i+1};
 const lg=()=>P.log[today()]||(P.log[today()]={done:[],mastered:[]});
-function touch(id){if(!P.days.includes(today()))P.days.push(today());const k=LOF[id];if(P.start[k]==null&&k<=curLesson())P.start[k]=today()}
+function touch(id){if(!P.days.includes(today()))P.days.push(today());const k=LOF[id];if(gs(k)==null&&k<=curLesson())ss(k,today())}
 const isM=id=>!!st(id).mastered;
 const doneToday=id=>st(id).last===today();
 const lessonDone=k=>LESSONS[k].ex.every(isM);
 /* lesson k opens once lesson k-1 is fully "ทำได้แล้ว" and was started on an earlier day */
-const unlocked=k=>k===0||P.start[k]!=null||(lessonDone(k-1)&&P.start[k-1]!=null&&P.start[k-1]<today());
+const unlocked=k=>k===0||gs(k)!=null||(lessonDone(k-1)&&gs(k-1)!=null&&gs(k-1)<today());
 const curLesson=()=>{let k=0;while(k+1<LESSONS.length&&unlocked(k+1))k++;return k};
 function setMastered(id,v){const s=st(id);touch(id);s.mastered=v;s.mdate=v?today():'';const L=lg();L.mastered=L.mastered.filter(x=>x!==id);if(v)L.mastered.push(id);save()}
 /* today's queue: unfinished items from earlier days first, then the current lesson */
 function plan(){const k=curLesson(),review=[],cur=[];
- const old=P.start[k]!=null&&P.start[k]<today();
+ const old=gs(k)!=null&&gs(k)<today();
  for(let i=0;i<=k;i++)for(const id of LESSONS[i].ex){if(i<k||old){if(!isM(id))review.push(id)}else cur.push(id)}
  return {k,review,cur,queue:[...review,...cur]}}
 
@@ -530,8 +604,8 @@ const saveM=()=>{try{localStorage.setItem(KEY+'-m',JSON.stringify({bpm:M.bpm,sub
 function ac(){if(!M.ctx){const C=window.AudioContext||window.webkitAudioContext;M.ctx=new C()}if(M.ctx.state==='suspended')M.ctx.resume();return M.ctx}
 function click(t,k){const c=M.ctx,o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.value=k===0?1760:k===1?880:660;const v=k===0?.32:k===1?.2:.09;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.05);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.06)}
 function sched(){const c=M.ctx;while(M.next<c.currentTime+.12){const n=4*M.sub,s=M.step%n,beat=Math.floor(s/M.sub),off=s%M.sub;click(M.next,off?2:beat===0?0:1);M.q.push({t:M.next,beat,off});M.next+=60/M.bpm/M.sub;M.step=(s+1)%n}}
-function drawM(){if(!M.on)return;const now=M.ctx.currentTime;while(M.q.length&&M.q[0].t<=now){const e=M.q.shift();const L=document.querySelectorAll('#lights .lt'),A=document.querySelectorAll('#lights .and');if(!e.off){L.forEach((l,i)=>l.classList.toggle('on',i===e.beat));A.forEach(a=>a.classList.remove('on'))}else{A.forEach((a,i)=>a.classList.toggle('on',i===e.beat))}}requestAnimationFrame(drawM)}
-async function mStart(){ac();M.on=true;M.step=0;M.q=[];M.next=M.ctx.currentTime+.1;sched();M.iv=setInterval(sched,25);requestAnimationFrame(drawM);paintDock();try{M.wl=await navigator.wakeLock.request('screen')}catch(e){}}
+function drawM(){if(!M.on||!M.ctx)return;const now=M.ctx.currentTime;while(M.q.length&&M.q[0].t<=now){const e=M.q.shift();const L=document.querySelectorAll('#lights .lt'),A=document.querySelectorAll('#lights .and');if(!e.off){L.forEach((l,i)=>l.classList.toggle('on',i===e.beat));A.forEach(a=>a.classList.remove('on'))}else{A.forEach((a,i)=>a.classList.toggle('on',i===e.beat))}}}
+async function mStart(){if(SPL.on)spStop();ac();M.on=true;M.step=0;M.q=[];M.next=M.ctx.currentTime+.1;sched();M.iv=setInterval(()=>{sched();drawM()},25);paintDock();try{M.wl=await navigator.wakeLock.request('screen')}catch(e){}}
 function mStop(){M.on=false;clearInterval(M.iv);M.q=[];document.querySelectorAll('#lights .on').forEach(l=>l.classList.remove('on'));paintDock();try{M.wl&&M.wl.release();M.wl=null}catch(e){}}
 function setBpm(v,quiet){M.bpm=Math.max(40,Math.min(200,Math.round(v)));saveM();paintDock();if(!quiet)refreshRuns()}
 function paintDock(){$('#bpmn').textContent=M.bpm;$('#bpmr').value=M.bpm;$('#bpmr-v').textContent=M.bpm;
@@ -567,10 +641,24 @@ function runsHTML(e){const s=st(e.id),n=s.clean.bpm===M.bpm?s.clean.n:0;
  <button class="btn ok sm" data-act="clean" data-id="${e.id}">รอบนี้ไม่ผิด ✓</button><button class="btn ghost sm" data-act="miss" data-id="${e.id}">มีผิด นับใหม่</button></div>
  <p class="note">เล่นไม่ผิด 3 รอบติดที่ ${e.bpm} BPM ขึ้นไป = ข้อนี้ "ทำได้แล้ว" อัตโนมัติ</p>
  ${s.next&&s.next>(s.best||0)?`<p class="hint">เล่นได้ 3 รอบติดที่ ${s.best} BPM แล้ว ลองเพิ่มเป็น ${s.next} BPM <button class="btn sm" data-act="start" data-id="${e.id}" style="margin-left:6px">ตั้ง ${s.next} BPM</button></p>`:''}`}
-function card(e){const s=st(e.id),[sc,sl]=status(e.id),L=LESSONS[LOF[e.id]];
+function masterBtns(e){return `<div class="row">
+  <button class="btn ${doneToday(e.id)?'ghost':'hot'}" data-act="done" data-id="${e.id}">${doneToday(e.id)?'เล่นอีกรอบเสร็จ':(e.fun?'เล่นจบเพลงแล้ว':'ฝึกรอบนี้เสร็จ')}</button>
+  ${isM(e.id)?`<button class="btn okf" data-act="unmaster" data-id="${e.id}">✓ ทำได้แล้ว</button><span class="note">กดอีกครั้งถ้ายังไม่คล่อง</span>`:`<button class="btn ok" data-act="master" data-id="${e.id}">ทำได้แล้ว ✓</button>`}
+ </div>`}
+function funCard(e){const sg=songById(e.song),r=songRes(sg,sg.style),[sc,sl]=status(e.id),L=LESSONS[LOF[e.id]],notes=[...new Set(r.ev.map(x=>x.s+x.f))].length;
+ return `<article class="card ex fun${isM(e.id)?' mst':''}" id="ex-${e.id}">
+ <div class="ex-h"><code>${e.code}</code><div style="display:grid;gap:6px"><h3>${e.name} <span class="en">(${e.en})</span></h3>
+ <div class="meta"><span class="pill ${sc}">${sl}</span><span>${lname(L)}</span><span>เวลา <b>${e.min} นาที</b></span><span>ใช้ <b>${notes} โน้ต</b></span></div></div></div>
+ <p class="goal"><b>วันนี้เล่นสนุก:</b> ${e.goal}</p>
+ <div class="chords">${r.ch.map(c=>`<span class="cc">${esc(c.name)}</span>`).join('')}</div>
+ ${tabFrom(r,2)}
+ <ul class="how">${e.how.map(h=>`<li>${h}</li>`).join('')}</ul>
+ <div class="row"><a class="btn hot big" href="#song-${sg.id}">▶ เปิดเล่นตามเพลง</a></div>
+ ${masterBtns(e)}</article>`}
+function card(e){if(e.fun)return funCard(e);const s=st(e.id),[sc,sl]=status(e.id),L=LESSONS[LOF[e.id]];
  return `<article class="card ex${isM(e.id)?' mst':''}" id="ex-${e.id}">
  <div class="ex-h"><code>${e.code}</code><div style="display:grid;gap:6px"><h3>${e.name} <span class="en">(${e.en})</span></h3>
- <div class="meta"><span class="pill ${sc}">${sl}</span><span>บทที่ ${L.n}</span><span>เวลา <b>${e.min} นาที</b></span><span>เป้าหมาย <b>${e.bpm} BPM</b></span><span>สูงสุด <b>${s.best?s.best+' BPM':'–'}</b></span>${s.done?`<span>ฝึกแล้ว <b>${s.done} รอบ</b></span>`:''}</div></div></div>
+ <div class="meta"><span class="pill ${sc}">${sl}</span><span>${lname(L)}</span><span>เวลา <b>${e.min} นาที</b></span><span>เป้าหมาย <b>${e.bpm} BPM</b></span><span>สูงสุด <b>${s.best?s.best+' BPM':'–'}</b></span>${s.done?`<span>ฝึกแล้ว <b>${s.done} รอบ</b></span>`:''}</div></div></div>
  <p class="goal"><b>เป้าหมาย:</b> ${e.goal}</p>
  <p class="lbl">วิธีกด</p>
  <div class="dias">${e.dia.map(dia).join('')}</div>${legend}
@@ -578,18 +666,179 @@ function card(e){const s=st(e.id),[sc,sl]=status(e.id),L=LESSONS[LOF[e.id]];
  <p class="lbl">Tab</p>
  ${e.tabs.map(t=>(t.l?`<p class="note">${t.l}</p>`:'')+`<pre class="tab">${tabHTML(t.t)}</pre>`).join('')}
  <ul class="how">${e.how.map(h=>`<li>${h}</li>`).join('')}</ul>
+ ${TRICK[e.id]?`<p class="trick"><b>ทริคช่วยจำ:</b> ${TRICK[e.id]}</p>`:''}
  <div class="tools">
   <div class="row"><button class="btn hot" data-act="start" data-id="${e.id}">▶ เริ่มเมโทรนอมที่ ${recBpm(e)} BPM${e.sub===2?' (เขบ็ต 1 ชั้น)':''}</button></div>
   <div class="timer"><span class="clock" data-clock="${e.id}">${fmt(e.min*60)}</span><button class="btn sm" data-act="tgo" data-id="${e.id}">เริ่มจับเวลา</button><button class="btn ghost sm" data-act="treset" data-id="${e.id}">รีเซ็ต</button></div>
   <div data-runwrap="${e.id}">${runsHTML(e)}</div>
  </div>
- <div class="row">
-  <button class="btn ${doneToday(e.id)?'ghost':'hot'}" data-act="done" data-id="${e.id}">${doneToday(e.id)?'ฝึกอีกรอบเสร็จ':'ฝึกรอบนี้เสร็จ'}</button>
-  ${isM(e.id)?`<button class="btn okf" data-act="unmaster" data-id="${e.id}">✓ ทำได้แล้ว</button><span class="note">กดอีกครั้งถ้ายังไม่คล่อง</span>`:`<button class="btn ok" data-act="master" data-id="${e.id}">ทำได้แล้ว ✓</button>`}
- </div></article>`}
+ ${masterBtns(e)}</article>`}
 function refreshRuns(){document.querySelectorAll('[data-runwrap]').forEach(w=>w.innerHTML=runsHTML(BYID[w.dataset.runwrap]))}
 function ci(id,tag){const e=BYID[id],[sc,sl]=status(id);const box=isM(id)?'<span class="box y">✓</span>':(doneToday(id)?'<span class="box p">•</span>':'<span class="box"></span>');
  return `<div class="ci">${box}<div class="t"><div><code>${e.code}</code>${e.name}</div><small>${tag?`<span class="pill old">${tag}</span> `:''}<span class="pill ${sc}">${sl}</span>${doneToday(id)?' · ฝึกแล้ววันนี้':''} · ${e.min} นาที</small></div><button class="btn sm${isM(id)?' ghost':''}" data-act="go" data-id="${id}">${isM(id)?'ฝึกซ้ำ':'ฝึก'}</button></div>`}
+
+/* ---------- songs: data ----------
+   chords songs: "C G Am F" (4 beats each by default, "G:2" = 2 beats). The bass line is generated from chord roots.
+   riff songs: notes [[string, fret, beats]] or a tab where every 2 characters = one eighth note. */
+const SONGS=[
+ {id:'sna',tag:'riff',title:'Seven Nation Army',artist:'The White Stripes',bpm:124,lvl:1,notes:[['A',7,1.5],['A',7,.5],['A',10,.75],['A',7,.75],['A',5,.5],['A',3,2],['A',2,2]],note:'ริฟฟ์ต้นฉบับ จังหวะใกล้เคียงเพลงจริง'},
+ {id:'another-one',tag:'riff',title:'Another One Bites the Dust',artist:'Queen',bpm:110,lvl:1,tab:`A|---------------------0-3-|
+E|-0-0-0---0-0-0-0-3-------|`,note:'ริฟฟ์หลัก จังหวะโดยประมาณ (1 ช่อง = เขบ็ต 1 ชั้น)'},
+ {id:'come-as',tag:'riff',title:'Come As You Are',artist:'Nirvana',bpm:120,lvl:1,tab:`A|-------0---0-------0----|
+E|-0-0-1---2---2-1-0---0--|`,note:'ริฟฟ์หลัก จังหวะโดยประมาณ'},
+ {id:'billie-jean',tag:'riff',title:'Billie Jean',artist:'Michael Jackson',bpm:117,lvl:2,tab:`G|-----------------|
+D|-----2-4-2-------|
+A|---4-------4-2-4-|
+E|-2---------------|`,note:'ริฟฟ์ต้นฉบับ 8 โน้ตวนไป'},
+ {id:'stand-by-me',tag:'intl',title:'Stand By Me',artist:'Ben E. King',bpm:118,lvl:1,chords:'A:8 F#m:8 D:4 E:4 A:8',style:'r4',note:'ไลน์เบสแบบง่าย (โน้ตตัวต้นตามคอร์ด) ไม่ใช่ริฟฟ์ต้นฉบับ'},
+ {id:'let-it-be',tag:'intl',title:'Let It Be',artist:'The Beatles',bpm:72,lvl:1,chords:'C:2 G:2 Am:2 F:2 C:2 G:2 F:2 C:2',style:'r4',note:'ไลน์เบสแบบง่ายตามคอร์ด'},
+ {id:'no-woman',tag:'intl',title:'No Woman, No Cry',artist:'Bob Marley',bpm:78,lvl:1,chords:'C:2 G:2 Am:2 F:2',style:'r4',note:'ไลน์เบสแบบง่ายตามคอร์ด'},
+ {id:'knockin',tag:'intl',title:"Knockin' on Heaven's Door",artist:'Bob Dylan',bpm:68,lvl:1,chords:'G D Am:8 G D C:8',style:'r4',note:'ไลน์เบสแบบง่ายตามคอร์ด'},
+ {id:'someone',tag:'intl',title:'Someone Like You',artist:'Adele',bpm:67,lvl:1,chords:'A E F#m D',style:'r4',note:'ไลน์เบสแบบง่ายตามคอร์ด'},
+ {id:'riptide',tag:'intl',title:'Riptide',artist:'Vance Joy',bpm:102,lvl:1,chords:'Am G C:8',style:'r8',note:'ไลน์เบสแบบง่ายตามคอร์ด'},
+ {id:'zombie',tag:'intl',title:'Zombie',artist:'The Cranberries',bpm:84,lvl:1,chords:'Em C G D',style:'r8',note:'ไลน์เบสแบบง่ายตามคอร์ด'},
+ {id:'wowy',tag:'intl',title:'With or Without You',artist:'U2',bpm:110,lvl:1,chords:'D A Bm G',style:'r8',note:'ใกล้เคียงไลน์ต้นฉบับ: เขบ็ต 1 ชั้นบนโน้ตตัวต้น'},
+ {id:'teen-spirit',tag:'intl',title:'Smells Like Teen Spirit',artist:'Nirvana',bpm:117,lvl:2,chords:'F:2 Bb:2 Ab:2 Db:2',style:'r8',note:'ไลน์เบสแบบง่ายตามคอร์ด'},
+ {id:'hit-road',tag:'intl',title:'Hit the Road Jack',artist:'Ray Charles',bpm:100,lvl:1,chords:'Am:2 G:2 F:2 E:2',style:'r4',note:'ไลน์เบสไล่ลงแบบง่าย'},
+ {id:'canon',tag:'intl',title:'Canon in D',artist:'Pachelbel',bpm:60,lvl:1,chords:'D A Bm F#m G D G A',style:'r4',note:'ไลน์เบสตามคอร์ด (บทเพลงคลาสสิก)'},
+ {id:'pop-4',tag:'prog',title:'ทางคอร์ดป๊อปยอดฮิต I–V–vi–IV',artist:'พบในเพลงป๊อปไทยและสากลจำนวนมาก',bpm:90,lvl:1,chords:'C G Am F',style:'r4'},
+ {id:'ballad',tag:'prog',title:'ทางคอร์ดเพลงรักแบบ Canon',artist:'พบบ่อยในเพลงช้า',bpm:70,lvl:1,chords:'C G Am Em F C F G',style:'r4'},
+ {id:'fifties',tag:'prog',title:'ทางคอร์ด 50s (I–vi–IV–V)',artist:'เพลงยุคเก่าและเพลงหวาน',bpm:80,lvl:1,chords:'C Am F G',style:'r5'},
+ {id:'minor-loop',tag:'prog',title:'ทางคอร์ดไมเนอร์ (vi–IV–I–V)',artist:'พบในเพลงร็อกและเพลงเศร้า',bpm:85,lvl:1,chords:'Am F C G',style:'r8'},
+ {id:'blues-a',tag:'prog',title:'12-bar blues ในคีย์ A',artist:'โครงบลูส์มาตรฐาน',bpm:90,lvl:2,chords:'A:16 D:8 A:8 E:4 D:4 A:4 E:4',style:'r58'}
+];
+/* Thai hits: we don't ship their notes (we'd only be guessing); students look up the chords and the generator writes the bass line */
+const THAI=[
+ ['ทะเลใจ','คาราบาว','old'],['บัวลอย','คาราบาว','old'],['เมดอินไทยแลนด์','คาราบาว','old'],['วณิพก','คาราบาว','old'],['เสือสองเล','คาราบาว','old'],
+ ['บุษบา','Modern Dog','old'],['ดาว','Paradox','old'],['ซมซาน','Loso','old'],['ความเชื่อ','Bodyslam','old'],['คิดถึง','Bodyslam','old'],
+ ['เรือเล็กควรออกจากฝั่ง','Bodyslam','old'],['ยาพิษ','Bodyslam','old'],['เล่นของสูง','Big Ass','old'],['ซ่อนกลิ่น','ปาล์มมี่','old'],['ใกล้','Scrubb','old'],['ดาวหางฮัลเลย์','fellow fellow','old'],
+ ['ไกลแค่ไหนคือใกล้','Getsunova','new'],['คนมีเสน่ห์','ป้าง นครินทร์','new'],['ขอใจเธอแลกเบอร์โทร','หญิงลี ศรีจุมพล','new'],['เวลาเธอยิ้ม','Polycat','new'],
+ ['ลาลาลอย','The Toys','new'],['ก่อนฤดูฝน','The Toys','new'],['ทางของฝุ่น','Atom ชนกันต์','new'],['คุกกี้เสี่ยงทาย','BNK48','new'],['ฝนตกไหม','Three Man Down','new'],['ถ้าเราเจอกันอีก','Tilly Birds','new']
+];
+const songById=id=>SONGS.find(s=>s.id===id)||P.songs.find(s=>s.id===id);
+const STYLES=[['r4','โน้ตตัวต้น'],['r8','เขบ็ต 1 ชั้น'],['r5','Root–5th'],['r58','Root–5th–Octave']];
+
+/* ---------- songs: bass line generator ---------- */
+const PCN={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const OPEN={E:28,A:33,D:38,G:43};
+const UP1={E:'A',A:'D',D:'G'},UP2={E:'D',A:'G'};
+function chordPc(name){const m=String(name).match(/^([A-G])([#b♯♭]?)([^/]*)(?:\/([A-G][#b♯♭]?))?$/);if(!m)return null;
+ const pc=n=>{const x=n.match(/^([A-G])([#b♯♭]?)$/);return (PCN[x[1]]+({'#':1,'♯':1,'b':-1,'♭':-1}[x[2]]||0)+12)%12};
+ return pc(m[4]||(m[1]+m[2]))}
+const rootPos=pc=>{const e=(pc-4+12)%12,a=(pc-9+12)%12;return e<=a?{s:'E',f:e}:{s:'A',f:a}};
+function parseChords(str,def){const list=[],bad=[];for(const tok of String(str||'').replace(/[|,]/g,' ').split(/\s+/).filter(Boolean)){const [n,b]=tok.split(':');const pc=chordPc(n);const beats=Math.max(1,Math.min(32,Math.round(+b)||def));if(pc==null)bad.push(tok);else list.push({name:n,pc,beats})}return {list,bad}}
+function songRes(sg,style){
+ if(sg.notes){let b=0;const ev=sg.notes.map(([s,f,d])=>{const e={b,d,s,f,ci:-1};b+=d;return e});return {ev,ch:[],total:Math.ceil(b/4)*4,bad:[]}}
+ if(sg.tab){const ev=[];let len=0;for(const l of sg.tab.split('\n').filter(l=>/^[GDAE]\|/.test(l))){const s=l[0],body=l.slice(2).replace(/\|$/,'');len=Math.max(len,body.length);const re=/\d+/g;let m;while((m=re.exec(body)))ev.push({b:Math.floor(m.index/2)*.5,d:.5,s,f:+m[0],ci:-1})}
+  ev.sort((a,b)=>a.b-b.b);const end=Math.max(0,...ev.map(e=>e.b+e.d));return {ev,ch:[],total:Math.max(4,Math.ceil(end/4)*4),bad:[]}}
+ const {list,bad}=parseChords(sg.chords,sg.beats||4),ev=[],ch=[];let b=0;
+ list.forEach((c,ci)=>{ch.push({name:c.name,b,d:c.beats});const r=rootPos(c.pc),five={s:UP1[r.s],f:r.f+2},oct={s:UP2[r.s],f:r.f+2};
+  const n=style==='r8'?c.beats*2:c.beats,d=style==='r8'?.5:1;
+  for(let i=0;i<n;i++){const p=style==='r5'?(i%2?five:r):style==='r58'?[r,five,oct,five][i%4]:r;ev.push({b:b+i*d,d,s:p.s,f:p.f,ci})}
+  b+=c.beats});
+ return {ev,ch,total:Math.max(4,Math.ceil(b/4)*4),bad}}
+function tabFrom(r,barsPer){barsPer=barsPer||4;const nb=Math.ceil(r.total/4),out=[];
+ for(let B=0;B<nb;B+=barsPer){const L={G:'G|',D:'D|',A:'A|',E:'E|'};let lab='  ';
+  for(let bar=B;bar<Math.min(nb,B+barsPer);bar++){for(const e of r.ev.filter(e=>e.b>=bar*4-1e-6&&e.b<bar*4+4-1e-6)){
+    const c=r.ch.find(c=>Math.abs(c.b-e.b)<1e-6),fs=String(e.f),w=Math.max(fs.length+1,c?c.name.length+1:0)+1;
+    for(const s in L)L[s]+=s===e.s?('-'+fs).padEnd(w,'-'):'-'.repeat(w);lab+=(c?' '+c.name:'').padEnd(w,' ')}
+   for(const s in L)L[s]+='-|';lab+='  '}
+  out.push(`<pre class="tab">${r.ch.length?esc(lab.replace(/\s+$/,''))+'\n':''}${tabHTML(['G','D','A','E'].map(s=>L[s]).join('\n'))}</pre>`)}
+ return out.join('')}
+function liveBoard(ev){const used=new Set(ev.map(e=>e.s+e.f)),maxF=Math.max(5,...ev.map(e=>e.f)),fr=[...Array(maxF+1).keys()],mk=[3,5,7,9,12];
+ return `<div class="dscroll"><div class="dg" style="grid-template-columns:2em repeat(${fr.length},minmax(40px,1fr))">${['G','D','A','E'].map(s=>`<div class="ds">${s}</div>`+fr.map((f,i)=>`<div class="dc ${f===0?'open':(i===fr.length-1?'last':'')}" data-p="${s}${f}">${used.has(s+f)?`<span class="dt gh">${f}</span>`:''}</div>`).join('')).join('')}<div></div>${fr.map(f=>`<div class="dn${mk.includes(f)?' mk':''}">${f===0?'เปล่า':f}</div>`).join('')}</div></div>`}
+
+/* ---------- songs: play-along engine ---------- */
+const SPL={on:false,id:null,res:null,t0:0,spb:.5,ni:0,kb:0,q:[],iv:0,opt:{bass:true,click:true,loop:true,oct:false},speed:.6,style:{}};
+try{const o=JSON.parse(localStorage.getItem(KEY+'-sp')||'null');if(o){Object.assign(SPL.opt,o.opt||{});SPL.speed=o.speed||.6;SPL.style=o.style||{}}}catch(e){}
+const saveSP=()=>{try{localStorage.setItem(KEY+'-sp',JSON.stringify({opt:SPL.opt,speed:SPL.speed,style:SPL.style}))}catch(e){}};
+function bassNote(t,midi,dur){const c=M.ctx,f=440*Math.pow(2,(midi-69)/12),o=c.createOscillator(),o2=c.createOscillator(),lp=c.createBiquadFilter(),g=c.createGain();
+ o.type='sawtooth';o2.type='sine';o.frequency.value=f;o2.frequency.value=f;lp.type='lowpass';lp.Q.value=3;lp.frequency.setValueAtTime(1400,t);lp.frequency.exponentialRampToValueAtTime(260,t+Math.max(.15,dur));
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.32,t+.008);g.gain.setTargetAtTime(.0001,t+dur*.92,.03);
+ o.connect(lp);o2.connect(lp);lp.connect(g);g.connect(c.destination);o.start(t);o2.start(t);o.stop(t+dur+.25);o2.stop(t+dur+.25)}
+const styleOf=sg=>SPL.style[sg.id]||sg.style||'r4';
+function spStart(){const sg=songById(SPL.id);if(!sg)return;if(M.on)mStop();ac();const c=M.ctx;SPL.res=songRes(sg,styleOf(sg));if(!SPL.res.ev.length){toast('เพลงนี้ยังไม่มีโน้ต');return}
+ SPL.spb=60/(sg.bpm*SPL.speed);SPL.t0=c.currentTime+.15+4*SPL.spb;SPL.q=[];
+ for(let i=0;i<4;i++){const t=SPL.t0-(4-i)*SPL.spb;click(t,i===0?0:1);SPL.q.push({t,cnt:i+1})}
+ SPL.ni=0;SPL.kb=0;SPL.on=true;spSched();SPL.iv=setInterval(()=>{spSched();spDraw()},25);spPaint();try{navigator.wakeLock.request('screen').then(w=>SPL.wl=w).catch(()=>{})}catch(e){}}
+function spSched(){if(!SPL.on)return;const c=M.ctx,r=SPL.res,h=c.currentTime+.15,spb=SPL.spb;
+ for(let guard=0;guard<500;guard++){let did=false;
+  if(SPL.ni<r.ev.length&&SPL.t0+r.ev[SPL.ni].b*spb<h){const e=r.ev[SPL.ni],t=SPL.t0+e.b*spb;if(SPL.opt.bass)bassNote(t,OPEN[e.s]+e.f+(SPL.opt.oct?12:0),e.d*spb);SPL.q.push({t,e});SPL.ni++;did=true}
+  if(SPL.kb<r.total&&SPL.t0+SPL.kb*spb<h){const t=SPL.t0+SPL.kb*spb;if(SPL.opt.click)click(t,SPL.kb%4===0?0:1);SPL.q.push({t,beat:SPL.kb});SPL.kb++;did=true}
+  if(SPL.ni>=r.ev.length&&SPL.kb>=r.total){if(SPL.opt.loop){SPL.t0+=r.total*spb;SPL.ni=0;SPL.kb=0;did=true}else if(c.currentTime>SPL.t0+r.total*spb+.2){spStop();return}}
+  if(!did)break}}
+function spDraw(){if(!SPL.on)return;const now=M.ctx.currentTime;
+ while(SPL.q.length&&SPL.q[0].t<=now){const x=SPL.q.shift(),nw=$('#sp-now'),pos=$('#sp-pos');
+  if(x.cnt){if(nw)nw.textContent='นับ '+x.cnt;if(pos)pos.textContent='เตรียมตัว…'}
+  else if(x.e){const e=x.e,r=SPL.res;document.querySelectorAll('.dc.hit').forEach(d=>d.classList.remove('hit'));const cell=document.querySelector(`.dc[data-p="${e.s}${e.f}"]`);cell&&cell.classList.add('hit');
+   document.querySelectorAll('#sp-ch .cc').forEach((cc,i)=>cc.classList.toggle('on',i===e.ci));
+   if(nw)nw.textContent=e.ci>=0?r.ch[e.ci].name:(e.f===0?e.s:e.s+e.f);if(pos)pos.textContent='สาย '+e.s+' '+(e.f===0?'สายเปล่า':'เฟร็ต '+e.f)}
+  else if(x.beat!=null){document.querySelectorAll('#sp-beats i').forEach((b,i)=>b.classList.toggle('on',i===x.beat%4))}}}
+function spStop(){if(!SPL.on)return;SPL.on=false;clearInterval(SPL.iv);SPL.q=[];document.querySelectorAll('.dc.hit').forEach(d=>d.classList.remove('hit'));document.querySelectorAll('#sp-ch .cc.on,#sp-beats i.on').forEach(d=>d.classList.remove('on'));
+ const nw=$('#sp-now'),pos=$('#sp-pos');if(nw)nw.textContent='–';if(pos)pos.textContent='นับเข้า 4 จังหวะ แล้วเล่นโน้ตที่ไฟขึ้นบนคอเบส';try{SPL.wl&&SPL.wl.release()}catch(e){}spPaint()}
+function spPaint(){const b=$('#sp-btn');if(b){b.textContent=SPL.on?'■ หยุด':'▶ เล่นตามเพลง';b.classList.toggle('hot',!SPL.on)}}
+
+/* ---------- songs: views ---------- */
+let songFilter='all',form=null;
+const ytLink=(q,label)=>`<a class="btn ghost sm" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener">${label||'YouTube'} ↗</a>`;
+const chordLink=q=>`<a class="btn ghost sm" href="https://www.google.com/search?q=${encodeURIComponent('คอร์ด '+q)}" target="_blank" rel="noopener">หาคอร์ด ↗</a>`;
+function songRow(sg){return `<div class="sg"><div class="t"><b>${esc(sg.title)}</b><small>${esc(sg.artist||'')} · ${+sg.bpm} BPM · ${sg.lvl>1?'ปานกลาง':'ง่าย'}${sg.tag==='riff'?' · ริฟฟ์ต้นฉบับ':''}</small></div><a class="btn sm" href="#song-${esc(sg.id)}">▶ เล่น</a></div>`}
+function formHTML(){const f=form;const {list,bad}=parseChords(f.chords,+f.beats||4);const prev=list.length?tabFrom(songRes({chords:f.chords,beats:+f.beats||4},f.style),2):'';
+ return `<section class="card" id="songform"><h2>${f.editId?'แก้ไขเพลง':'เพิ่มเพลงของฉัน'}</h2>
+ <p class="note">หาคอร์ดเพลงจากเว็บคอร์ด แล้วพิมพ์ทางคอร์ดลงมา เว็บจะสร้างไลน์เบส (โน้ตตัวต้นตามคอร์ด) และเล่นตามได้ทันที</p>
+ <div class="grid2"><div class="fld"><label for="f-title">ชื่อเพลง</label><input id="f-title" value="${esc(f.title||'')}"></div><div class="fld"><label for="f-artist">ศิลปิน</label><input id="f-artist" value="${esc(f.artist||'')}"></div></div>
+ <div class="grid2"><div class="fld"><label for="f-bpm">ความเร็ว (BPM)</label><input id="f-bpm" type="number" inputmode="numeric" min="40" max="200" value="${+f.bpm||90}"></div>
+ <div class="fld"><label for="f-beats">คอร์ดละกี่จังหวะ</label><select id="f-beats"><option value="4"${+f.beats!==2?' selected':''}>4 จังหวะ (1 ห้อง)</option><option value="2"${+f.beats===2?' selected':''}>2 จังหวะ (ครึ่งห้อง)</option></select></div>
+ <div class="fld"><label for="f-style">รูปแบบไลน์เบส</label><select id="f-style">${STYLES.map(([k,v])=>`<option value="${k}"${f.style===k?' selected':''}>${v}</option>`).join('')}</select></div></div>
+ <div class="fld"><label for="f-chords">ทางคอร์ด</label><textarea id="f-chords" placeholder="C G Am F&#10;F G C C">${esc(f.chords||'')}</textarea>
+ <span class="note">เว้นวรรคระหว่างคอร์ด ขึ้นบรรทัดใหม่ได้ · คอร์ดที่ยาวไม่เท่าคนอื่นใส่ :จังหวะ เช่น <code>G:2</code> หรือ <code>Am:8</code> · ใช้ได้ทั้ง C7, Dm7, Asus4, D/F#</span>
+ ${bad.length?`<span class="err">อ่านคอร์ดนี้ไม่ออก: ${bad.map(esc).join(', ')}</span>`:''}</div>
+ <div id="f-prev">${prev?'<p class="lbl">ตัวอย่างไลน์เบส</p>'+prev:''}</div>
+ <div class="row"><button class="btn hot" data-act="my-save">บันทึกแล้วเล่นเลย</button><button class="btn ghost" data-act="my-cancel">ยกเลิก</button><span class="err" id="f-err"></span></div></section>`}
+function songsView(){const F=[['all','ทั้งหมด'],['riff','ริฟฟ์ดัง'],['intl','เพลงสากล'],['prog','ทางคอร์ดฝึก'],['thai','เพลงไทย'],['my','เพลงของฉัน']];
+ const show=k=>songFilter==='all'||songFilter===k;const grp=(k,title,sub)=>{const L=SONGS.filter(s=>s.tag===k);return show(k)&&L.length?`<section><h2>${title}</h2>${sub?`<p class="note">${sub}</p>`:''}<div class="songs">${L.map(songRow).join('')}</div></section>`:''};
+ const thaiRow=([t,a,era])=>`<div class="sg"><div class="t"><b>${t}</b><small>${a} · ${era==='old'?'เพลงเก่า':'เพลงใหม่'}</small></div><div class="row" style="justify-content:flex-end;gap:6px">${chordLink(t+' '+a)}${ytLink(t+' '+a)}<button class="btn sm" data-act="thai-add" data-t="${t}" data-a="${a}">ใส่คอร์ด</button></div></div>`;
+ return `<section><h1>เล่นเพลง</h1><p class="lead">เลือกเพลง กด ▶ แล้วเล่นตามไฟที่ขึ้นบนคอเบส มีเสียงเบสตัวอย่างและเมโทรนอมเล่นไปพร้อมกัน</p>
+ <div class="seg2" role="group" aria-label="กรองเพลง">${F.map(([k,v])=>`<button class="chip" data-act="sfilter" data-k="${k}" aria-pressed="${songFilter===k}">${v}</button>`).join('')}</div></section>
+ ${form&&show('my')?formHTML():''}
+ ${grp('riff','ริฟฟ์ดังที่มือใหม่เล่นได้','โน้ตตามริฟฟ์ต้นฉบับ')}
+ ${grp('intl','เพลงสากลฮิต','ไลน์เบสแบบง่ายตามคอร์ดของเพลง เล่นเข้ากับเพลงจริงได้')}
+ ${grp('prog','ทางคอร์ดยอดฮิต','รู้ทางคอร์ดพวกนี้แล้ว จะเล่นตามเพลงไทยและสากลได้อีกมาก')}
+ ${show('thai')?`<section><h2>เพลงไทยยอดฮิต</h2><p class="note">เพลงไทยใช้วิธี "หาคอร์ด → ใส่คอร์ด → เว็บสร้างไลน์เบสให้" เพราะเว็บนี้ไม่เดาโน้ตเพลงไทยเอง จะได้ไม่สอนผิด กด "ใส่คอร์ด" แล้ววางทางคอร์ดท่อนที่ชอบ (เช่นท่อนฮุก) ลงไป</p>
+  <h3>เพลงเก่า</h3><div class="songs">${THAI.filter(x=>x[2]==='old').map(thaiRow).join('')}</div>
+  <h3>เพลงใหม่</h3><div class="songs">${THAI.filter(x=>x[2]==='new').map(thaiRow).join('')}</div></section>`:''}
+ ${show('my')?`<section><h2>เพลงของฉัน</h2>${P.songs.length?`<div class="songs">${P.songs.map(songRow).join('')}</div>`:'<p class="note">ยังไม่มีเพลง เพิ่มเพลงที่ชอบได้เลย ใส่แค่ชื่อเพลงกับทางคอร์ด</p>'}${form?'':'<div class="row"><button class="btn" data-act="my-new">+ เพิ่มเพลงของฉัน</button></div>'}<p class="note">เพลงของฉันเก็บไว้ในเครื่องนี้เท่านั้น</p></section>`:''}`}
+function songView(id){const sg=songById(id);if(!sg)return `<section><h1>ไม่พบเพลงนี้</h1><div class="row"><a class="btn" href="#songs">← เพลงทั้งหมด</a></div></section>`;
+ if(SPL.id!==id&&SPL.on)spStop();SPL.id=id;const style=styleOf(sg),r=songRes(sg,style),chordSong=!sg.notes&&!sg.tab;
+ const tg=(k,l)=>`<button class="chip" data-act="sp-opt" data-k="${k}" aria-pressed="${!!SPL.opt[k]}">${l}</button>`;
+ return `<section><a href="#songs" class="note">← เพลงทั้งหมด</a><h1>${esc(sg.title)}</h1><p class="lead">${esc(sg.artist||'')}</p>
+ <div class="meta"><span class="pill n">${+sg.bpm} BPM</span><span class="pill ${sg.lvl>1?'p':'y'}">${sg.lvl>1?'ปานกลาง':'ง่าย'}</span>${sg.my?'<span class="pill n">เพลงของฉัน</span>':''}</div>
+ ${sg.note?`<p class="note">${esc(sg.note)}</p>`:''}
+ <div class="row">${sg.tag!=='prog'?ytLink(sg.title+' '+(sg.artist||''),'ฟังเพลงจริงบน YouTube'):''}${sg.my?`<button class="btn ghost sm" data-act="my-edit" data-id="${esc(id)}">แก้ไข</button><span id="delrow"><button class="btn ghost sm" data-act="my-del1" data-id="${esc(id)}">ลบเพลงนี้</button></span>`:''}</div></section>
+ <section class="player">
+  <div class="row"><button class="btn ${SPL.on?'':'hot'} big" data-act="sp-play" id="sp-btn">${SPL.on?'■ หยุด':'▶ เล่นตามเพลง'}</button><span class="dots" id="sp-beats"><i></i><i></i><i></i><i></i></span></div>
+  ${r.ch.length?`<div class="chords" id="sp-ch">${r.ch.map((c,i)=>`<span class="cc" data-ci="${i}">${esc(c.name)}</span>`).join('')}</div>`:''}
+  <div class="now"><b id="sp-now">–</b><span id="sp-pos">นับเข้า 4 จังหวะ แล้วเล่นโน้ตที่ไฟขึ้นบนคอเบส</span></div>
+  ${liveBoard(r.ev)}
+  <p class="lbl">ความเร็ว</p><div class="seg2">${[[.6,'ช้า 60%'],[.8,'80%'],[1,'เต็ม 100%']].map(([v,l])=>`<button class="chip" data-act="sp-speed" data-v="${v}" aria-pressed="${SPL.speed===v}">${l} · ${Math.round(sg.bpm*v)} BPM</button>`).join('')}</div>
+  <p class="lbl">เสียง</p><div class="seg2">${tg('bass','เสียงเบสตัวอย่าง')}${tg('click','เสียงคลิก')}${tg('loop','เล่นวน')}${tg('oct','เบสสูงขึ้น 1 octave (ฟังชัดบนมือถือ)')}</div>
+  ${chordSong?`<p class="lbl">รูปแบบไลน์เบส</p><div class="seg2">${STYLES.map(([k,l])=>`<button class="chip" data-act="sp-style" data-v="${k}" aria-pressed="${style===k}">${l}</button>`).join('')}</div>`:''}
+ </section>
+ <section><p class="lbl">Tab</p>${sg.tab?`<pre class="tab">${tabHTML(sg.tab)}</pre>`:tabFrom(r)}
+ <p class="note">${chordSong?'นิ้ว: โน้ตตัวต้นใช้นิ้วชี้ · ตัวที่ 5 ใช้นิ้วนาง (ขึ้น 1 สาย ขึ้น 2 เฟร็ต) · octave ใช้นิ้วก้อย · 0 = สายเปล่า':'ใช้หนึ่งนิ้วต่อหนึ่งเฟร็ต ดูผังนิ้วเพิ่มเติมได้ในหน้าบทเรียน'}</p></section>`}
+
+/* ---------- memory tricks page ---------- */
+function tricks(){const T=(h,items)=>`<section class="card"><h2>${h}</h2><ul class="how">${items.map(i=>`<li>${i}</li>`).join('')}</ul></section>`;
+ return `<section><h1>ทริคช่วยจำ</h1><p class="lead">ประโยคสั้น ๆ ที่ช่วยให้จำได้โดยไม่ต้องท่องทั้งตำรา</p></section>
+ ${T('สายและเฟร็ต',['สายจากหนาไปบาง <b>E – A – D – G</b> จำว่า "<b>E</b>at <b>A</b>ll <b>D</b>ay, <b>G</b>irl"','ในแท็บ <b>เส้นบนสุดคือสายบางสุด (G)</b> กลับหัวจากที่ตาเห็นตอนก้มดูเบส','<b>เฟร็ต 5 = สายเปล่าถัดขึ้นไป</b> (ใช้จูนสายได้ด้วย)','<b>เฟร็ต 12 = สายเปล่าสูงขึ้น 1 octave</b> มีจุดคู่ให้เห็นชัด','จุดบนคอเบสอยู่ที่ <b>3 5 7 9 12</b> ใช้เป็นหมุดหาโน้ต'])}
+ ${T('ชื่อโน้ต',['โน้ตมี 7 ตัว <b>A B C D E F G</b> แล้ววนกลับไป A','<b>B→C และ E→F ห่างแค่ 1 เฟร็ต</b> คู่อื่นห่าง 2 เฟร็ต (มี # คั่น)','สาย E ตรงจุด: <b>E G A B C# E</b> (เฟร็ต 0 3 5 7 9 12)','สาย A ตรงจุด: <b>A C D E F# A</b> (เฟร็ต 0 3 5 7 9 12)','โน้ตเดียวกันบนสายถัดลงมา = <b>ถอยลง 5 เฟร็ต</b> (เช่น A3 = E8 = C)'])}
+ <section class="card"><h2>รูปมือที่ต้องรู้</h2>
+ ${dia({cap:'<b>Octave</b>: ข้าม 2 สาย ขึ้น 2 เฟร็ต',from:2,to:6,dots:[{s:'E',f:3,fi:1},{s:'D',f:5,fi:3}]})}
+ ${dia({cap:'<b>ตัวที่ 5</b>: ขึ้น 1 สาย ขึ้น 2 เฟร็ต',from:2,to:6,dots:[{s:'E',f:3,fi:1},{s:'A',f:5,fi:3}]})}
+ ${dia({cap:'<b>ตัว L</b>: ตัวต้น – 5 – octave ใช้ได้กับทุกคอร์ด',from:2,to:6,dots:[{s:'E',f:3,fi:1},{s:'A',f:5,fi:3},{s:'D',f:5,fi:4}]})}${legend}</section>
+ ${T('สเกลและคอร์ด',['เมเจอร์ = <b>เต็ม เต็ม ครึ่ง เต็ม เต็ม เต็ม ครึ่ง</b> (เต็ม 2 เฟร็ต ครึ่ง 1 เฟร็ต)','ไมเนอร์ = เมเจอร์ที่<b>ตัวที่ 3 ต่ำลง 1 เฟร็ต</b>','คู่เมเจอร์–ไมเนอร์ที่ใช้โน้ตชุดเดียวกัน: <b>ไมเนอร์อยู่ต่ำกว่า 3 เฟร็ต</b> (C → Am, G → Em)','Arpeggio = <b>ข้ามทีละตัว</b> 1 – 3 – 5 เหมือน โด – มี – ซอล'])}
+ ${T('จังหวะ',['ดีดทุกคลิก <b>เสียงสูง = จังหวะที่ 1</b> ของห้อง','เขบ็ต 1 ชั้น: "และ" คือ<b>ตอนเท้ายกขึ้น</b>','จังหวะพักก็ต้องนับออกเสียง','<b>3 รอบไม่ผิด → +5 BPM</b> ช้าแต่ถูกดีกว่าเร็วแต่ผิด','บลูส์ 12 ห้อง: <b>4 – 2 – 2 – 1 – 1 – 1 – 1</b>'])}
+ ${T('ทางคอร์ดยอดฮิต (ใช้ได้หลายพันเพลง)',['<b>I – V – vi – IV</b>: คีย์ C = C G Am F · คีย์ G = G D Em C · คีย์ D = D A Bm G','<b>vi – IV – I – V</b>: Am F C G (แบบเดียวกันแต่เริ่มจากไมเนอร์)','<b>I – vi – IV – V</b>: C Am F G (เพลงยุค 50s และเพลงหวาน)','ลองเล่นได้ในเมนู <a href="#songs">เล่นเพลง</a> หมวด "ทางคอร์ดฝึก"'])}`}
 
 /* ---------- install as app (PWA) ---------- */
 let installEvt=null;
@@ -609,11 +858,11 @@ function home(){const pl=plan(),L=LESSONS[pl.k],set=new Set(P.days),dn=dayNo(tod
  const lbl=Array.from({length:14},(_,i)=>{const d=pdate(back(13-i)).getDate();return i===13?`<span style="color:var(--led);font-weight:700">${d}</span>`:`<span>${i%2?'':d}</span>`}).join('');
  const nextL=LESSONS[pl.k+1],allDone=LESSONS.every((_,i)=>lessonDone(i));
  let gate='';
- if(pl.review.length&&nextL)gate=`<div class="lockbox"><b>🔒 บทที่ ${nextL.n}: ${nextL.name}</b><span class="note">ทำข้อที่ค้างด้านบนให้ "ทำได้แล้ว" ครบ บทที่ ${nextL.n} จะเปิดให้ทันที</span></div>`;
- else if(nextL&&lessonDone(pl.k)&&!unlocked(pl.k+1))gate=`<div class="callout">บทที่ ${L.n} ทำได้ครบแล้ว เก่งมาก! พรุ่งนี้บทที่ ${nextL.n} (${nextL.name}) จะเปิดให้ วันนี้ฝึกซ้ำของเดิมให้แน่นขึ้นได้</div>`;
- else if(nextL)gate=`<div class="lockbox"><b>🔒 บทที่ ${nextL.n}: ${nextL.name}</b><span class="note">เปิดวันถัดไป หลังจากบทที่ ${L.n} "ทำได้แล้ว" ครบทุกข้อ</span></div>`;
+ if(pl.review.length&&nextL)gate=`<div class="lockbox"><b>🔒 ${lname(nextL)}: ${nextL.name}</b><span class="note">ทำข้อที่ค้างด้านบนให้ "ทำได้แล้ว" ครบ ${lname(nextL)} จะเปิดให้ทันที</span></div>`;
+ else if(nextL&&lessonDone(pl.k)&&!unlocked(pl.k+1))gate=`<div class="callout">${lname(L)} ทำได้ครบแล้ว เก่งมาก! พรุ่งนี้${lname(nextL)} (${nextL.name}) จะเปิดให้ วันนี้ฝึกซ้ำของเดิมให้แน่นขึ้นได้</div>`;
+ else if(nextL)gate=`<div class="lockbox"><b>🔒 ${lname(nextL)}: ${nextL.name}</b><span class="note">เปิดวันถัดไป หลังจาก${lname(L)} "ทำได้แล้ว" ครบทุกข้อ</span></div>`;
  else if(allDone)gate=`<div class="callout">จบครบทั้ง ${LESSONS.length} บทแล้ว! ไปดูหน้า <a href="#next">ขั้นต่อไป</a> และฝึกซ้ำเพื่อเพิ่ม BPM</div>`;
- const reviewTag=id=>{const k=LOF[id],s=P.start[k];return s&&s<today()?'ค้างจาก'+(dayNo(s)?' วันที่ '+dayNo(s):'วันก่อน'):''};
+ const reviewTag=id=>{const k=LOF[id],s=gs(k);return s&&s<today()?'ค้างจาก'+(dayNo(s)?' วันที่ '+dayNo(s):'วันก่อน'):''};
  const mastered=EX.filter(e=>isM(e.id)&&!pl.queue.includes(e.id)&&LOF[e.id]<=pl.k);
  const totalMin=pl.queue.reduce((a,id)=>a+BYID[id].min,0);
  return `<section class="hero">
@@ -623,7 +872,7 @@ function home(){const pl=plan(),L=LESSONS[pl.k],set=new Set(P.days),dn=dayNo(tod
  </section>
  <section class="plan"><h2>แผนวันนี้ <span class="en">ประมาณ ${totalMin} นาที</span></h2>
  ${pl.review.length?`<h3>① ทบทวนก่อน <span class="en">ข้อที่ยังทำไม่ได้จากวันก่อน</span></h3><div class="chk">${pl.review.map(id=>ci(id,reviewTag(id))).join('')}</div>`:''}
- ${pl.cur.length?`<h3>${pl.review.length?'②':'①'} บทที่ ${L.n}: ${L.name}${P.start[pl.k]===today()||P.start[pl.k]==null?' <span class="pill p">บทใหม่</span>':''}</h3><div class="chk">${pl.cur.map(id=>ci(id)).join('')}</div>`:''}
+ ${pl.cur.length?`<h3>${pl.review.length?'②':'①'} ${lname(L)}: ${L.name}${gs(pl.k)===today()||gs(pl.k)==null?' <span class="pill p">บทใหม่</span>':''}</h3><div class="chk">${pl.cur.map(id=>ci(id)).join('')}</div>`:''}
  ${gate}
  <div class="row">${pl.queue.length?`<a class="btn hot big" href="#practice">${started?'ฝึกต่อ':'เริ่มซ้อมวันนี้'} →</a>`:''}</div>
  </section>
@@ -643,10 +892,10 @@ function practice(){const pl=plan();let s=P.sess&&P.sess.date===today()?P.sess:(
 function progress(){const D=days().slice().reverse();
  return `<section><h1>ความคืบหน้า</h1><p class="lead">เช็กลิสต์ทุกบท และบันทึกการซ้อมของทุกวัน</p>
  <div class="stats"><div class="stat"><b>${P.days.length}</b><small>วันที่ซ้อม</small></div><div class="stat"><b>${streak()}</b><small>วันติดต่อกัน</small></div><div class="stat"><b>${EX.filter(e=>isM(e.id)).length}/${EX.length}</b><small>ทำได้แล้ว</small></div></div></section>
- <section><h2>เช็กลิสต์ทุกบท</h2>${LESSONS.map((L,k)=>{const n=L.ex.filter(isM).length,u=unlocked(k);return `<div class="lessonrow"><h3>บทที่ ${L.n}: ${L.name} <span class="en">${u?(P.start[k]?'เริ่ม'+(dayNo(P.start[k])?' วันที่ '+dayNo(P.start[k]):''):'เปิดแล้ว'):'🔒 ยังไม่เปิด'} · ${n}/${L.ex.length}</span></h3><div class="bar"><i style="width:${n/L.ex.length*100}%"></i></div><div class="chk">${L.ex.map(id=>ci(id)).join('')}</div></div>`}).join('')}</section>
+ <section><h2>เช็กลิสต์ทุกบท</h2>${LESSONS.map((L,k)=>{const n=L.ex.filter(isM).length,u=unlocked(k);return `<div class="lessonrow"><h3>${lname(L)}: ${L.name} <span class="en">${u?(gs(k)?'เริ่ม'+(dayNo(gs(k))?' วันที่ '+dayNo(gs(k)):''):'เปิดแล้ว'):'🔒 ยังไม่เปิด'} · ${n}/${L.ex.length}</span></h3><div class="bar"><i style="width:${n/L.ex.length*100}%"></i></div><div class="chk">${L.ex.map(id=>ci(id)).join('')}</div></div>`}).join('')}</section>
  <section><h2>บันทึกรายวัน</h2>${D.length?`<table class="hist"><thead><tr><th>วัน</th><th>วันที่</th><th>ฝึก</th><th>ทำได้แล้ว</th></tr></thead><tbody>${D.map(d=>{const l=P.log[d]||{done:[],mastered:[]};const cs=a=>a.length?a.map(id=>BYID[id]?BYID[id].code:'').filter(Boolean).join(', '):'–';return `<tr><td data-l="วัน">วันที่ ${dayNo(d)}</td><td data-l="วันที่">${thd(d)}</td><td data-l="ฝึก" class="codes">${cs([...new Set(l.done)])}</td><td data-l="ทำได้แล้ว" class="codes"><span class="y">${cs(l.mastered)}</span></td></tr>`}).join('')}</tbody></table>`:'<p class="note">ยังไม่มีบันทึก เริ่มซ้อมวันแรกได้ที่หน้า <a href="#home">วันนี้</a></p>'}</section>`}
 function lessons(){return `<section><h1>บทเรียน</h1><p class="lead">บทใหม่จะเปิดวันถัดไป หลังจากบทก่อนหน้า "ทำได้แล้ว" ครบ แต่ดูล่วงหน้าได้ทุกบท</p></section>
- ${LESSONS.map((L,k)=>{const u=unlocked(k);return `<section class="card"><h2>บทที่ ${L.n}: ${L.name}</h2><p class="note">${u?'เปิดแล้ว':'🔒 ยังไม่เปิด'} · ${L.ex.length} ข้อ · ประมาณ ${L.ex.reduce((a,id)=>a+BYID[id].min,0)} นาที · ทำได้แล้ว ${L.ex.filter(isM).length}/${L.ex.length}</p><div class="chk">${L.ex.map(id=>ci(id)).join('')}</div></section>`}).join('')}`}
+ ${LESSONS.map((L,k)=>{const u=unlocked(k);return `<section class="card"><h2>${lname(L)}: ${L.name}</h2><p class="note">${u?'เปิดแล้ว':'🔒 ยังไม่เปิด'} · ${L.ex.length} ข้อ · ประมาณ ${L.ex.reduce((a,id)=>a+BYID[id].min,0)} นาที · ทำได้แล้ว ${L.ex.filter(isM).length}/${L.ex.length}</p><div class="chk">${L.ex.map(id=>ci(id)).join('')}</div></section>`}).join('')}`}
 function setup(){const T5=[['E','41.2'],['A','55'],['D','73.4'],['G','98']];
  return `<section><h1>เตรียมตัว</h1><p class="lead">จูนสาย จัดท่า และรู้วิธีกดสายก่อนเริ่มบทที่ 1</p></section>
  <section class="card"><h2>การจูนสาย (เบส 4 สาย)</h2><p>E – A – D – G จากสายหนาสุดไปบางสุด กดปุ่มเพื่อฟังเสียงอ้างอิง (ใช้หูฟังจะชัดกว่าลำโพงมือถือ)</p>
@@ -678,13 +927,15 @@ function metro(){return `<section><h1>เข้าใจเมโทรนอม
 ดีด:  ✓   ✓   ✓   ✓   ✓   ✓   ✓   ✓`)}</pre>
  <div class="row"><button class="btn" data-act="sub8">▶ ลองโหมดเขบ็ต 1 ชั้นที่ 60 BPM</button></div></section>
  <section class="card"><h2>กฎเพิ่มความเร็ว</h2><p>เล่นได้ 3 รอบติดโดยไม่ผิด แล้วค่อยเพิ่ม 5 BPM · เล่นช้าแต่ถูก ดีกว่าเร็วแต่ผิด</p></section>`}
-function nextv(){return `<section><h1>ขั้นต่อไป</h1><p class="lead">หลังจบบทที่ ${LESSONS.length}</p></section>
+function nextv(){return `<section><h1>ขั้นต่อไป</h1><p class="lead">หลังจบทุกบทเรียน</p></section>
  <section class="card"><h2>เส้นทางต่อไป</h2><ul class="how"><li><b>จำโน้ตบนคอเบสให้ครบ</b> ขยายจากสาย E และ A ไปสาย D และ G</li><li><b>เขบ็ต 2 ชั้น</b> (16th notes) นับ "1-e-&-a" และ ghost notes</li><li><b>สเกลและ arpeggio ในหลายตำแหน่ง</b> เชื่อมรูปมือไปทั้งคอเบส</li><li><b>เล่นตามเพลงจริง</b> เลือกเพลงที่ชอบ หาแท็บ แล้วฝึกช้าก่อนค่อยเร่ง</li></ul>
  <h3>แหล่งเรียนเพิ่ม</h3><div class="row"><a class="btn" href="https://www.youtube.com/@BassBuzz" target="_blank" rel="noopener">BassBuzz (YouTube) ↗</a><a class="btn" href="https://www.songsterr.com" target="_blank" rel="noopener">Songsterr ↗</a><a class="btn" href="https://www.ultimate-guitar.com" target="_blank" rel="noopener">Ultimate Guitar ↗</a></div></section>
  <section class="card"><h2>ทิปส์ทั่วไป</h2><ul class="how"><li>เล่นช้าแต่ถูก ดีกว่าเร็วแต่ผิด</li><li>ซ้อมทุกวัน วันละ 20–30 นาที ได้ผลดีกว่าซ้อมนานแค่อาทิตย์ละครั้ง</li><li>หน้าที่หลักของเบสคือเล่นคู่กับกลองให้แน่น</li><li>ฝึกหู: ฟังเพลงแล้วตั้งใจฟังแค่เบส นับ 1-2-3-4 ตามกลอง</li><li>ไม่ได้เสียบแอมป์ก็ฝึกนิ้วได้ ตอนดูคลิปหรืออ่านแท็บ</li><li>เจ็บปลายนิ้วนิดหน่อยเป็นเรื่องปกติ แต่ถ้าเจ็บข้อมือให้หยุดพัก</li></ul></section>
  <section class="card"><h2>ล้างข้อมูลความคืบหน้า</h2><p class="note">ข้อมูลเก็บไว้ในเบราว์เซอร์นี้เท่านั้น ถ้าเปลี่ยนเครื่องหรือล้างข้อมูลเบราว์เซอร์ ความคืบหน้าจะหายไป</p><div class="row" id="resetrow"><button class="btn ghost" data-act="reset1">ล้างข้อมูลทั้งหมด…</button></div></section>`}
-const VIEWS={home,practice,progress,lessons,setup,metronome:metro,next:nextv};
-function render(jump,keep){let r=location.hash.slice(1);if(!VIEWS[r])r='home';$('#view').innerHTML=VIEWS[r]();
+const VIEWS={home,practice,songs:songsView,progress,lessons,tricks,setup,metronome:metro,next:nextv};
+function render(jump,keep){let r=location.hash.slice(1),html;
+ if(r.startsWith('song-')){html=songView(r.slice(5));r='songs'}else{if(SPL.on)spStop();if(!VIEWS[r])r='home';html=VIEWS[r]()}
+ $('#view').innerHTML=html;
  $('#nav').innerHTML=ROUTES.map(([k,v])=>`<a href="#${k}" ${k===r?'aria-current="page"':''}>${v}</a>`).join('');
  const cur=$('#nav [aria-current]');cur&&cur.scrollIntoView({block:'nearest',inline:'center'});
  tPaint();if(jump){const el=document.getElementById(jump);el&&el.scrollIntoView()}else if(!keep)window.scrollTo(0,0)}
@@ -700,6 +951,25 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');i
  else if(a==='tgo'){touch(id);save();tGo(id)}else if(a==='treset')tReset(id);
  else if(a==='pluck')pluck(+b.dataset.f);
  else if(a==='go')goPractice(id);
+ else if(a==='sp-play'){SPL.on?spStop():spStart()}
+ else if(a==='sp-opt'||a==='sp-speed'||a==='sp-style'){const was=SPL.on,sg=songById(SPL.id);if(was)spStop();
+  if(a==='sp-opt')SPL.opt[b.dataset.k]=!SPL.opt[b.dataset.k];else if(a==='sp-speed')SPL.speed=+b.dataset.v;else if(sg)SPL.style[sg.id]=b.dataset.v;
+  saveSP();render(null,true);if(was)spStart()}
+ else if(a==='sfilter'){songFilter=b.dataset.k;render(null,true)}
+ else if(a==='thai-add'){form={title:b.dataset.t,artist:b.dataset.a,bpm:90,beats:4,chords:'',style:'r4'};songFilter='my';render('songform')}
+ else if(a==='my-new'){form={title:'',artist:'',bpm:90,beats:4,chords:'',style:'r4'};render('songform')}
+ else if(a==='my-cancel'){form=null;render(null,true)}
+ else if(a==='my-edit'){const sg=songById(id);form={title:sg.title,artist:sg.artist,bpm:sg.bpm,beats:sg.beats,chords:sg.chords,style:sg.style,editId:id};songFilter='my';location.hash='#songs';setTimeout(()=>{const f=$('#songform');f&&f.scrollIntoView()},50)}
+ else if(a==='my-save'){const f=form,err=$('#f-err'),{list,bad}=parseChords(f.chords,+f.beats||4),bpm=Math.round(+f.bpm);
+  if(!String(f.title||'').trim()){err.textContent='ใส่ชื่อเพลงก่อน';return}
+  if(!list.length){err.textContent='ใส่ทางคอร์ดอย่างน้อย 1 คอร์ด';return}
+  if(bad.length){err.textContent='แก้คอร์ดที่อ่านไม่ออกก่อน: '+bad.join(', ');return}
+  if(!(bpm>=40&&bpm<=200)){err.textContent='BPM ต้องอยู่ระหว่าง 40–200';return}
+  const rec={id:f.editId||('my-'+Date.now().toString(36)),my:true,tag:'my',title:String(f.title).trim().slice(0,80),artist:String(f.artist||'').trim().slice(0,80),bpm,beats:+f.beats===2?2:4,chords:String(f.chords).slice(0,2000),style:f.style||'r4',lvl:1};
+  const i=P.songs.findIndex(s=>s.id===rec.id);if(i>=0)P.songs[i]=rec;else P.songs.push(rec);save();form=null;toast('บันทึกเพลงแล้ว');location.hash='#song-'+rec.id}
+ else if(a==='my-del1'){$('#delrow').innerHTML=`<span>ลบเพลงนี้ออกจากเครื่อง?</span> <button class="btn hot sm" data-act="my-del2" data-id="${esc(id)}">ยืนยันลบ</button> <button class="btn ghost sm" data-act="my-del0">ยกเลิก</button>`}
+ else if(a==='my-del0')render(null,true);
+ else if(a==='my-del2'){spStop();P.songs=P.songs.filter(s=>s.id!==id);save();toast('ลบเพลงแล้ว');songFilter='my';location.hash='#songs'}
  else if(a==='install'&&installEvt){const p=installEvt;installEvt=null;p.prompt();p.userChoice.finally(()=>render(null,true))}
  else if(a==='clean'){const s=st(id);touch(id);if(s.clean.bpm!==M.bpm)s.clean={bpm:M.bpm,n:0};s.clean.n++;
   if(s.clean.n>=3){s.best=Math.max(s.best||0,M.bpm);s.next=Math.min(200,M.bpm+5);s.clean={bpm:M.bpm,n:0};
@@ -716,6 +986,10 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');i
  else if(a==='reset0')render(null,true);
  else if(a==='reset2'){P={ex:{},days:[],log:{},start:{},sess:null};save();toast('ล้างข้อมูลแล้ว');location.hash='#home';render()}
 });
+/* song form: keep typed values and refresh the bass line preview */
+document.addEventListener('input',ev=>{const t=ev.target;if(!form||!t.id||!t.id.startsWith('f-'))return;const k={'f-title':'title','f-artist':'artist','f-bpm':'bpm','f-beats':'beats','f-chords':'chords','f-style':'style'}[t.id];if(!k)return;form[k]=t.value;
+ if(k==='chords'||k==='beats'||k==='style'){const {list,bad}=parseChords(form.chords,+form.beats||4);const p=$('#f-prev');if(p)p.innerHTML=(list.length?'<p class="lbl">ตัวอย่างไลน์เบส</p>'+tabFrom(songRes({chords:form.chords,beats:+form.beats||4},form.style),2):'')+(bad.length?`<p class="err">อ่านคอร์ดนี้ไม่ออก: ${bad.map(esc).join(', ')}</p>`:'')}});
+document.addEventListener('change',ev=>{if(ev.target.id==='f-beats'||ev.target.id==='f-style')ev.target.dispatchEvent(new Event('input',{bubbles:true}))});
 document.addEventListener('keydown',ev=>{if(ev.code==='Space'&&!ev.target.closest('button,input,a,textarea')){ev.preventDefault();M.on?mStop():mStart()}});
 paintDock();render();
 }
