@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ฝึกเบสทุกวัน</title>
+<meta name="theme-color" content="#1b1311">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ฝึกเบส">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
@@ -345,6 +353,18 @@ function card(e){const s=st(e.id);
  </article>`}
 function refreshRuns(){document.querySelectorAll('[data-runwrap]').forEach(w=>w.innerHTML=runsHTML(BYID[w.dataset.runwrap]))}
 
+/* ---------- install as app (PWA) ---------- */
+let installEvt=null;
+const standalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function installHTML(){if(standalone())return '';
+ if(installEvt)return `<div class="card" style="padding:14px"><div class="row"><span style="flex:1">ติดตั้งเป็นแอปบนหน้าจอหลัก เปิดซ้อมได้แม้ไม่มีเน็ต</span><button class="btn" data-act="install">ติดตั้งแอป</button></div></div>`;
+ if(isIOS&&location.protocol==='https:')return `<p class="note">ติดตั้งเป็นแอป: กดปุ่มแชร์ใน Safari แล้วเลือก "เพิ่มไปยังหน้าจอโฮม" (Add to Home Screen)</p>`;
+ return ''}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(!location.hash||location.hash==='#home')render(null,true)});
+window.addEventListener('appinstalled',()=>{installEvt=null;toast('ติดตั้งแอปแล้ว');render(null,true)});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+
 /* ---------- views ---------- */
 function planFor(){if(P.sess&&P.sess.date===today())return P.sess;const lessonOk=EX.filter(e=>e.grp==='l1').every(e=>st(e.id).done>=3);P.sess={date:today(),plan:lessonOk?'dr':'l1',idx:0};save();return P.sess}
 function home(){const s=streak(),set=new Set(P.days),sess=planFor(),list=EX.filter(e=>e.grp===sess.plan),dn=list.filter(e=>doneToday(e.id)).length;
@@ -355,6 +375,7 @@ function home(){const s=streak(),set=new Set(P.days),sess=planFor(),list=EX.filt
  <div><div class="board" role="img" aria-label="วันที่ซ้อมใน 14 วันล่าสุด: ${P.days.filter(d=>d>=back(13)).length} วัน"><div class="frets">${frets}</div><div class="strings"><i></i><i></i><i></i><i></i></div></div><div class="daylbl">${lbl}</div>
  <p class="note" style="margin-top:6px">แต่ละเฟร็ตคือ 1 วัน จุดมุกคือวันที่ซ้อม (14 วันล่าสุด เฟร็ตขวาสุดคือวันนี้)</p></div>
  <div class="row"><a class="btn hot big" href="#practice">เริ่มซ้อมวันนี้ →</a><span class="note">วันนี้: ${PLANS[sess.plan].name} · เสร็จ ${dn}/${list.length}</span></div>
+ ${installHTML()}
  <div class="stats"><div class="stat"><b>${P.days.length}</b><small>วันที่ซ้อมทั้งหมด</small></div><div class="stat"><b>${EX.reduce((a,e)=>a+st(e.id).done,0)}</b><small>แบบฝึกที่ทำเสร็จ</small></div><div class="stat"><b>${Math.max(0,...EX.map(e=>st(e.id).best))||'–'}</b><small>BPM สูงสุด</small></div></div>
  </section>
  <section><h2>BPM สูงสุดของแต่ละแบบฝึก</h2><div class="list">${EX.map(e=>{const b=st(e.id).best;return `<a class="li" href="#${e.grp==='l1'?'lesson-1':'drills'}" data-jump="ex-${e.id}"><code>${e.code}</code><div>${e.name}${doneToday(e.id)?' <span class="check">✓</span>':''}<div class="meter"><i style="width:${b?Math.round((b-40)/160*100):0}%"></i></div></div><span class="bpm${b?'':' none'}">${b?b+' BPM':'–'}</span></a>`}).join('')}</div>
@@ -421,10 +442,10 @@ const VIEWS={home,practice,setup,gear,metronome:metro,
  'lesson-1':()=>group('l1','บทเรียนที่ 1','ประมาณ 20 นาที ที่ 60 BPM',`<section class="card"><h2>ข้อควรรู้</h2><ul class="how"><li>เจ็บปลายนิ้วนิดหน่อยเป็นเรื่องปกติ</li><li class="warn">ถ้าเจ็บข้อมือให้หยุดพัก</li><li>ซ้อม 3–4 วันจนคล่องแล้วค่อยขยับเป็น 70–80 BPM</li></ul></section>`),
  drills:()=>group('dr','ชุดแบบฝึก','ประมาณ 25 นาที ที่ 60 BPM · แบบฝึกละ 5 นาที'),
  'no-aux':noaux,next:nextv};
-function render(jump){let r=location.hash.slice(1);if(!VIEWS[r])r='home';$('#view').innerHTML=VIEWS[r]();
+function render(jump,keep){let r=location.hash.slice(1);if(!VIEWS[r])r='home';$('#view').innerHTML=VIEWS[r]();
  $('#nav').innerHTML=ROUTES.map(([k,v])=>`<a href="#${k}" ${k===r?'aria-current="page"':''}>${v}</a>`).join('');
  const cur=$('#nav [aria-current]');cur&&cur.scrollIntoView({block:'nearest',inline:'center'});
- tPaint();if(jump){const el=document.getElementById(jump);el&&el.scrollIntoView()}else window.scrollTo(0,0)}
+ tPaint();if(jump){const el=document.getElementById(jump);el&&el.scrollIntoView()}else if(!keep)window.scrollTo(0,0)}
 let pendingJump=null;
 window.addEventListener('hashchange',()=>{render(pendingJump);pendingJump=null});
 
@@ -436,6 +457,7 @@ document.addEventListener('click',ev=>{const j=ev.target.closest('[data-jump]');
  else if(a==='sub8'){M.sub=2;saveM();startAt(60)}
  else if(a==='tgo')tGo(id);else if(a==='treset')tReset(id);
  else if(a==='pluck')pluck(+b.dataset.f);
+ else if(a==='install'&&installEvt){const p=installEvt;installEvt=null;p.prompt();p.userChoice.finally(()=>render(null,true))}
  else if(a==='clean'){const s=st(id);if(s.clean.bpm!==M.bpm)s.clean={bpm:M.bpm,n:0};s.clean.n++;
   if(s.clean.n>=3){s.best=Math.max(s.best||0,M.bpm);s.next=Math.min(200,M.bpm+5);s.clean={bpm:M.bpm,n:0};save();toast('เล่นได้ 3 รอบติดที่ '+M.bpm+' BPM! ลองเพิ่มเป็น '+s.next+' BPM');render('ex-'+id)}
   else{save();refreshRuns()}}
