@@ -285,7 +285,7 @@ code{font-family:var(--f-mono)}
 .gd-foot{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .gd-skip{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:14px}
 .gd-skip input{width:20px;height:20px;accent-color:var(--led)}
-@media (max-width:420px){.reqbtn{padding:8px 12px;font-size:15px}.brand{font-size:0;gap:0}.brand i{width:12px;height:12px}}
+
 @media (prefers-reduced-motion:reduce){.reqbtn{animation:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -296,7 +296,6 @@ code{font-family:var(--f-mono)}
   <a class="brand" href="#home"><i></i>ฝึกเบส</a>
   <span class="grow"></span>
   <nav class="nav" id="nav" aria-label="เมนูหลัก"></nav>
-  <button class="reqbtn" data-act="req-open" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3v9.2A3 3 0 1 0 10 15V7h5V3z" fill="currentColor"/></svg>ขอเพลง</button>
 </div></header>
 <div class="modal" id="reqm" hidden role="dialog" aria-modal="true" aria-labelledby="req-h">
  <div class="sheet">
@@ -630,7 +629,6 @@ const ROUTES=[
  ['metronome','เมโทรนอม','<path d="M7.5 3h5l3 14h-11z"/><path d="M10 13.5l4-8"/><path d="M5.5 13.5h9"/>'],
  ['setup','เตรียมตัว','<path d="M4 5h12M4 10h12M4 15h12"/><circle cx="8" cy="5" r="1.8" fill="var(--bg)"/><circle cx="13" cy="10" r="1.8" fill="var(--bg)"/><circle cx="6.5" cy="15" r="1.8" fill="var(--bg)"/>'],
  ['lessons','บทเรียน','<path d="M10 5.5C8.5 4 6 3.5 3 3.8v11.5c3-.3 5.5.2 7 1.7 1.5-1.5 4-2 7-1.7V3.8c-3-.3-5.5.2-7 1.7z"/><path d="M10 5.5V17"/>'],
- ['songs','เล่นเพลง','<path d="M8 15V4.5l9-2V13"/><circle cx="5.5" cy="15" r="2.5"/><circle cx="14.5" cy="13" r="2.5"/>'],
  ['tricks','ทริคช่วยจำ','<path d="M7 13.5c-1.5-1-2.5-2.7-2.5-4.5a5.5 5.5 0 0 1 11 0c0 1.8-1 3.5-2.5 4.5v1.5H7z"/><path d="M7.5 17.5h5"/>'],
  ['progress','ความคืบหน้า','<path d="M3 17h14"/><path d="M5.5 17v-5M10 17V7M14.5 17V3.5"/>'],
  ['next','ขั้นต่อไป','<path d="M5 17.5V3"/><path d="M5 3.5h10l-2.5 3.5L15 10.5H5"/>']];
@@ -1038,10 +1036,10 @@ function fpHTML(sg){return `<section class="card" id="fp"><h2>เล่นตา
    <p class="note">ไฟจะวนตามชุดคอร์ดของเพลงนี้ ถ้าคอร์ดที่ใส่เป็นแค่ท่อนเดียว ให้ตั้งวน A–B ไว้ที่ท่อนนั้น · เพลงที่จังหวะเปลี่ยนกลางเพลง ไฟอาจคลาด</p></div>`:''}
  </div>
  <p class="note">"ลดเบส" ตัดเสียงย่านต่ำออก (กลองเตะจะเบาลงด้วย) ถ้าอยากได้เวอร์ชันตัดเบสเป๊ะ ใช้แอปแยกเสียงเครื่องดนตรี (stem separation) ทำไฟล์ก่อน แล้วเปิดที่นี่ · ใช้ไฟล์ที่คุณมีสิทธิ์ใช้</p></section>`}
-function songView(id){const sg=songById(id);if(!sg)return `<section><h1>ไม่พบเพลงนี้</h1><div class="row"><a class="btn" href="#songs">← เพลงทั้งหมด</a></div></section>`;
+function songView(id){const sg=songById(id);if(!sg)return `<section><h1>ไม่พบเพลงนี้</h1><div class="row"><a class="btn" href="#practice">← กลับไปฝึก</a></div></section>`;
  if(SPL.id!==id&&SPL.on)spStop();SPL.id=id;const style=styleOf(sg),r=songRes(sg,style),chordSong=!sg.notes&&!sg.tab;
  const tg=(k,l)=>`<button class="chip" data-act="sp-opt" data-k="${k}" aria-pressed="${!!SPL.opt[k]}">${l}</button>`;
- return `<section><a href="#songs" class="note">← เพลงทั้งหมด</a><h1>${esc(sg.title)}</h1><p class="lead">${esc(sg.artist||'')}</p>
+ return `<section><a href="#practice" class="note" onclick="if(history.length>1){history.back();return false}">← กลับ</a><h1>${esc(sg.title)}</h1><p class="lead">${esc(sg.artist||'')}</p>
  <div class="meta"><span class="pill n">${+sg.bpm} BPM</span><span class="pill ${sg.lvl>1?'p':'y'}">${sg.lvl>1?'ปานกลาง':'ง่าย'}</span>${sg.my?'<span class="pill n">เพลงของฉัน</span>':''}</div>
  ${sg.note?`<p class="note">${esc(sg.note)}</p>`:''}${sg.src?`<p class="note">คอร์ดจาก <a href="https://www.dochord.com/${esc(sg.src)}/" target="_blank" rel="noopener">dochord.com ↗</a> · เว็บนี้ให้คอร์ดละ 1 ห้องโดยประมาณ ฟังเพลงจริงแล้วปรับความเร็วหรือเลือก "เพลงของฉัน" ไปแก้ได้</p>`:''}
  <div class="row">${sg.my?shareLink(sg):''}${sg.tag!=='prog'?ytLink(sg.title+' '+(sg.artist||''),'ฟังเพลงจริงบน YouTube'):''}${sg.my?`<button class="btn ghost sm" data-act="my-edit" data-id="${esc(id)}">แก้ไข</button><span id="delrow"><button class="btn ghost sm" data-act="my-del1" data-id="${esc(id)}">ลบเพลงนี้</button></span>`:''}</div></section>
@@ -1056,8 +1054,7 @@ function songView(id){const sg=songById(id);if(!sg)return `<section><h1>ไม�
  </section>
  <section><p class="lbl">Tab</p>${sg.tab?`<pre class="tab">${tabHTML(sg.tab)}</pre>`:tabFrom(r)}
  <p class="note">${chordSong?'นิ้ว: โน้ตตัวต้นใช้นิ้วชี้ · ตัวที่ 5 ใช้นิ้วนาง (ขึ้น 1 สาย ขึ้น 2 เฟร็ต) · octave ใช้นิ้วก้อย · 0 = สายเปล่า':'ใช้หนึ่งนิ้วต่อหนึ่งเฟร็ต ดูผังนิ้วเพิ่มเติมได้ในหน้าบทเรียน'}</p></section>
- ${ytHTML(sg)}
- ${fpHTML(sg)}`}
+`}
 
 /* ---------- memory tricks page ---------- */
 function tricks(){const T=(h,items)=>`<section class="card"><h2>${h}</h2><ul class="how">${items.map(i=>`<li>${i}</li>`).join('')}</ul></section>`;
@@ -1070,7 +1067,7 @@ function tricks(){const T=(h,items)=>`<section class="card"><h2>${h}</h2><ul cla
  ${dia({cap:'<b>ตัว L</b>: ตัวต้น – 5 – octave ใช้ได้กับทุกคอร์ด',from:2,to:6,dots:[{s:'E',f:3,fi:1},{s:'A',f:5,fi:3},{s:'D',f:5,fi:4}]})}${legend}</section>
  ${T('สเกลและคอร์ด',['เมเจอร์ = <b>เต็ม เต็ม ครึ่ง เต็ม เต็ม เต็ม ครึ่ง</b> (เต็ม 2 เฟร็ต ครึ่ง 1 เฟร็ต)','ไมเนอร์ = เมเจอร์ที่<b>ตัวที่ 3 ต่ำลง 1 เฟร็ต</b>','คู่เมเจอร์–ไมเนอร์ที่ใช้โน้ตชุดเดียวกัน: <b>ไมเนอร์อยู่ต่ำกว่า 3 เฟร็ต</b> (C → Am, G → Em)','Arpeggio = <b>ข้ามทีละตัว</b> 1 – 3 – 5 เหมือน โด – มี – ซอล'])}
  ${T('จังหวะ',['ดีดทุกคลิก <b>เสียงสูง = จังหวะที่ 1</b> ของห้อง','เขบ็ต 1 ชั้น: "และ" คือ<b>ตอนเท้ายกขึ้น</b>','จังหวะพักก็ต้องนับออกเสียง','<b>3 รอบไม่ผิด → +5 BPM</b> ช้าแต่ถูกดีกว่าเร็วแต่ผิด','บลูส์ 12 ห้อง: <b>4 – 2 – 2 – 1 – 1 – 1 – 1</b>'])}
- ${T('ทางคอร์ดยอดฮิต (ใช้ได้หลายพันเพลง)',['<b>I – V – vi – IV</b>: คีย์ C = C G Am F · คีย์ G = G D Em C · คีย์ D = D A Bm G','<b>vi – IV – I – V</b>: Am F C G (แบบเดียวกันแต่เริ่มจากไมเนอร์)','<b>I – vi – IV – V</b>: C Am F G (เพลงยุค 50s และเพลงหวาน)','ลองเล่นได้ในเมนู <a href="#songs">เล่นเพลง</a> หมวด "ทางคอร์ดฝึก"'])}`}
+ ${T('ทางคอร์ดยอดฮิต (ใช้ได้หลายพันเพลง)',['<b>I – V – vi – IV</b>: คีย์ C = C G Am F · คีย์ G = G D Em C · คีย์ D = D A Bm G','<b>vi – IV – I – V</b>: Am F C G (แบบเดียวกันแต่เริ่มจากไมเนอร์)','<b>I – vi – IV – V</b>: C Am F G (เพลงยุค 50s และเพลงหวาน)'])}`}
 
 /* ---------- install as app (PWA) ---------- */
 let installEvt=null;
@@ -1164,10 +1161,10 @@ function nextv(){return `<section><h1>ขั้นต่อไป</h1><p class="
  <h3>แหล่งเรียนเพิ่ม</h3><div class="row"><a class="btn" href="https://www.youtube.com/@BassBuzz" target="_blank" rel="noopener">BassBuzz (YouTube) ↗</a><a class="btn" href="https://www.songsterr.com" target="_blank" rel="noopener">Songsterr ↗</a><a class="btn" href="https://www.ultimate-guitar.com" target="_blank" rel="noopener">Ultimate Guitar ↗</a></div></section>
  <section class="card"><h2>ทิปส์ทั่วไป</h2><ul class="how"><li>เล่นช้าแต่ถูก ดีกว่าเร็วแต่ผิด</li><li>ซ้อมทุกวัน วันละ 20–30 นาที ได้ผลดีกว่าซ้อมนานแค่อาทิตย์ละครั้ง</li><li>หน้าที่หลักของเบสคือเล่นคู่กับกลองให้แน่น</li><li>ฝึกหู: ฟังเพลงแล้วตั้งใจฟังแค่เบส นับ 1-2-3-4 ตามกลอง</li><li>ไม่ได้เสียบแอมป์ก็ฝึกนิ้วได้ ตอนดูคลิปหรืออ่านแท็บ</li><li>เจ็บปลายนิ้วนิดหน่อยเป็นเรื่องปกติ แต่ถ้าเจ็บข้อมือให้หยุดพัก</li></ul></section>
  <section class="card"><h2>ล้างข้อมูลความคืบหน้า</h2><p class="note">ข้อมูลเก็บไว้ในเบราว์เซอร์นี้เท่านั้น ถ้าเปลี่ยนเครื่องหรือล้างข้อมูลเบราว์เซอร์ ความคืบหน้าจะหายไป</p><div class="row" id="resetrow"><button class="btn ghost" data-act="reset1">ล้างข้อมูลทั้งหมด…</button></div></section>`}
-const VIEWS={home,practice,songs:songsView,progress,lessons,tricks,setup,metronome:metro,next:nextv};
+const VIEWS={home,practice,progress,lessons,tricks,setup,metronome:metro,next:nextv};
 function render(jump,keep){let r=location.hash.slice(1),html;
- if(r.startsWith('song-')){html=songView(r.slice(5));r='songs'}else{if(SPL.on)spStop();if(!VIEWS[r])r='home';html=VIEWS[r]()}
- if(r!=='songs'&&FP.el&&!FP.el.paused)FP.el.pause();
+ if(r.startsWith('song-')){html=songView(r.slice(5));r='practice'}else{if(SPL.on)spStop();if(!VIEWS[r])r='home';html=VIEWS[r]()}
+ if(FP.el&&!FP.el.paused)FP.el.pause();
  ytTeardown();$('#view').innerHTML=html;fpPaint();ytMountFor()
  $('#nav').innerHTML=ROUTES.map(([k,v,ic])=>`<a href="#${k}" ${k===r?'aria-current="page"':''}><svg viewBox="0 0 20 20" aria-hidden="true">${ic}</svg>${v}</a>`).join('');
  tPaint();if(jump){const el=document.getElementById(jump);el&&el.scrollIntoView()}else if(!keep)window.scrollTo(0,0)}
