@@ -236,6 +236,8 @@ pre.tab .s{color:var(--string)}
 .seg2{display:flex;flex-wrap:wrap;gap:6px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .fpui{display:grid;gap:10px}
+.ytwrap{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+.ytwrap iframe,.ytwrap>div{position:absolute;inset:0;width:100%;height:100%;border:0}
 .fpsync{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:12px}
 #fp-seek{width:100%;accent-color:var(--led);height:32px}
 .mono{font-family:var(--f-mono)}
@@ -961,7 +963,7 @@ function drum(t,kind){const c=M.ctx,g=c.createGain();g.connect(c.destination);
  else{f.type='highpass';f.frequency.value=7000;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(kind==='H'?.09:.05,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.045);src.start(t);src.stop(t+.06)}}
 const styleOf=sg=>SPL.style[sg.id]||sg.style||'r4';
 function spStart(){const sg=songById(SPL.id);if(!sg)return;if(M.on)mStop();ac();const c=M.ctx;SPL.res=songRes(sg,styleOf(sg));if(!SPL.res.ev.length){toast('เพลงนี้ยังไม่มีโน้ต');return}
- if(FP.el&&!FP.el.paused)FP.el.pause();SPL.kh=keysHits(SPL.res);SPL.ki=0;
+ if(FP.el&&!FP.el.paused)FP.el.pause();ytPause();SPL.kh=keysHits(SPL.res);SPL.ki=0;
  SPL.spb=60/(sg.bpm*SPL.speed);SPL.t0=c.currentTime+.15+4*SPL.spb;SPL.q=[];
  for(let i=0;i<4;i++){const t=SPL.t0-(4-i)*SPL.spb;click(t,i===0?0:1);SPL.q.push({t,cnt:i+1})}
  SPL.ni=0;SPL.kb=0;SPL.on=true;spSched();SPL.iv=setInterval(()=>{spSched();spDraw()},25);spPaint();try{navigator.wakeLock.request('screen').then(w=>SPL.wl=w).catch(()=>{})}catch(e){}}
@@ -1054,6 +1056,7 @@ function songView(id){const sg=songById(id);if(!sg)return `<section><h1>ไม�
  </section>
  <section><p class="lbl">Tab</p>${sg.tab?`<pre class="tab">${tabHTML(sg.tab)}</pre>`:tabFrom(r)}
  <p class="note">${chordSong?'นิ้ว: โน้ตตัวต้นใช้นิ้วชี้ · ตัวที่ 5 ใช้นิ้วนาง (ขึ้น 1 สาย ขึ้น 2 เฟร็ต) · octave ใช้นิ้วก้อย · 0 = สายเปล่า':'ใช้หนึ่งนิ้วต่อหนึ่งเฟร็ต ดูผังนิ้วเพิ่มเติมได้ในหน้าบทเรียน'}</p></section>
+ ${ytHTML(sg)}
  ${fpHTML(sg)}`}
 
 /* ---------- memory tricks page ---------- */
@@ -1165,7 +1168,7 @@ const VIEWS={home,practice,songs:songsView,progress,lessons,tricks,setup,metrono
 function render(jump,keep){let r=location.hash.slice(1),html;
  if(r.startsWith('song-')){html=songView(r.slice(5));r='songs'}else{if(SPL.on)spStop();if(!VIEWS[r])r='home';html=VIEWS[r]()}
  if(r!=='songs'&&FP.el&&!FP.el.paused)FP.el.pause();
- $('#view').innerHTML=html;fpPaint();
+ ytTeardown();$('#view').innerHTML=html;fpPaint();ytMountFor()
  $('#nav').innerHTML=ROUTES.map(([k,v,ic])=>`<a href="#${k}" ${k===r?'aria-current="page"':''}><svg viewBox="0 0 20 20" aria-hidden="true">${ic}</svg>${v}</a>`).join('');
  tPaint();if(jump){const el=document.getElementById(jump);el&&el.scrollIntoView()}else if(!keep)window.scrollTo(0,0)}
 window.addEventListener('hashchange',()=>{navOpen(false);render()});
@@ -1195,7 +1198,9 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');i
   navigator.clipboard.writeText(txt).then(()=>toast('คัดลอกแล้ว')).catch(()=>{$('#r-msg').value=txt;$('#r-msg').select();toast('เลือกข้อความไว้แล้ว กดคัดลอกเองได้เลย')})}
  else if(a==='sp-opt'||a==='sp-speed'||a==='sp-style'){const was=SPL.on,sg=songById(SPL.id);if(was)spStop();
   if(a==='sp-opt')SPL.opt[b.dataset.k]=!SPL.opt[b.dataset.k];else if(a==='sp-speed')SPL.speed=+b.dataset.v;else if(sg)SPL.style[sg.id]=b.dataset.v;
-  saveSP();render(null,true);if(was)spStart()}
+  saveSP();if(a==='sp-style')render(null,true);else{/* update the chips in place so a playing YouTube clip is not reloaded */
+   document.querySelectorAll('[data-act=sp-opt]').forEach(c=>c.setAttribute('aria-pressed',!!SPL.opt[c.dataset.k]));document.querySelectorAll('[data-act=sp-speed]').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.v===SPL.speed))}
+  if(was)spStart()}
  else if(a==='sfilter'){songFilter=b.dataset.k;render(null,true)}
  else if(a==='thai-add'){form={title:b.dataset.t,artist:b.dataset.a,bpm:90,beats:4,chords:'',style:'r4'};songFilter='my';render('songform');if(!P.noGuide)gdOpen()}
  else if(a==='my-new'){form={title:'',artist:'',bpm:90,beats:4,chords:'',style:'r4'};render('songform');if(!P.noGuide)gdOpen()}
@@ -1309,16 +1314,17 @@ document.addEventListener('keydown',ev=>{if($('#gdm').hidden)return;if(ev.key===
 /* play along with the student's own audio file: bass cut (high-pass), slower speed, A-B loop. The file never leaves the device */
 const FP={el:null,url:null,name:'',node:null,hp:[],bass:'off',speed:1,A:null,B:null,iv:0,drag:false,sync:false,res:null,rk:'',last:-2,taps:[]};
 const curSong=()=>location.hash.startsWith('#song-')?songById(location.hash.slice(6)):null;
-function syncOf(sg){P.sync=P.sync||{};return P.sync[sg.id]||(P.sync[sg.id]={off:null,bpm:+sg.bpm})}
+function syncOf(sg,pre){P.sync=P.sync||{};const k=(pre||'')+sg.id;return P.sync[k]||(P.sync[k]={off:null,bpm:+sg.bpm})}
 function fpClearLights(){document.querySelectorAll('.dc.hit').forEach(d=>d.classList.remove('hit'));document.querySelectorAll('#sp-ch .cc.on,#sp-beats i.on').forEach(d=>d.classList.remove('on'));FP.last=-2}
 /* follow the student's own file: beat = (time - start of bar 1) x BPM / 60, looped over the song's chord chart */
-function fpSyncDraw(){if(!FP.sync||!FP.el||SPL.on)return;const sg=curSong();if(!sg)return;const so=syncOf(sg);if(so.off==null)return;
- const key=sg.id+styleOf(sg);if(FP.rk!==key){FP.res=songRes(sg,styleOf(sg));FP.rk=key;FP.last=-2}
- const r=FP.res,beat=(FP.el.currentTime-so.off)*so.bpm/60,nw=$('#sp-now'),pos=$('#sp-pos');if(!r.ev.length)return;
- if(beat<0){if(FP.last!==-1)fpClearLights();FP.last=-1;if(nw)nw.textContent=beat>=-4?'นับ '+(Math.floor(beat)+5):'รอ';if(pos)pos.textContent='รอเพลงเข้าห้องแรก…';return}
+function syncDraw(st,sg,so,time){if(so.off==null)return;
+ const key=sg.id+styleOf(sg);if(st.rk!==key){st.res=songRes(sg,styleOf(sg));st.rk=key;st.last=-2}
+ const r=st.res,beat=(time-so.off)*so.bpm/60,nw=$('#sp-now'),pos=$('#sp-pos');if(!r.ev.length)return;
+ if(beat<0){if(st.last!==-1)fpClearLights();st.last=-1;if(nw)nw.textContent=beat>=-4?'นับ '+(Math.floor(beat)+5):'รอ';if(pos)pos.textContent='รอเพลงเข้าห้องแรก…';return}
  const bm=beat%r.total;let i=-1;for(let k=0;k<r.ev.length;k++){if(r.ev[k].b<=bm+1e-6)i=k;else break}
  const bt=Math.floor(bm)%4;document.querySelectorAll('#sp-beats i').forEach((b,k)=>b.classList.toggle('on',k===bt));
- if(i!==FP.last){FP.last=i;if(i>=0)litEv(r.ev[i],r)}}
+ if(i!==st.last){st.last=i;if(i>=0)litEv(r.ev[i],r)}}
+function fpSyncDraw(){if(!FP.sync||!FP.el||SPL.on)return;const sg=curSong();if(!sg)return;syncDraw(FP,sg,syncOf(sg),FP.el.currentTime)}
 function fpSyncPaint(){const t=$('#fp-synct');if(!t)return;const sg=curSong();if(!sg)return;const so=syncOf(sg);
  t.setAttribute('aria-pressed',FP.sync);t.textContent='ไฟตามไฟล์: '+(FP.sync?'เปิด':'ปิด');
  $('#fp-off').textContent=so.off==null?'ยังไม่ตั้งจุดเริ่ม':'เริ่มที่ '+fmtT(so.off)+'.'+String(Math.round((so.off%1)*100)).padStart(2,'0');
@@ -1344,7 +1350,7 @@ document.addEventListener('change',ev=>{if(ev.target.id!=='fp-file')return;const
 document.addEventListener('input',ev=>{if(ev.target.id!=='fp-seek'||!FP.el)return;FP.drag=true;FP.el.currentTime=+ev.target.value;fpSyncDraw();$('#fp-time').textContent=fmtT(FP.el.currentTime)+' / '+fmtT(FP.el.duration)});
 document.addEventListener('change',ev=>{if(ev.target.id==='fp-seek')FP.drag=false});
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act^="fp-"]');if(!b||!FP.el||!FP.url)return;const a=b.dataset.act,el=FP.el;
- if(a==='fp-play'){fpGraph();if(el.paused){if(SPL.on)spStop();fpRate();const pr=el.play();pr&&pr.catch&&pr.catch(()=>toast('เล่นไฟล์นี้ไม่ได้ ลองไฟล์ mp3 หรือ m4a'))}else el.pause()}
+ if(a==='fp-play'){fpGraph();if(el.paused){if(SPL.on)spStop();ytPause();fpRate();const pr=el.play();pr&&pr.catch&&pr.catch(()=>toast('เล่นไฟล์นี้ไม่ได้ ลองไฟล์ mp3 หรือ m4a'))}else el.pause()}
  else if(a==='fp-back')el.currentTime=Math.max(0,el.currentTime-5);
  else if(a==='fp-fwd')el.currentTime=Math.min(el.duration||0,el.currentTime+5);
  else if(a==='fp-bass'){FP.bass=b.dataset.v;if(FP.node)fpBass()}
@@ -1361,6 +1367,47 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act^="fp
    if(FP.taps.length>=4){const d=(FP.taps[FP.taps.length-1]-FP.taps[0])/(FP.taps.length-1);so.bpm=Math.max(40,Math.min(220,Math.round(60000/d)))}else{b.textContent='แตะต่อ… ('+FP.taps.length+')';setTimeout(()=>{b.textContent='แตะตามจังหวะ'},1500)}}
   save();FP.last=-2;fpSyncDraw()}
  fpPaint()});
+
+/* play along with the real song on YouTube (vocals included): the student pastes a link, YouTube's own player plays it, and the note lights follow the video's clock */
+const YTS={player:null,vid:null,sync:true,iv:0,res:null,rk:'',last:-2,taps:[],apiP:null,err:''};
+const ytId=u=>{u=String(u||'').trim();const m=u.match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/)||u.match(/^([\w-]{11})$/);return m?m[1]:null};
+function ytApi(){if(window.YT&&YT.Player)return Promise.resolve();if(YTS.apiP)return YTS.apiP;
+ YTS.apiP=new Promise((res,rej)=>{const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{prev&&prev();res()};const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=()=>{YTS.apiP=null;rej()};document.head.appendChild(sc)});return YTS.apiP}
+function ytHTML(sg){const vid=(P.yt||{})[sg.id];return `<section class="card" id="yt"><h2>เล่นตามเพลงจริงบน YouTube (มีเสียงร้อง)</h2>
+ <p class="note">วางลิงก์คลิปเพลงนี้จาก YouTube แล้วตั้งจุดเริ่มกับจังหวะครั้งเดียว ไฟบนคอเบสจะวิ่งตามเพลงจริง เว็บจำคลิปไว้ให้</p>
+ <div class="row"><input id="yt-url" type="url" inputmode="url" placeholder="วางลิงก์ YouTube เช่น https://youtu.be/..." style="flex:1;min-width:200px" value="${vid?'https://youtu.be/'+vid:''}"><button class="btn hot" data-act="yt-set">ใช้คลิปนี้</button>${ytLink(sg.title+' '+(sg.artist||''),'หาคลิป')}</div>
+ <p class="err" id="yt-err"></p>
+ <div id="yt-box" class="fpui"${vid?'':' hidden'}>
+  <div class="ytwrap"><div id="yt-player"></div></div>
+  <div class="fpsync" style="border:0;padding:0"><div class="row"><button class="chip" data-act="yt-sync" aria-pressed="true" id="yt-synct">ไฟตามคลิป: เปิด</button><button class="btn sm ghost" data-act="yt-clear">เอาคลิปออก</button></div>
+   <ol class="how"><li>กดเล่นคลิป พอถึงตอนที่คอร์ดแรก (${esc(songRes(sg,styleOf(sg)).ch[0]?songRes(sg,styleOf(sg)).ch[0].name:'โน้ตแรก')}) เริ่ม กด <b>จุดนี้คือจังหวะ 1</b></li><li>แตะ <b>แตะตามจังหวะ</b> ตามกลองในเพลง 6–8 ครั้ง</li><li>ไฟขึ้นก่อนหรือหลังเพลง กด <b>ไฟเร็วไป</b> / <b>ไฟช้าไป</b></li></ol>
+   <div class="row"><button class="btn sm hot" data-act="yt-mark">จุดนี้คือจังหวะ 1</button><span class="mono" id="yt-off">–</span><button class="btn sm ghost" data-act="yt-nudge" data-v="0.05">ไฟเร็วไป</button><button class="btn sm ghost" data-act="yt-nudge" data-v="-0.05">ไฟช้าไป</button></div>
+   <div class="row"><button class="btn sm ghost" data-act="yt-bpm" data-v="-1" aria-label="ลด BPM">−</button><span class="mono" id="yt-bpmv">– BPM</span><button class="btn sm ghost" data-act="yt-bpm" data-v="1" aria-label="เพิ่ม BPM">+</button><button class="btn sm" data-act="yt-tap">แตะตามจังหวะ</button></div>
+   <p class="note">คอร์ดในเว็บเป็นช่วงต้นเพลงแล้วเล่นวน และความยาวคอร์ดเป็นค่าโดยประมาณ ไฟจึงอาจคลาดกับเพลงจริงในบางท่อน กด "จุดนี้คือจังหวะ 1" ใหม่ตรงท่อนที่อยากซ้อมได้เลย</p></div>
+ </div></section>`}
+const ytTime=()=>{try{return YTS.player&&YTS.player.getCurrentTime?YTS.player.getCurrentTime():0}catch(e){return 0}};
+function ytPause(){try{YTS.player&&YTS.player.pauseVideo&&YTS.player.pauseVideo()}catch(e){}}
+function ytTeardown(){clearInterval(YTS.iv);YTS.iv=0;if(YTS.player){try{YTS.player.destroy()}catch(e){}}YTS.player=null;YTS.vid=null;YTS.last=-2}
+function ytDraw(){if(!YTS.sync||SPL.on||!YTS.player)return;const sg=curSong();if(!sg)return;syncDraw(YTS,sg,syncOf(sg,'yt:'),ytTime())}
+function ytPaint(){const sg=curSong();if(!sg||!$('#yt-synct'))return;const so=syncOf(sg,'yt:');$('#yt-synct').setAttribute('aria-pressed',YTS.sync);$('#yt-synct').textContent='ไฟตามคลิป: '+(YTS.sync?'เปิด':'ปิด');
+ $('#yt-off').textContent=so.off==null?'ยังไม่ตั้งจุดเริ่ม':'เริ่มที่ '+fmtT(so.off)+'.'+String(Math.round((so.off%1)*100)).padStart(2,'0');$('#yt-bpmv').textContent=so.bpm+' BPM'}
+async function ytMountFor(){const sg=curSong();if(!sg||!$('#yt-player'))return;const vid=(P.yt||{})[sg.id];ytPaint();if(!vid)return;
+ try{await ytApi()}catch(e){$('#yt-err').textContent='โหลดเครื่องเล่น YouTube ไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่';return}
+ if(curSong()!==sg||!$('#yt-player'))return;YTS.vid=vid;YTS.err='';
+ YTS.player=new YT.Player('yt-player',{videoId:vid,playerVars:{playsinline:1,rel:0,modestbranding:1},events:{
+  onStateChange:e=>{clearInterval(YTS.iv);YTS.iv=0;if(e.data===1){if(SPL.on)spStop();if(FP.el&&!FP.el.paused)FP.el.pause();YTS.iv=setInterval(ytDraw,40)}ytDraw()},
+  onError:e=>{const el=$('#yt-err');if(el)el.textContent=(e.data===101||e.data===150)?'เจ้าของคลิปนี้ไม่อนุญาตให้เปิดในเว็บอื่น ลองคลิปอื่น เช่น Official Audio หรือ Lyric Video':'เปิดคลิปนี้ไม่ได้ ลองลิงก์อื่น'}}})}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act^="yt-"]');if(!b)return;const sg=curSong();if(!sg)return;const a=b.dataset.act;
+ if(a==='yt-set'){const id=ytId($('#yt-url').value);if(!id){$('#yt-err').textContent='ลิงก์นี้ไม่ใช่ลิงก์ YouTube ลองคัดลอกจากปุ่ม "แชร์" ใน YouTube';return}P.yt=P.yt||{};P.yt[sg.id]=id;save();render(null,true);return}
+ if(a==='yt-clear'){if(P.yt)delete P.yt[sg.id];save();render(null,true);return}
+ const so=syncOf(sg,'yt:');
+ if(a==='yt-sync'){YTS.sync=!YTS.sync;if(!YTS.sync)fpClearLights()}
+ else if(a==='yt-mark'){if(!YTS.player)return;so.off=ytTime();YTS.sync=true;if(SPL.on)spStop();toast('ตั้งจุดเริ่มแล้ว ดูว่าไฟตรงกับเพลงไหม')}
+ else if(a==='yt-nudge'){if(so.off==null)so.off=ytTime();so.off=Math.max(0,so.off+(+b.dataset.v))}
+ else if(a==='yt-bpm')so.bpm=Math.max(40,Math.min(220,so.bpm+(+b.dataset.v)));
+ else if(a==='yt-tap'){const n=performance.now();if(YTS.taps.length&&n-YTS.taps[YTS.taps.length-1]>2000)YTS.taps=[];YTS.taps.push(n);YTS.taps=YTS.taps.slice(-9);
+  if(YTS.taps.length>=4){const d=(YTS.taps[YTS.taps.length-1]-YTS.taps[0])/(YTS.taps.length-1);so.bpm=Math.max(40,Math.min(220,Math.round(60000/d)))}else{b.textContent='แตะต่อ… ('+YTS.taps.length+')';setTimeout(()=>{b.textContent='แตะตามจังหวะ'},1500)}}
+ save();YTS.last=-2;ytPaint();ytDraw()});
 
 /* song form: keep typed values and refresh the bass line preview */
 document.addEventListener('input',ev=>{const t=ev.target;if(!form||!t.id||!t.id.startsWith('f-'))return;const k={'f-title':'title','f-artist':'artist','f-bpm':'bpm','f-beats':'beats','f-chords':'chords','f-style':'style'}[t.id];if(!k)return;form[k]=t.value;
