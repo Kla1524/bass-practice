@@ -57,7 +57,9 @@ button:disabled{opacity:.45;cursor:default}
 .top .grow{flex:1}
 /* menu: a column on the left, top to bottom */
 .nav{position:fixed;left:0;top:calc(var(--hh) + env(safe-area-inset-top,0px));bottom:0;width:var(--side);z-index:30;display:flex;flex-direction:column;gap:2px;overflow-y:auto;background:var(--bg);border-right:1px solid var(--line);padding:12px 10px calc(110px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
-.nav a{flex:none;display:block;text-decoration:none;color:var(--muted);padding:12px 14px;border-radius:10px;font-size:16px;white-space:nowrap}
+.nav a{flex:none;display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--muted);padding:12px 14px;border-radius:10px;font-size:16px;white-space:nowrap}
+.nav svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.nav a[aria-current] svg{color:var(--led);opacity:1}
 .nav a:hover{color:var(--bone);background:var(--wood)}
 .nav a[aria-current]{color:var(--bone);background:var(--wood2);box-shadow:inset 3px 0 0 var(--led);font-weight:600}
 .menubtn{display:none;flex:none;align-items:center;gap:6px;min-height:42px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--wood2);font-weight:600}
@@ -613,7 +615,17 @@ const TRICK={
 };
 const BYID=Object.fromEntries(EX.map(e=>[e.id,e]));
 const LOF=Object.fromEntries(LESSONS.flatMap((L,i)=>L.ex.map(id=>[id,i])));
-const ROUTES=[['home','วันนี้'],['practice','ฝึก'],['songs','เล่นเพลง'],['progress','ความคืบหน้า'],['lessons','บทเรียน'],['tricks','ทริคช่วยจำ'],['setup','เตรียมตัว'],['metronome','เมโทรนอม'],['next','ขั้นต่อไป']];
+/* menu, in order of how much it matters for daily practice; icons are 20x20 line drawings */
+const ROUTES=[
+ ['home','วันนี้','<rect x="3" y="4.5" width="14" height="12.5" rx="2"/><path d="M3 8.5h14M7 2.5v4M13 2.5v4"/><path d="M7 12.5l2 2 4-4"/>'],
+ ['practice','ฝึก','<circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="3.5"/><circle cx="10" cy="10" r=".8" fill="currentColor"/>'],
+ ['metronome','เมโทรนอม','<path d="M7.5 3h5l3 14h-11z"/><path d="M10 13.5l4-8"/><path d="M5.5 13.5h9"/>'],
+ ['setup','เตรียมตัว','<path d="M4 5h12M4 10h12M4 15h12"/><circle cx="8" cy="5" r="1.8" fill="var(--bg)"/><circle cx="13" cy="10" r="1.8" fill="var(--bg)"/><circle cx="6.5" cy="15" r="1.8" fill="var(--bg)"/>'],
+ ['lessons','บทเรียน','<path d="M10 5.5C8.5 4 6 3.5 3 3.8v11.5c3-.3 5.5.2 7 1.7 1.5-1.5 4-2 7-1.7V3.8c-3-.3-5.5.2-7 1.7z"/><path d="M10 5.5V17"/>'],
+ ['songs','เล่นเพลง','<path d="M8 15V4.5l9-2V13"/><circle cx="5.5" cy="15" r="2.5"/><circle cx="14.5" cy="13" r="2.5"/>'],
+ ['tricks','ทริคช่วยจำ','<path d="M7 13.5c-1.5-1-2.5-2.7-2.5-4.5a5.5 5.5 0 0 1 11 0c0 1.8-1 3.5-2.5 4.5v1.5H7z"/><path d="M7.5 17.5h5"/>'],
+ ['progress','ความคืบหน้า','<path d="M3 17h14"/><path d="M5.5 17v-5M10 17V7M14.5 17V3.5"/>'],
+ ['next','ขั้นต่อไป','<path d="M5 17.5V3"/><path d="M5 3.5h10l-2.5 3.5L15 10.5H5"/>']];
 
 /* ---------- storage ---------- */
 const KEY='bass-practice-v1';
@@ -1025,7 +1037,7 @@ const VIEWS={home,practice,songs:songsView,progress,lessons,tricks,setup,metrono
 function render(jump,keep){let r=location.hash.slice(1),html;
  if(r.startsWith('song-')){html=songView(r.slice(5));r='songs'}else{if(SPL.on)spStop();if(!VIEWS[r])r='home';html=VIEWS[r]()}
  $('#view').innerHTML=html;
- $('#nav').innerHTML=ROUTES.map(([k,v])=>`<a href="#${k}" ${k===r?'aria-current="page"':''}>${v}</a>`).join('');
+ $('#nav').innerHTML=ROUTES.map(([k,v,ic])=>`<a href="#${k}" ${k===r?'aria-current="page"':''}><svg viewBox="0 0 20 20" aria-hidden="true">${ic}</svg>${v}</a>`).join('');
  tPaint();if(jump){const el=document.getElementById(jump);el&&el.scrollIntoView()}else if(!keep)window.scrollTo(0,0)}
 window.addEventListener('hashchange',()=>{navOpen(false);render()});
 /* menu drawer on phones; on wider screens the menu is always shown on the left */
