@@ -53,10 +53,28 @@ button:disabled{opacity:.45;cursor:default}
 .top .wrap{display:flex;align-items:center;gap:12px;padding-block:8px}
 .brand{font:700 18px var(--f-head);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px}
 .brand i{width:10px;height:10px;border-radius:50%;background:var(--led);box-shadow:0 0 10px var(--led)}
-.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
-.nav::-webkit-scrollbar{display:none}
-.nav a{flex:none;text-decoration:none;color:var(--muted);padding:10px 12px;border-radius:8px;font-size:15px;white-space:nowrap}
-.nav a[aria-current]{color:var(--bone);background:var(--wood2)}
+:root{--side:220px;--hh:59px}
+.top .grow{flex:1}
+/* menu: a column on the left, top to bottom */
+.nav{position:fixed;left:0;top:calc(var(--hh) + env(safe-area-inset-top,0px));bottom:0;width:var(--side);z-index:30;display:flex;flex-direction:column;gap:2px;overflow-y:auto;background:var(--bg);border-right:1px solid var(--line);padding:12px 10px calc(110px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
+.nav a{flex:none;display:block;text-decoration:none;color:var(--muted);padding:12px 14px;border-radius:10px;font-size:16px;white-space:nowrap}
+.nav a:hover{color:var(--bone);background:var(--wood)}
+.nav a[aria-current]{color:var(--bone);background:var(--wood2);box-shadow:inset 3px 0 0 var(--led);font-weight:600}
+.menubtn{display:none;flex:none;align-items:center;gap:6px;min-height:42px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--wood2);font-weight:600}
+.menubtn svg{width:18px;height:18px}
+.navbg{position:fixed;inset:0;z-index:25;background:#0009}
+@media (min-width:760px){
+ body{padding-left:var(--side)}
+ .top{margin-left:calc(-1 * var(--side))}
+ .top .wrap{max-width:none}
+ .dock{left:var(--side)}
+ .navbg{display:none}
+}
+@media (max-width:759.98px){
+ .menubtn{display:inline-flex}
+ .nav{width:min(260px,78vw);transform:translateX(-102%);transition:transform .2s ease;box-shadow:10px 0 30px #0009}
+ .nav.open{transform:none}
+}
 
 main{padding-block:24px 40px;display:grid;gap:28px}
 section{display:grid;gap:14px}
@@ -264,8 +282,10 @@ code{font-family:var(--f-mono)}
 </head>
 <body>
 <header class="top"><div class="wrap">
+  <button class="menubtn" id="menubtn" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>เมนู</span></button>
   <a class="brand" href="#home"><i></i>ฝึกเบส</a>
-  <nav class="nav" id="nav"></nav>
+  <span class="grow"></span>
+  <nav class="nav" id="nav" aria-label="เมนูหลัก"></nav>
   <button class="reqbtn" data-act="req-open" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3v9.2A3 3 0 1 0 10 15V7h5V3z" fill="currentColor"/></svg>ขอเพลง</button>
 </div></header>
 <div class="modal" id="reqm" hidden role="dialog" aria-modal="true" aria-labelledby="req-h">
@@ -291,6 +311,7 @@ code{font-family:var(--f-mono)}
    <div class="row"><button class="btn ghost" data-act="gd-prev" id="gd-prev">← ย้อนกลับ</button><button class="btn hot" data-act="gd-next" id="gd-next">ถัดไป →</button></div></div>
  </div>
 </div>
+<div class="navbg" id="navbg" hidden></div>
 <main class="wrap" id="view"><p class="lead">กำลังโหลด…</p></main>
 
 <div class="dock" id="dock"><div class="wrap">
@@ -1005,9 +1026,16 @@ function render(jump,keep){let r=location.hash.slice(1),html;
  if(r.startsWith('song-')){html=songView(r.slice(5));r='songs'}else{if(SPL.on)spStop();if(!VIEWS[r])r='home';html=VIEWS[r]()}
  $('#view').innerHTML=html;
  $('#nav').innerHTML=ROUTES.map(([k,v])=>`<a href="#${k}" ${k===r?'aria-current="page"':''}>${v}</a>`).join('');
- const cur=$('#nav [aria-current]');cur&&cur.scrollIntoView({block:'nearest',inline:'center'});
  tPaint();if(jump){const el=document.getElementById(jump);el&&el.scrollIntoView()}else if(!keep)window.scrollTo(0,0)}
-window.addEventListener('hashchange',()=>render());
+window.addEventListener('hashchange',()=>{navOpen(false);render()});
+/* menu drawer on phones; on wider screens the menu is always shown on the left */
+function navOpen(on){const n=$('#nav'),b=$('#menubtn');n.classList.toggle('open',on);$('#navbg').hidden=!on;b.setAttribute('aria-expanded',on);b.querySelector('span').textContent=on?'ปิด':'เมนู';
+ if(on){const c=n.querySelector('[aria-current]')||n.querySelector('a');c&&c.focus()}}
+$('#menubtn').addEventListener('click',()=>navOpen(!$('#nav').classList.contains('open')));
+$('#navbg').addEventListener('click',()=>navOpen(false));
+$('#nav').addEventListener('click',ev=>{if(ev.target.closest('a'))navOpen(false)});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('#nav').classList.contains('open')){navOpen(false);$('#menubtn').focus()}});
+const setHH=()=>document.documentElement.style.setProperty('--hh',$('.top').offsetHeight+'px');setHH();window.addEventListener('resize',setHH);
 
 /* ---------- actions ---------- */
 const route=()=>location.hash.slice(1)||'home';
