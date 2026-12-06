@@ -808,8 +808,8 @@ E|-2---------------|`,note:'ริฟฟ์ต้นฉบับ 8 โน้ต�
 ];
 /* Thai hits: we don't ship their notes (we'd only be guessing); students look up the chords and the generator writes the bass line */
 const THAI=[
- ['ทะเลใจ','คาราบาว','life'],['บัวลอย','คาราบาว','life'],['เมดอินไทยแลนด์','คาราบาว','life'],['วณิพก','คาราบาว','life'],['เสือสองเล','คาราบาว','life'],['ลุงขี้เมา','คาราบาว','life'],['มนต์เพลงคาราบาว','คาราบาว','life'],
- ['เดือนเพ็ญ','คาราวาน','life'],['สาวนาสั่งแฟน','พุ่มพวง ดวงจันทร์','life'],['กระแซะเข้ามาซิ','พุ่มพวง ดวงจันทร์','life'],['ยาใจคนจน','ไมค์ ภิรมย์พร','life'],['คนบ้านเดียวกัน','ไหมไทย ใจตะวัน','life'],['เต่างอย','จินตหรา พูนลาภ','life'],['ขอใจเธอแลกเบอร์โทร','หญิงลี ศรีจุมพล','life'],
+ ['ทะเลใจ','คาราบาว','life'],['บัวลอย','คาราบาว','life'],['เมดอินไทยแลนด์','คาราบาว','life'],['วณิพก','คาราบาว','life'],['ลุงขี้เมา','คาราบาว','life'],['มนต์เพลงคาราบาว','คาราบาว','life'],
+ ['เดือนเพ็ญ','คาราบาว','life'],['สาวนาสั่งแฟน','พุ่มพวง ดวงจันทร์','life'],['กระแซะเข้ามาซิ','พุ่มพวง ดวงจันทร์','life'],['ยาใจคนจน','ไมค์ ภิรมย์พร','life'],['คนบ้านเดียวกัน','พี สะเดิด','life'],['เต่างอย','จินตหรา พูนลาภ','life'],['ขอใจเธอแลกเบอร์โทร','หญิงลี ศรีจุมพล','life'],
  ['ก็เคยสัญญา','อัสนี-วสันต์','old'],['ต้องมีสักวัน','เบิร์ด ธงไชย','old'],['ฝากฟ้าทะเลฝัน','เบิร์ด ธงไชย','old'],['ภูมิแพ้กรุงเทพ','เบิร์ด ธงไชย','old'],['คู่กัด','เบิร์ด ธงไชย','old'],['รักปอนปอน','ไมโคร','old'],
  ['บุษบา','Modern Dog','old'],['ก่อน','Modern Dog','old'],['ดาว','Paradox','old'],['ซมซาน','Loso','old'],['ใจสั่งมา','Loso','old'],
  ['ความเชื่อ','Bodyslam','old'],['คิดถึง','Bodyslam','old'],['เรือเล็กควรออกจากฝั่ง','Bodyslam','old'],['ยาพิษ','Bodyslam','old'],['แสงสุดท้าย','Bodyslam','old'],['งมงาย','Bodyslam','old'],['ชีวิตยังคงสวยงาม','Bodyslam','old'],
@@ -820,15 +820,80 @@ const THAI=[
  ['คุกกี้เสี่ยงทาย','BNK48','new'],['ฝนตกไหม','Three Man Down','new'],['ถ้าเราเจอกันอีก','Tilly Birds','new'],['เพื่อนเล่น ไม่เล่นเพื่อน','Tilly Birds','new']
 ];
 THAI.push(
- ['ดอกไม้ให้คุณ','คาราบาว','life'],['คนกับควาย','คาราวาน','life'],['มนต์รักลูกทุ่ง','ไวพจน์ เพชรสุพรรณ','life'],['ด่วนพิศวาส','พุ่มพวง ดวงจันทร์','life'],
- ['วัดใจ','Bodyslam','old'],['คราม','Bodyslam','old'],['ปลิว','Bodyslam','old'],['ทิ้งไว้กลางทาง','Potato','old'],['แพ้ทาง','Labanoon','old'],
+ ['กระถางดอกไม้ให้คุณ','คาราบาว','life'],['คนกับควาย','คาราวาน','life'],['มนต์รักลูกทุ่ง','ไวพจน์ เพชรสุพรรณ','life'],['ด่วนพิศวาส','ผ่องศรี วรนุช','life'],
+ ['วัดใจ','Silly Fools','old'],['คราม','Bodyslam','old'],['ปลิดปลิว','Bodyslam ft. เมธี Labanoon','old'],['ทิ้งไว้กลางทาง','Potato','old'],['แพ้ทาง','Labanoon','old'],
  ['ทุกอย่าง','Scrubb','old'],['เธอหมุนรอบฉัน ฉันหมุนรอบเธอ','Scrubb','old'],['คิดมาก','ปาล์มมี่','old'],['อยากร้องดังดัง','ปาล์มมี่','old'],
  ['สองใจ','Da Endorphine','old'],['ปีศาจ','Retrospect','old'],['ไม่เคย','25hours','old'],
  ['นะหน้าทอง','โจอี้ ภูวศิษฐ์','new'],['ภาพจำ','ป๊อบ ปองกูล','new'],['ลูกอม','วัชราวลี','new'],['ทรงอย่างแบด','Paper Planes','new'],
  ['ใจความสำคัญ','Musketeers','new'],['แค่คนโทรผิด','Three Man Down','new'],['หมอกหรือควัน','เบล วริศรา','new'],['ถ้าเธอรักใครคนหนึ่ง','Ink Waruntorn','new']);
-/* Thai songs with checked chords go here as {title,artist,bpm,beats,chords,style}; they then show their chords and a play button */
-const THAI_CH=[];
-THAI_CH.forEach((x,i)=>SONGS.push(Object.assign({id:'th-'+(i+1),tag:'thai',lvl:1,style:'r4'},x)));
+/* chords of Thai songs, taken from dochord.com (src = its page id); one chord per bar unless the sheet shows bars */
+const THAI_CH=[
+ {"title": "ทะเลใจ", "bpm": 94, "chords": "E E E E\nE C#m\nA B E\nC#m G#m\nA B\nE E E E\nE C#m\nA B E\nC#m G#m\nA B E\nE7 C#m\nB E\nC#m A\nF#m B\nE7 C#m", "src": "19654"},
+ {"title": "บัวลอย", "bpm": 70, "chords": "Bm Bm A:2 G:2 Bm\nBm A G Bm\nBm A G Bm\nBm Bm A:2 G:2 Bm\nBm A Bm\nBm A Bm\nD A G Bm\nD A G F#7\nBm A Bm\nBm A Bm", "src": "19705"},
+ {"title": "เมดอินไทยแลนด์", "bpm": 103, "chords": "Dm Am\nDm Dm Am Am\nGm Gm Dm Dm\nDm Dm Am Am\nGm Gm Dm Dm\nDm\nGm\nAm Dm\nDm\nGm\nAm Dm\nDm\nGm\nAm Dm\nDm Dm Am Am\nGm Gm Dm Dm", "src": "19849"},
+ {"title": "วณิพก", "bpm": 125, "chords": "Dm Dm C Dm\nDm\nC Dm\nDm\nC Dm\nBb\nC Dm\nGm\nC Dm\nDm Dm C Dm\nDm\nC Dm\nDm\nC Dm\nBb\nC Dm\nGm\nC Dm\nBb A7 Dm\nBb A7 Dm", "src": "78009"},
+ {"title": "ลุงขี้เมา", "bpm": 55, "chords": "Am:2 G:2 Am:2 G:2\nAm:2 G:2 Am:2 G:2\nF E Am:2 G:2\nAm:2 G:2 F E\nAm C\nDm G\nF\nE E7 Am G\nAm C\nDm G\nF\nE E7 Am\nF\nG Am", "src": "146"},
+ {"title": "มนต์เพลงคาราบาว", "bpm": 70, "chords": "Am G F E7\nAm\nG F E7 Am\nAm\nG F E7 Am\nAm\nDm Am\nAm Dm\nF E7\nAm\nDm Am\nAm Dm\nF E7\nAm E7\nAm G E7\nAm\nDm Am", "src": "85149"},
+ {"title": "เดือนเพ็ญ", "bpm": 70, "chords": "F:2 Gm:2 Dm:2 F:2\nBb:2 C:2 F:2 C:2\nF Gm Dm\nF Bb\nC F C\nF Gm Dm\nF Bb\nC F C\nF Gm Dm\nF Bb\nC F C\nF Gm Dm\nF Bb", "src": "28"},
+ {"title": "สาวนาสั่งแฟน", "bpm": 70, "chords": "Dm\nDm\nGm\nAm Dm Gm\nDm\nGm\nAm Dm C F\nDm\nGm\nAm\nDm\nGm\nAm Dm C F\nDm\nDm:2 F:2 Dm", "src": "67163"},
+ {"title": "กระแซะเข้ามาซิ", "bpm": 70, "chords": "Bb C Dm Dm\nDm C\nDm C\nBb C Dm Dm\nF F F F\nDm C\nBb A\nDm C\nBb A\nDm C\nBb A\nDm C\nBb A\nDm C\nDm C", "src": "49542"},
+ {"title": "ยาใจคนจน", "bpm": 70, "chords": "G:2 Em:2 Am:2 D:2\nG:2 Em:2 Am D:2 C:2 G G\nG\nC D G\nA G\nAm Bm G\nG\nC D G\nA Am\nG Am Bm Em\nAm Bm Em\nC D G", "src": "47128"},
+ {"title": "คนบ้านเดียวกัน", "bpm": 70, "chords": "Gm\nGm F\nGm F\nGm F\nGm Bb F Gm\nDm Gm\nDm Gm\nCm Bb\nCm Bb\nCm Bb\nGm F\nGm Bb F Bb\nGm\nDm Gm\nDm Gm\nCm Bb\nCm Bb", "src": "108305"},
+ {"title": "เต่างอย", "bpm": 70, "chords": "Gm\nGm:2 F:2 Gm\nBb Gm Eb F Gm\nGm F Gm\nF Gm\nF Gm\nBb Gm Bb\nBb Gm\nCm\nDm\nGm Cm\nGm Cm\nF Dm Gm\nBb Gm\nCm\nDm\nGm Cm", "src": "41519"},
+ {"title": "ขอใจเธอแลกเบอร์โทร", "bpm": 70, "chords": "C#m C#m C#m G#m:2 C#m:2\nC#m C#m A:2 B:2 C#m C#m C#m\nC#m A B C#m\nA B F#m\nB C#m\nC#m A B\nC#m\nA B F#m\nB C#m\nA B\nG#m C#m\nA B", "src": "42328"},
+ {"title": "ก็เคยสัญญา", "bpm": 70, "chords": "G:2 Em:2 Am:2 D:2\nG:2 C:2 G:2 D:2\nG Em\nAm D\nG Em\nAm D\nG Bm\nAm D\nG Bm\nAm D\nG Em\nAm D\nG Em\nAm D\nG Bm\nAm D", "src": "139662"},
+ {"title": "คู่กัด", "bpm": 125, "chords": "F Dm Gm C\nF Dm Bb C\nF Dm\nF Dm\nF Dm\nBb C\nF Dm\nF Dm\nF Dm\nC F\nBb\nF\nBb\nC\nF Dm\nF Dm\nF Dm\nC F", "src": "136538"},
+ {"title": "รักปอนปอน", "bpm": 70, "chords": "F F Dm Dm\nF Dm\nF Dm\nBb C\nBb A\nBb Bbm F\nF Dm\nF Dm\nBb C\nBb A Bb\nBbm F\nDm Bb C Dm C\nDm Bb G C\nF Dm", "src": "118863"},
+ {"title": "บุษบา", "bpm": 70, "chords": "Bm:2 D:2 G:2 F#:2\nBm D G F#\nBm D G F#\nBm D G F#\nBm D G F#\nBm D G F#\nBm D G F#\nBm D G F#\nBm D G F#", "src": "54725"},
+ {"title": "ก่อน", "bpm": 70, "chords": "A A F#m F#m\nD D E E\nA\nF#m\nD\nE\nA Amaj7\nA7 D\nA\nAmaj7\nA7 D\nA\nF#m\nD\nE\nA Amaj7\nA7 D\nA\nAmaj7\nA7 D\nDm C#m Bm E", "src": "94864"},
+ {"title": "ดาว", "bpm": 57, "chords": "E A B A F#m B\nE A\nF#m B7\nE A\nF#m B7\nC#m A\nF#m B7 E\nA F#m B7\nAmaj7 B7 E E7\nA B E\nE A\nF#m B7\nE A\nF#m B", "src": "72676"},
+ {"title": "ความเชื่อ", "bpm": 94, "chords": "C#m B A A:2 G#m:2\nC#m B\nA\nG#m\nC#m B\nA G#m\nC#m B\nA B\nA B C#m\nE\nA B\nC#m E\nC#m B A A:2 G#m:2\nC#m B\nA\nG#m\nC#m B", "src": "29155"},
+ {"title": "คิดถึง", "bpm": 86, "chords": "D\nBm\nA G\nD A\nD\nBm\nA\nG:2 D/F#:2 Em:2 D:2 G\nD G\nBm\nF#m G\nD\nBm\nA G D A\nD\nBm\nA\nG:2 D/F#:2 Em:2 D:2 G\nD G\nBm", "src": "37405"},
+ {"title": "เรือเล็กควรออกจากฝั่ง", "bpm": 107, "chords": "Bm7 Bm7 G G\nEm7 Em7 G G\nBm7 G\nEm7 G\nBm7 G\nEm7 G\nEm F#m G\nA D\nDmaj7 G\nEm7\nF#m G\nBm7 G\nEm7 G\nEm F#m G\nEm\nF#m G", "src": "82821"},
+ {"title": "ยาพิษ", "bpm": 136, "chords": "Em:2 Em:2 Am:2 Bm:2\nEm7 Am7\nBm7 Em7\nAm7 Bm7\nEm7 Am7\nBm7 Em7\nAm7 Bm7\nEm Am Bm\nEm Am Bm\nEm Am Bm\nEm Am Bm\nEm\nAm Bm\nEm\nAm Bm\nEm\nAm Bm", "src": "33961"},
+ {"title": "แสงสุดท้าย", "bpm": 70, "chords": "Am\nAm Am G Am\nAm\nEm\nF G\nAm\nEm\nF G\nF G\nEm Am\nF G\nEm Am\nAm\nEm\nF\nG\nAm\nEm\nF G\nF G\nEm Am\nF G\nEm Am", "src": "57381"},
+ {"title": "งมงาย", "bpm": 75, "chords": "Asus2\nDmaj7\nAsus2\nDmaj7\nAsus2\nBm E\nAsus2 C#m7 F#m\nBm E\nDmaj7 C#m\nBm7 E\nDmaj7\nC#m7 F#m\nBm7 E\nDmaj7 Asus2\nDmaj7\nAsus2\nDmaj7\nAsus2\nBm E\nAsus2 C#m7 F#m\nBm E\nDmaj7 C#m", "src": "7235"},
+ {"title": "ชีวิตยังคงสวยงาม", "bpm": 70, "chords": "E E B B C#m C#m A A\nE B\nC#m A\nE B\nC#m A\nE B\nC#m A\nE\nB/Eb\nC#m A Am\nE\nB/Eb\nC#m\nA Am\nE E B B C#m C#m A A", "src": "82822"},
+ {"title": "เล่นของสูง", "bpm": 97, "chords": "C\nF Am\nG F\nC C\nC\nF Am\nG F\nAm G F\nC\nAm\nF\nDm G\nC\nAm\nGm C F Fm\nDm G\nC C\nC\nF Am\nG F\nAm G F", "src": "39782"},
+ {"title": "ข้าน้อยสมควรตาย", "bpm": 130, "chords": "Am F\nDm F\nG Am F\nDm F G\nDm Em\nF G\nC Am\nF Dm\nG\nC Am\nF Dm\nG\nC\nF Am F\nDm F\nG Am F\nDm F G", "src": "38587"},
+ {"title": "ขอบคุณที่รักกัน", "bpm": 120, "chords": "E A E A\nF#m B\nA G#m C#m\nF#m B E\nA G#m C#m\nF#m B E\nA\nG#m C#m\nF#m B E\nA\nG#m C#m\nF#m B E\nA G#m C#m\nF#m B E", "src": "38698"},
+ {"title": "ใกล้", "bpm": 70, "chords": "Dmaj9 Amaj7 C#m7 F#7\nDmaj9 Amaj7\nC#m7 F#7\nDmaj9 Amaj7\nC#m7 F#7\nDmaj7 C#m7\nDmaj7 C#m7\nDmaj7 C#m7\nBm7 E\nDmaj7 C#m7\nDmaj7 C#m7\nDmaj7 C#m7\nBm7 E\nDmaj7 C#m7 Dmaj7 C#m7\nDmaj7 C#m7 Bm7 E", "src": "141031"},
+ {"title": "ดาวหางฮัลเลย์", "bpm": 83, "chords": "A\nF#m\nD\nC#m\nBm\nE\nA F#m\nD\nC#m\nBm E\nA\nF#m\nD\nC#m\nBm E A\nA\nF#m\nD\nC#m\nBm E\nA\nF#m\nD\nC#m\nBm E\nA\nF#m\nD\nC#m\nBm E", "src": "370268"},
+ {"title": "ไกลแค่ไหนคือใกล้", "bpm": 81, "chords": "G D\nEm C\nG D\nEm D\nC D\nC D\nAm D\nG D/F#\nEm C\nG D/F# Em\nC D G\nG D\nEm C\nG D\nEm D\nC D\nC D", "src": "42016"},
+ {"title": "คนมีเสน่ห์", "bpm": 103, "chords": "G Em C D\nG Em\nC D G\nEm\nC D\nG Em C\nD G\nEm C\nD\nG Em\nC D\nG Em C\nD\nG Em C D\nG Em\nC D G", "src": "1498"},
+ {"title": "เวลาเธอยิ้ม", "bpm": 83, "chords": "E Emaj7 E7 A:2 Am:2\nE\nEmaj7\nE7\nA Am\nE Emaj7\nE7 A Am\nF#m\nG#m\nF#m\nB\nE\nEmaj7\nE7\nA\nAm E\nEmaj7\nE7\nA\nAm G#m G\nF#m B\nE Emaj7 E7 A:2 Am:2", "src": "121994"},
+ {"title": "ไม่บอกเธอ", "bpm": 111, "chords": "E C#m A B\nE\nA\nC#m\nB A\nE\nA\nC#m B\nA\nF#m A\nF#m A\nB E\nE\nC#m\nA\nB\nE\nC#m\nA\nB\nE A C#m:2 B:2 A\nE\nA\nC#m", "src": "29308"},
+ {"title": "ลาลาลอย", "bpm": 70, "chords": "Gmaj7 F#m7\nGmaj7 F#m7\nGmaj7 F#m7\nGmaj7 F#m7\nGmaj7 F#m7\nGmaj7\nF#m7\nGmaj7\nF#m7\nGmaj7\nF#m7\nGmaj7\nF#m7\nGmaj7 F#m7\nGmaj7 F#m7\nGmaj7 F#m7\nGmaj7 F#m7\nGmaj7\nF#m7\nGmaj7\nF#m7\nGmaj7\nF#m7\nGmaj7\nF#m7\nGmaj7 F#m7", "src": "211820"},
+ {"title": "ก่อนฤดูฝน", "bpm": 70, "chords": "G:2 F#m:2 Em\nG F#m Em\nG F#m Em\nG F#m Em\nG F#m Em\nG\nEm\nG\nEm\nG\nEm\nG\nEm\nG G Bm Bm\nG:2 F#m:2 Em", "src": "35397"},
+ {"title": "ทางของฝุ่น", "bpm": 65, "chords": "Cmaj7 Bm\nAm\nCm D\nCmaj7 Bm\nDm G7 Cmaj7\nCmaj7\nBm Em\nAm\nCm D\nG\nB7\nCmaj7\nCm D\nGmaj7\nB7\nCmaj7 Bm\nAm D\nAm Bm Am Cm:2 D:2\nCmaj7 Bm\nAm\nCm D", "src": "10349"},
+ {"title": "Good Morning Teacher", "bpm": 70, "chords": "Fmaj7 Em7\nFmaj7 C\nFmaj7 Em7\nFmaj7 C\nAm7\nDm7 Em7\nDm7 Em7\nDm7 Em7\nBb G\nFmaj7\nEm7 Am7\nFmaj7\nEm7 Am7\nFmaj7\nFmaj7 Em7\nFmaj7 C\nFmaj7 Em7\nFmaj7 C\nAm7\nDm7 Em7\nDm7 Em7", "src": "81541"},
+ {"title": "คุกกี้เสี่ยงทาย", "bpm": 70, "chords": "D Bm\nG A D Bm\nD Bm\nD Bm\nG\nA\nD Bm\nD Bm\nD Bm\nG\nA\nD Bm\nG A\nF#m Bm\nG A\nF#m Bm\nEm\nA\nD F#m\nBm A G", "src": "76266"},
+ {"title": "ฝนตกไหม", "bpm": 83, "chords": "A A\nA\nF#m\nD\nE\nA\nF#m\nD\nE\nA\nF#m\nD\nE\nA\nA\nF#m\nD\nE\nA\nF#m\nD\nE\nA\nF#m\nD\nE\nB B G#m G#m E E\nF#\nB\nG#m", "src": "353189"},
+ {"title": "ถ้าเราเจอกันอีก", "bpm": 77, "chords": "D D7/C\nBm A\nEm A\nEm A\nD D7/C\nBm A\nEm A\nEm A\nD Bm\nEm\nA\nD Bm\nEm\nA\nG F#m\nEm A\nG F#m\nBm Em A D\nD D7/C", "src": "364982"},
+ {"title": "เพื่อนเล่น ไม่เล่นเพื่อน", "bpm": 70, "chords": "Bb Gm Dm Dm\nBb Gm Dm\nBb Gm Dm\nBb Gm\nDm\nBb\nGm\nDm\nBb Gm\nDm\nBb\nDm C\nBb\nDm\nC\nBb Dm\nC\nBb\nAm Dm\nBb\nGm\nDm\nBb\nGm", "src": "361891"},
+ {"title": "กระถางดอกไม้ให้คุณ", "bpm": 70, "chords": "G\nAm:2 D:2 Am:2 D:2 G G\nG\nAm D Am D\nG\nG G\nG\nAm D Am D\nG\nG G\nD G\nD Em\nD Em\nAm D\nAm D G\nG\nAm D Am D", "src": "86807"},
+ {"title": "คนกับควาย", "bpm": 70, "chords": "Am\nAm\nDm\nAm\nAm Am Am Am Dm Am\nAm\nDm\nAm\nAm\nDm\nAm\nAm Am Am Am Dm Am\nAm", "src": "39122"},
+ {"title": "คราม", "bpm": 70, "chords": "Em7\nCadd9\nBm7\nEm7 Em7 Em7 Em7\nCadd9 Cadd9 Bm7 Bm7\nEm7\nCadd9\nBm7\nEm7\nCadd9\nBm7\nEm7\nCadd9\nBm7\nEm7\nCadd9\nBm7\nEm7\nCadd9\nBm7\nEm7 Em7 Em7 Em7\nCadd9 Cadd9 Bm7 Bm7\nEm7\nCadd9 Bm7", "src": "35516"},
+ {"title": "ปลิดปลิว", "bpm": 70, "chords": "G Fmaj7 Em C\nG Fmaj7\nEm C\nG Fmaj7\nEm C\nEm A\nC Cm\nEm A\nC Cm\nG D/F# Am\nC D\nEm A Am\nC D\nG Fmaj7 Em C\nG Fmaj7", "src": "82823"},
+ {"title": "ทิ้งไว้กลางทาง", "bpm": 77, "chords": "F Bbm F Bbm\nF Bbm\nDm C Bb\nF Bbm\nDm C Bb\nGm\nAm Bb\nBbm\nF C Dm\nCm F\nBb Am Dm\nGm G7 C\nF C\nDm Cm\nF Bb Am Dm", "src": "1516"},
+ {"title": "ทุกอย่าง", "bpm": 70, "chords": "Bm7 E7 Amaj7 F#7\nBm7 E7 Amaj7\nBm7 E7 Amaj7 F#7\nBm7 E7 Amaj7 F#7\nBm7 E7\nAmaj7 F#7\nBm7 E7 Amaj7 F#7\nBm7 E7\nAmaj7 F#7\nBm7 E7 Amaj7\nBm7 E7 Amaj7 F#7\nBm7 E7 Amaj7 F#7", "src": "141055"},
+ {"title": "เธอหมุนรอบฉัน ฉันหมุนรอบเธอ", "bpm": 70, "chords": "E B C#m G#m\nA G#m:2 C#m:2 F# B\nE B\nC#m G#m\nA G#m C#m\nF# B\nE B\nC#m G#m\nA G#m C#m\nF# B E\nE F# Gm G#\nC#m\nF#\nB\nE F#", "src": "141064"},
+ {"title": "ปีศาจ", "bpm": 70, "chords": "Em\nC Bm\nAm\nBm C D\nEm\nEm C\nEm C\nC Em\nC Em\nC D\nEm Bm\nC D\nEm Bm Em\nEm\nEm\nC\nEm\nC\nC Em\nC Em\nC D", "src": "353666"},
+ {"title": "ไม่เคย", "bpm": 73, "chords": "C:2 G:2 F:2 C:2\nC G F C\nC G F C\nF G C G Am\nF G C G Am\nDm G C\nC G F C\nC G F C\nF G C G Am", "src": "15522"},
+ {"title": "นะหน้าทอง", "bpm": 70, "chords": "A Amaj7 D D\nA\nAmaj7\nD\nA\nAmaj7\nD\nA Amaj7\nBm\nC#m\nF#m\nB7\nD\nE\nF#m E\nA E/G#\nF#m D\nA\nE/G# Bm\nD\nA Amaj7 D D\nA\nAmaj7\nD\nA", "src": "367076"},
+ {"title": "ภาพจำ", "bpm": 81, "chords": "Gmaj7 Gmaj7 F#m7:2 Bm7:2\nGmaj7\nF#m7 Bm7\nGmaj7\nF#m7 Bm7\nGmaj7\nF#m7\nGmaj7\nBm7\nGmaj7\nF#m7\nEm F#m7 G A\nD\nBm\nG\nF#m Bm\nEm\nG A D\nGmaj7\nF#m7 Bm7 A\nGmaj7\nF#m7 Bm7", "src": "105208"},
+ {"title": "ลูกอม", "bpm": 111, "chords": "Dmaj7 F#m Bm A\nG F#m:2 Bm:2 Em A Dmaj7\nDmaj7 F#m Bm\nAm Gmaj7\nF#m Em A\nDmaj7 F#m Bm\nAm Gmaj7\nF#m Em A\nGmaj7 F#m\nBm Em\nG A\nD F#m\nBm Am", "src": "53808"},
+ {"title": "ทรงอย่างแบด", "bpm": 70, "chords": "D:2 Bm:2 G:2 A:2\nD Bm\nG A\nD Bm\nG A\nD Bm\nG A\nD Bm\nG A\nD Bm\nG A\nD Bm\nG A\nD Bm\nG A\nD Bm\nG A", "src": "367643"},
+ {"title": "ใจความสำคัญ", "bpm": 120, "chords": "G:2 Bm:2 C G:2 Bm:2 C\nG:2 Bm:2 C Em:2 D:2 C\nG C\nEm C\nG C\nEm C\nEm\nBm\nC G\nEm\nBm\nC D\nG\nD\nEm C\nG D\nEm C", "src": "91710"},
+ {"title": "ถ้าเธอรักใครคนหนึ่ง", "bpm": 75, "chords": "G F#m Em:2 A:2 D\nG F#m Em:2 A:2 D D\nG F#m\nEm\nA D\nG F#m\nEm A D\nEm F#m\nBm A\nEm F#m\nBm A\nEm F#m\nBm A\nG A D", "src": "367229"},
+ {"title": "ซมซาน", "bpm": 115, "chords": "G G Em Em\nC C D D\nG Em\nC D\nG Em\nC D\nG Em\nC D\nG Em\nC D\nEm Bm\nC D\nEm Bm\nC D\nG G Em Em", "src": "15536"},
+ {"title": "ใจสั่งมา", "bpm": 68, "chords": "G C G C\nG C\nG D\nC Bm Em\nAm C D\nG C\nG D\nC Bm Em\nAm D G\nAm D\nBm Em\nAm D G\nAm D\nBm Em\nAm D G D", "src": "38147"},
+ {"title": "ซ่อนกลิ่น", "bpm": 91, "chords": "C C Am F\nF F G G\nC\nAm\nF\nG\nC\nAm F\nF\nG\nC\nAm\nF\nG\nC C Am F\nC\nAm F\nF\nG\nC\nAm\nF\nG\nDm Am Em G", "src": "208339"},
+ {"title": "คิดมาก", "bpm": 70, "chords": "C\nC\nEm\nAm\nFm\nC\nEm\nAm\nFm\nDm G\nEm Am\nDm\nEm\nG\nC\nEm\nAm\nG\nC\nEm\nAm\nG\nC\nC\nEm\nAm\nFm\nDm G\nEm Am\nDm\nEm\nG", "src": "41340"},
+ {"title": "ด่วนพิศวาส", "bpm": 70, "chords": "Bm D Bm:2 A:2 D\nBm A F# Bm\nBm\nG\nA D\nD\nF# Bm\nA D\nF# Bm\nBm\nG\nA D\nF# Bm\nA D\nA D\nA D\nG\nA D\nBm", "src": "387031"},
+ {"title": "สองใจ", "bpm": 70, "chords": "A C#m F#m Bm:2 E:2\nA C#m F#m\nEm A D\nC#m Bm E\nA C#m F#m\nEm A D C#m\nBm E\nBm C#m\nD A\nBm C#m\nBm C#m D E\nA\nC#m F#m", "src": "360769"}
+];
+THAI_CH.forEach((x,i)=>{const th=THAI.find(r=>r[0]===x.title);SONGS.push(Object.assign({id:'th-'+(i+1),tag:'thai',lvl:1,style:'r4',beats:4,artist:th?th[1]:''},x))});
 const ERA={life:'ลูกทุ่ง / เพื่อชีวิต',old:'เพลงเก่า',new:'เพลงใหม่'};
 const REPO='https://github.com/Kla1524/bass-practice';
 const songById=id=>SONGS.find(s=>s.id===id)||P.songs.find(s=>s.id===id);
@@ -874,7 +939,7 @@ function bassNote(t,midi,dur){const c=M.ctx,f=440*Math.pow(2,(midi-69)/12),o=c.c
  o.connect(lp);o2.connect(lp);lp.connect(g);g.connect(c.destination);o.start(t);o2.start(t);o.stop(t+dur+.25);o2.stop(t+dur+.25)}
 /* backing band with no bass: drums and chord stabs, synthesized so there is no recording to license */
 function chordTones(name){const m=String(name).split('/')[0].match(/^[A-G][#b♯♭]?(.*)$/),q=m?m[1]:'';
- if(/^(maj7|M7|Δ)/.test(q))return [0,4,7,11];if(/^(m7b5|ø)/.test(q))return [0,3,6,10];if(/^dim7/.test(q))return [0,3,6,9];if(/^dim/.test(q))return [0,3,6];if(/^(aug|\+)/.test(q))return [0,4,8];
+ if(/^(maj|M7|M9|Δ)/.test(q))return [0,4,7,11];if(/^(m7b5|ø)/.test(q))return [0,3,6,10];if(/^dim7/.test(q))return [0,3,6,9];if(/^dim/.test(q))return [0,3,6];if(/^(aug|\+)/.test(q))return [0,4,8];
  if(/^sus2/.test(q))return [0,2,7];if(/^sus/.test(q))return [0,5,7].concat(/7/.test(q)?[10]:[]);
  const minor=/^(m|min|-)(?!aj)/.test(q),t=[0,minor?3:4,7];if(/6/.test(q))t.push(9);else if(/7|9|11|13/.test(q))t.push(10);return t}
 function keysHits(r){const out=[];r.ch.forEach(c=>{const pc=chordPc(String(c.name).split('/')[0]);if(pc==null)return;
@@ -947,7 +1012,7 @@ function songsView(){const F=[['all','ทั้งหมด'],['riff','ริฟ
  ${grp('riff','ริฟฟ์ดังที่มือใหม่เล่นได้','โน้ตตามริฟฟ์ต้นฉบับ')}
  ${grp('intl','เพลงสากลฮิต','ไลน์เบสแบบง่ายตามคอร์ดของเพลง เล่นเข้ากับเพลงจริงได้')}
  ${grp('prog','ทางคอร์ดยอดฮิต','รู้ทางคอร์ดพวกนี้แล้ว จะเล่นตามเพลงไทยและสากลได้อีกมาก')}
- ${show('thai')?`<section><h2>เพลงไทยยอดฮิต</h2><p class="note">เพลงที่มีคอร์ดแล้วจะโชว์คอร์ดและกด ▶ เล่นได้ทันที เพลงที่ยังไม่มี กด "หาคอร์ด" แล้ว "ใส่คอร์ด" เว็บจะสร้างไลน์เบสให้ (เว็บไม่เดาคอร์ดเพลงไทยเอง จะได้ไม่สอนผิด) ใส่แล้วกด "ส่งคอร์ดให้ทุกคน" ในหน้าเพลง เพื่อให้เพลงนั้นมีคอร์ดสำหรับทุกคน</p>
+ ${show('thai')?`<section><h2>เพลงไทยยอดฮิต</h2><p class="note">เพลงส่วนใหญ่มีคอร์ดแล้ว (จาก dochord.com) กด ▶ เล่น แล้วเล่นเบสไปกับวงดนตรีประกอบได้เลย เพลงที่ยังไม่มี กด "หาคอร์ด" แล้ว "ใส่คอร์ด" ใส่แล้วกด "ส่งคอร์ดให้ทุกคน" ในหน้าเพลง</p>
   ${Object.entries(ERA).map(([k,v])=>`<h3>${v} <span class="en">${THAI.filter(x=>x[2]===k).length} เพลง</span></h3><div class="songs">${THAI.filter(x=>x[2]===k).map(thaiRow).join('')}</div>`).join('')}</section>`:''}
  ${show('my')?`<section><h2>เพลงของฉัน</h2>${P.songs.length?`<div class="songs">${P.songs.map(songRow).join('')}</div>`:'<p class="note">ยังไม่มีเพลง เพิ่มเพลงที่ชอบได้เลย ใส่แค่ชื่อเพลงกับทางคอร์ด</p>'}${form?'':'<div class="row"><button class="btn" data-act="my-new">+ เพิ่มเพลงของฉัน</button></div>'}<p class="note">เพลงของฉันเก็บไว้ในเครื่องนี้เท่านั้น</p></section>`:''}`}
 const shareLink=sg=>`<a class="btn sm hot" target="_blank" rel="noopener" href="${REPO}/issues/new?title=${encodeURIComponent('[คอร์ด] '+sg.title+(sg.artist?' – '+sg.artist:''))}&body=${encodeURIComponent('ชื่อเพลง: '+sg.title+'\nศิลปิน: '+(sg.artist||'-')+'\nBPM: '+sg.bpm+'\nคอร์ดละ: '+(sg.beats||4)+' จังหวะ\n\nทางคอร์ด:\n'+sg.chords+'\n\n(ส่งจากเว็บฝึกเบสทุกวัน)')}">ส่งคอร์ดให้ทุกคน ↗</a>`;
@@ -973,7 +1038,7 @@ function songView(id){const sg=songById(id);if(!sg)return `<section><h1>ไม�
  const tg=(k,l)=>`<button class="chip" data-act="sp-opt" data-k="${k}" aria-pressed="${!!SPL.opt[k]}">${l}</button>`;
  return `<section><a href="#songs" class="note">← เพลงทั้งหมด</a><h1>${esc(sg.title)}</h1><p class="lead">${esc(sg.artist||'')}</p>
  <div class="meta"><span class="pill n">${+sg.bpm} BPM</span><span class="pill ${sg.lvl>1?'p':'y'}">${sg.lvl>1?'ปานกลาง':'ง่าย'}</span>${sg.my?'<span class="pill n">เพลงของฉัน</span>':''}</div>
- ${sg.note?`<p class="note">${esc(sg.note)}</p>`:''}
+ ${sg.note?`<p class="note">${esc(sg.note)}</p>`:''}${sg.src?`<p class="note">คอร์ดจาก <a href="https://www.dochord.com/${esc(sg.src)}/" target="_blank" rel="noopener">dochord.com ↗</a> · เว็บนี้ให้คอร์ดละ 1 ห้องโดยประมาณ ฟังเพลงจริงแล้วปรับความเร็วหรือเลือก "เพลงของฉัน" ไปแก้ได้</p>`:''}
  <div class="row">${sg.my?shareLink(sg):''}${sg.tag!=='prog'?ytLink(sg.title+' '+(sg.artist||''),'ฟังเพลงจริงบน YouTube'):''}${sg.my?`<button class="btn ghost sm" data-act="my-edit" data-id="${esc(id)}">แก้ไข</button><span id="delrow"><button class="btn ghost sm" data-act="my-del1" data-id="${esc(id)}">ลบเพลงนี้</button></span>`:''}</div></section>
  <section class="player">
   <div class="row"><button class="btn ${SPL.on?'':'hot'} big" data-act="sp-play" id="sp-btn">${SPL.on?'■ หยุด':'▶ เล่นตามเพลง'}</button><span class="dots" id="sp-beats"><i></i><i></i><i></i><i></i></span></div>
