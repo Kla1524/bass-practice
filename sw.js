@@ -1,5 +1,5 @@
 // Offline support for ฝึกเบสทุกวัน. Bump VERSION whenever any file changes.
-const VERSION = 'bass-v9';
+const VERSION = 'bass-v10';
 const FONTS = 'bass-fonts-v1';
 const CORE = [
   './',
