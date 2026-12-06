@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ฝึกเบสทุกวัน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/*
+VOICE: เพื่อนซ้อมตอนกลางคืน พูดตรง สั้น ใช้งานได้ทันที
+IDEA: คอเบสไม้โรสวู้ด — แท็บวาดบนแผ่นไม้ สายเป็นเส้นโลหะ วันซ้อมเป็นจุดมุกบนเฟร็ต
+PICTURE: แผ่นคอเบส 14 เฟร็ต = 14 วันล่าสุด จุดมุก = วันที่ซ้อม พร้อมตัวเลข streak
+COLOUR and TYPE: พื้นโรสวู้ดเข้ม, ตัวอักษรสีกระดูก (bone nut), แดงไฟ LED แป้นเอฟเฟกต์เป็น accent, เงินสายเบสเป็นสีรอง / Bai Jamjuree + IBM Plex Sans Thai + JetBrains Mono
+LAYOUT: แถบเมนูบน, เนื้อหาคอลัมน์เดียว 760px, เมโทรนอมลอยติดขอบล่างทุกหน้า
+*/
+:root{
+  color-scheme:dark;
+  --bg:#1b1311; --wood:#2a1d19; --wood2:#352621; --line:#4a3830;
+  --bone:#f1e6d3; --muted:#bda998; --string:#b9c0c6; --fret:#8c8f93;
+  --led:#ff5b45; --led-dim:#5a2820; --ok:#9fd18b;
+  --f-head:"Bai Jamjuree","IBM Plex Sans Thai",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--bone);font:16px/1.6 var(--f-body);overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+a{color:var(--bone)}
+h1,h2,h3{font-family:var(--f-head);line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,7vw,48px)}
+h2{font-size:clamp(24px,5vw,32px)}
+h3{font-size:20px}
+p{margin:0}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--led);outline-offset:2px}
+
+/* top nav */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-block:8px}
+.brand{font:700 18px var(--f-head);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--led);box-shadow:0 0 10px var(--led)}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;color:var(--muted);padding:10px 12px;border-radius:8px;font-size:15px;white-space:nowrap}
+.nav a[aria-current]{color:var(--bone);background:var(--wood2)}
+
+main{padding-block:24px 40px;display:grid;gap:28px}
+section{display:grid;gap:14px}
+.lead{color:var(--muted);font-size:17px}
+.en{color:var(--muted);font-weight:400;font-size:.8em}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--wood2);font-weight:600;text-decoration:none}
+.btn:hover{border-color:var(--muted)}
+.btn.hot{background:var(--led);border-color:var(--led);color:#1b0b07}
+.btn.big{font-size:19px;min-height:56px;padding:12px 24px}
+.btn.ghost{background:transparent}
+.btn.ok{border-color:var(--ok);color:var(--ok)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* hero fretboard */
+.hero{display:grid;gap:18px}
+.streak{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.streak b{font:700 clamp(64px,18vw,104px)/1 var(--f-head);color:var(--led)}
+.streak span{font-size:18px;color:var(--muted)}
+.board{position:relative;border-radius:6px 14px 14px 6px;background:linear-gradient(180deg,#3a2822,#24170f 55%,#2d1e18);border-left:10px solid var(--bone);padding:14px 0;box-shadow:inset 0 1px 0 #5a4237,0 10px 30px #0008}
+.frets{display:grid;grid-template-columns:repeat(14,1fr);position:relative}
+.fr{position:relative;height:92px;border-right:3px solid var(--fret);display:grid;place-items:center}
+.fr:last-child{border-right-color:transparent}
+.fr .pearl{width:min(18px,3.6vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e6dccd 45%,#a89a88);box-shadow:0 2px 4px #0009}
+.fr.today .pearl{background:radial-gradient(circle at 35% 30%,#ffd2c8,var(--led) 55%,#9b2a1c);box-shadow:0 0 12px var(--led)}
+.fr .ghostp{width:min(10px,2.4vw);aspect-ratio:1;border-radius:50%;border:1px dashed #6a5246}
+.strings{position:absolute;inset:14px 0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;padding-block:10px}
+.strings i{display:block;background:linear-gradient(var(--string),#6f777e);opacity:.75}
+.strings i:nth-child(1){height:1px}.strings i:nth-child(2){height:2px}.strings i:nth-child(3){height:3px}.strings i:nth-child(4){height:4px}
+.daylbl{display:grid;grid-template-columns:repeat(14,1fr);font:500 12px var(--f-mono);color:var(--muted);text-align:center;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--wood);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font:700 26px var(--f-head);font-variant-numeric:tabular-nums}
+.stat small{color:var(--muted);font-size:14px}
+
+/* list rows */
+.list{display:grid;gap:2px;background:var(--wood);border-radius:12px;overflow:hidden}
+.li{display:grid;grid-template-columns:3.2em 1fr auto;gap:12px;align-items:center;padding:12px 14px;background:var(--wood);text-decoration:none}
+.li+.li{border-top:1px solid var(--line)}
+.li code{font:700 14px var(--f-mono);color:var(--muted)}
+.li .bpm{font:700 16px var(--f-mono);white-space:nowrap;font-variant-numeric:tabular-nums}
+.li .bpm.none{color:var(--muted);font-weight:500}
+.meter{height:4px;background:var(--line);border-radius:2px;margin-top:6px}
+.meter i{display:block;height:100%;background:var(--led);border-radius:2px}
+.check{color:var(--ok)}
+
+/* cards */
+.card{background:var(--wood);border-radius:14px;padding:18px;display:grid;gap:14px}
+.ex{border:1px solid var(--line)}
+.ex-h{display:flex;gap:12px;align-items:flex-start}
+.ex-h code{font:700 15px var(--f-mono);background:var(--bg);border-radius:8px;padding:4px 8px;color:var(--led);flex:none}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:14px}
+.meta b{color:var(--bone);font-weight:600;white-space:nowrap}
+.goal{border-left:3px solid var(--string);padding-left:12px}
+ul.how,ol.how{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.tablbl{font-size:14px;color:var(--muted);margin-bottom:-8px}
+
+/* tab on rosewood */
+pre.tab{margin:0;overflow-x:auto;background:linear-gradient(180deg,#2e1f19,#20150f);border-radius:10px;padding:14px 16px;font:500 15px/1.55 var(--f-mono);color:var(--bone);border:1px solid var(--line);-webkit-text-size-adjust:100%;tab-size:4}
+pre.tab .n{color:var(--led);font-weight:700}
+pre.tab .s{color:var(--string)}
+
+.tools{display:grid;gap:10px;background:var(--bg);border-radius:12px;padding:12px}
+.timer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.clock{font:700 28px var(--f-mono);font-variant-numeric:tabular-nums;min-width:4.2ch}
+.clock.end{color:var(--ok)}
+.runs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dots{display:flex;gap:6px}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--muted)}
+.dots i.on{background:var(--ok);border-color:var(--ok)}
+.hint{background:#3a2a12;border:1px solid #8a6a2a;color:#ffe2a8;border-radius:10px;padding:10px 12px;font-size:15px}
+.done-tag{color:var(--ok);font-weight:600}
+
+/* practice */
+.steps{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.steps button{flex:none;min-height:40px;border-radius:20px;border:1px solid var(--line);background:transparent;padding:6px 12px;font:600 14px var(--f-mono);color:var(--muted)}
+.steps button[aria-current]{border-color:var(--led);color:var(--bone)}
+.steps button.dn{color:var(--ok)}
+.seg{display:inline-flex;background:var(--wood);border-radius:10px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;border-radius:8px;padding:8px 14px;min-height:40px;color:var(--muted);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--wood2);color:var(--bone)}
+
+/* knobs */
+.knobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:12px}
+.knob{text-align:center;display:grid;gap:2px;justify-items:center}
+.knob svg{width:72px;height:72px}
+.knob b{font:700 14px var(--f-mono);letter-spacing:.02em}
+.knob small{color:var(--muted);font-size:13px;line-height:1.3}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl td,.tbl th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{color:var(--muted);font-weight:500}
+.tune{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tune button{min-height:64px;border-radius:12px;border:1px solid var(--line);background:var(--wood2);display:grid;place-items:center;line-height:1.15}
+.tune button b{font:700 24px var(--f-head)}
+.tune button small{color:var(--muted);font:500 12px var(--f-mono)}
+.note{color:var(--muted);font-size:14px}
+.warn{border-left:3px solid var(--led);padding-left:12px}
+
+/* metronome dock */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#120c0b;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -10px 30px #0009}
+.dock .wrap{display:grid;gap:10px;padding-block:10px}
+.dbar{display:flex;align-items:center;gap:10px}
+.play{width:52px;height:52px;flex:none;border-radius:50%;border:0;background:var(--led);color:#1b0b07;display:grid;place-items:center}
+.play svg{width:20px;height:20px}
+.lights{display:flex;align-items:center;gap:6px;flex:1;justify-content:center}
+.lt{width:clamp(22px,7vw,30px);aspect-ratio:1;border-radius:50%;background:var(--wood2);border:1px solid var(--line);display:grid;place-items:center;font:700 12px var(--f-mono);color:var(--muted);transition:background .05s}
+.lt.on{background:var(--bone);color:#1b0b07;box-shadow:0 0 14px #f1e6d388}
+.lt.on.one{background:var(--led);color:#1b0b07;box-shadow:0 0 16px var(--led)}
+.and{width:8px;height:8px;border-radius:50%;background:var(--wood2)}
+.and.on{background:var(--string)}
+.and[hidden]{display:none}
+.bpmc{display:flex;align-items:center;gap:4px;flex:none}
+.bpmc button{width:40px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--wood);font:700 20px var(--f-mono)}
+.bpmv{min-width:3.6em;text-align:center;line-height:1.05;background:none;border:0;padding:2px}
+.bpmv b{display:block;font:700 22px var(--f-mono);font-variant-numeric:tabular-nums}
+.bpmv small{font-size:11px;color:var(--muted)}
+.dmore{display:grid;gap:10px}
+.dmore input[type=range]{width:100%;accent-color:var(--led);height:32px}
+.tchip{font:600 14px var(--f-mono);color:var(--ok)}
+@media (max-width:420px){.bpmc button{width:36px}.lights{gap:4px}.stats b{font-size:22px}}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(110px + env(safe-area-inset-bottom,0px));background:var(--bone);color:#1b0b07;padding:10px 16px;border-radius:10px;font-weight:600;z-index:50;max-width:calc(100% - 32px);box-shadow:0 8px 24px #000a}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#home"><i></i>ฝึกเบส</a>
+  <nav class="nav" id="nav"></nav>
+</div></header>
+<main class="wrap" id="view"><p class="lead">กำลังโหลด…</p></main>
+
+<div class="dock" id="dock"><div class="wrap">
+  <div class="dmore" id="dmore" hidden>
+    <label for="bpmr" class="note">ความเร็ว <span id="bpmr-v">60</span> BPM (40–200)</label>
+    <input type="range" id="bpmr" min="40" max="200" step="1" value="60">
+    <div class="row">
+      <button class="btn" id="subbtn" aria-pressed="false">เขบ็ต 1 ชั้น: ปิด</button>
+      <button class="btn ghost" data-set="60">60</button>
+      <button class="btn ghost" data-set="70">70</button>
+      <button class="btn ghost" data-set="80">80</button>
+      <span class="tchip" id="tchip"></span>
+    </div>
+  </div>
+  <div class="dbar">
+    <button class="play" id="play" aria-label="เริ่มเมโทรนอม"></button>
+    <div class="lights" id="lights" aria-hidden="true"></div>
+    <div class="bpmc">
+      <button id="minus" aria-label="ลด BPM">−</button>
+      <button class="bpmv" id="bpmv" aria-label="ตั้งค่าเมโทรนอมเพิ่มเติม" aria-expanded="false"><b id="bpmn">60</b><small>BPM ▴</small></button>
+      <button id="plus" aria-label="เพิ่ม BPM">+</button>
+    </div>
+  </div>
+</div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+/* ---------- data ---------- */
+const EX=[
+ {id:'l1-open',grp:'l1',code:'1.1',name:'ดีดสายเปล่า',en:'Open strings',min:5,bpm:60,
+  goal:'ดีดสลับนิ้วชี้/นิ้วกลาง ให้หนักเบาเท่ากันและตรงจังหวะ',
+  tabs:[{t:`G|--------------------------------|
+D|--------------------------------|
+A|--------------------------------|
+E|-0---0---0---0---0---0---0---0--|`}],
+  how:['ดีดสายละ 8 ครั้ง ไล่ E → A → D → G (แท็บแสดงสาย E ทำแบบเดียวกันกับสายที่เหลือ)','สลับนิ้วชี้-กลาง-ชี้-กลาง ทุกครั้ง ห้ามใช้นิ้วเดียวซ้ำ','ดีด 1 ครั้งต่อ 1 คลิก ฟังให้เสียงเบสทับเสียงคลิกพอดี']},
+ {id:'l1-1234',grp:'l1',code:'1.2',name:'ไล่นิ้ว 1-2-3-4',en:'Chromatic',min:8,bpm:60,
+  goal:'ให้ทุกนิ้วมือซ้ายกดได้ชัด หนึ่งนิ้วต่อหนึ่งเฟร็ต',
+  tabs:[{t:`G|-----------------------------1-2-3-4-|
+D|---------------------1-2-3-4---------|
+A|-------------1-2-3-4-----------------|
+E|-1-2-3-4-----------------------------|`}],
+  how:['นิ้วชี้ = เฟร็ต 1, กลาง = 2, นาง = 3, ก้อย = 4','ไล่ขึ้นถึงสาย G แล้วไล่กลับลงมาสาย E','ถ้าเสียงบอด ขยับนิ้วให้ใกล้เหล็กเฟร็ตมากขึ้น','เช็กตัวเอง: นิ้วชี้ต้องลงตรงเสียงสูงของเมโทรนอมทุกครั้ง']},
+ {id:'l1-sna',grp:'l1',code:'1.3',name:'เพลงแรก: Seven Nation Army',en:'The White Stripes',min:5,bpm:60,
+  goal:'เล่นริฟฟ์แรกให้คล่องบนสาย A',
+  tabs:[{t:`A|-7---7-10-7-5-3-2---|`}],
+  how:['ฟังเพลงจริงก่อน จำทำนองให้ได้ แล้วค่อยเล่นตาม','เล่นทั้งหมดบนสาย A ใช้นิ้วชี้กับนิ้วนางเป็นหลัก','เริ่มช้า ๆ กับเมโทรนอม พอคล่องค่อยลองเล่นตามเพลง']},
+ {id:'d-a',grp:'dr',code:'A',name:'วอร์มนิ้ว 1-3-2-4',en:'Finger warm-up',min:5,bpm:60,
+  goal:'ฝึกนิ้วให้เป็นอิสระต่อกัน',
+  tabs:[{t:`G|--------------------------1-3-2-4-|
+D|------------------1-3-2-4---------|
+A|----------1-3-2-4-----------------|
+E|-1-3-2-4--------------------------|`}],
+  how:['จบรอบแล้วเลื่อนขึ้นไปเริ่มเฟร็ต 2 (2-4-3-5)','เลื่อนต่อไปเรื่อย ๆ จนเริ่มที่เฟร็ต 5','กดนิ้วค้างไว้จนถึงโน้ตถัดไปบนสายเดียวกัน']},
+ {id:'d-b',grp:'dr',code:'B',name:'ข้ามสาย',en:'String crossing',min:5,bpm:60,
+  goal:'ดีดข้ามสายแม่น โดยไม่เสียจังหวะ',
+  tabs:[{t:`G|-----0-----------0---|
+D|--0-----0-----0-----0|
+A|---------------------|
+E|0-----------0--------|`}],
+  how:['ลำดับ: E, D, G, D, E, D, G, D แล้ววนไป','ดีดสลับนิ้วชี้/นิ้วกลางตลอด ไม่หยุดสลับตอนข้ามสาย','สายที่ไม่ได้เล่นให้นิ้วแตะไว้กันเสียงหึ่ง']},
+ {id:'d-c',grp:'dr',code:'C',name:'Octave',en:'Octaves',min:5,bpm:60,
+  goal:'จำรูปมือ octave ที่ใช้บ่อยมากในเพลง',
+  tabs:[{t:`D|-----5-----5-----7-----7-|
+A|-------------------------|
+E|-3-----3-----5-----5-----|`}],
+  how:['นิ้วชี้กดสาย E นิ้วนางหรือนิ้วก้อยกดสาย D ห่างไป 2 เฟร็ต','รอบแรกเป็นโน้ต G (เฟร็ต 3) แล้วเลื่อนเป็นโน้ต A (เฟร็ต 5)','สาย A ตรงกลางต้องเงียบ ใช้นิ้วชี้แตะกันไว้']},
+ {id:'d-d',grp:'dr',code:'D',name:'เล่นตามคอร์ด C – G – Am – F',en:'Root notes',min:5,bpm:60,
+  goal:'เปลี่ยนคอร์ดให้ตรงต้นห้องเพลง',
+  tabs:[{t:`       C         G         Am        F
+G|---------------------------------------|
+D|---------------------------------------|
+A|-3-3-3-3-----------0-0-0-0-------------|
+E|----------3-3-3-3-----------1-1-1-1----|`}],
+  how:['เล่นโน้ตตัวต้น (root) คอร์ดละ 4 ครั้ง','เปลี่ยนคอร์ดตรงเสียงสูงของเมโทรนอมทุกครั้ง','ย้ายมือไปตำแหน่งต่อไประหว่างจังหวะที่ 4']},
+ {id:'d-e',grp:'dr',code:'E',name:'ริฟฟ์เพลง',en:'Riffs',min:5,bpm:60,
+  goal:'เลือก 1 เพลง แล้วเล่นจนจำได้',
+  tabs:[{l:'Another One Bites the Dust (Queen)',t:`A|---------------------0-3-|
+E|-0-0-0---0-0-0-0-3-------|`},{l:'Come As You Are (Nirvana)',t:`A|-------0---0-------0----|
+E|-0-0-1---2---2-1-0---0--|`}],
+  how:['ฟังเพลงจริงก่อน แล้วค่อยเล่นตามเมโทรนอม','ช่องว่างในแท็บคือที่ว่างให้หยุดเสียงสั้น ๆ','คล่องแล้วค่อยเพิ่ม BPM ทีละ 5']}
+];
+const BYID=Object.fromEntries(EX.map(e=>[e.id,e]));
+const PLANS={l1:{name:'บทเรียนที่ 1',mins:'~20 นาที'},dr:{name:'ชุดแบบฝึก A–E',mins:'~25 นาที'}};
+const ROUTES=[['home','หน้าแรก'],['practice','ซ้อมวันนี้'],['setup','เตรียมตัว'],['gear','อุปกรณ์ของฉัน'],['metronome','เข้าใจเมโทรนอม'],['lesson-1','บทเรียนที่ 1'],['drills','ชุดแบบฝึก'],['no-aux','ยังไม่มีสาย AUX'],['next','ขั้นต่อไป']];
+
+/* ---------- storage ---------- */
+const KEY='bass-practice-v1';
+let P={ex:{},days:[],sess:null};
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&typeof r==='object')P=Object.assign(P,r)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const st=id=>P.ex[id]||(P.ex[id]={best:0,done:0,last:'',clean:{bpm:0,n:0},next:0});
+const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>dstr(new Date());
+const back=n=>{const d=new Date();d.setDate(d.getDate()-n);return dstr(d)};
+function streak(){const s=new Set(P.days);let i=s.has(today())?0:1,c=0;while(s.has(back(i))){c++;i++}return c}
+function markDay(){if(!P.days.includes(today()))P.days.push(today())}
+const doneToday=id=>st(id).last===today();
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function tabHTML(t){return esc(t).split('\n').map(line=>{const m=line.match(/^([GDAEB])\|(.*)$/);if(!m)return line;return m[1]+'|'+m[2].replace(/(\d+)/g,'<span class="n">$1</span>').replace(/(-+)/g,'<span class="s">$1</span>')}).join('\n')}
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,3200)}
+const recBpm=e=>st(e.id).next||e.bpm;
+
+/* ---------- metronome ---------- */
+const M={bpm:60,sub:1,on:false,ctx:null,next:0,step:0,iv:0,q:[],last:null,wl:null};
+try{const m=JSON.parse(localStorage.getItem(KEY+'-m')||'null');if(m){M.bpm=m.bpm||60;M.sub=m.sub||1}}catch(e){}
+const saveM=()=>{try{localStorage.setItem(KEY+'-m',JSON.stringify({bpm:M.bpm,sub:M.sub}))}catch(e){}};
+function ac(){if(!M.ctx){const C=window.AudioContext||window.webkitAudioContext;M.ctx=new C()}if(M.ctx.state==='suspended')M.ctx.resume();return M.ctx}
+function click(t,k){const c=M.ctx,o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.value=k===0?1760:k===1?880:660;const v=k===0?.32:k===1?.2:.09;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.05);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.06)}
+function sched(){const c=M.ctx;while(M.next<c.currentTime+.12){const n=4*M.sub,s=M.step%n,beat=Math.floor(s/M.sub),off=s%M.sub;click(M.next,off?2:beat===0?0:1);M.q.push({t:M.next,beat,off});M.next+=60/M.bpm/M.sub;M.step=(s+1)%n}}
+function drawM(){if(!M.on)return;const now=M.ctx.currentTime;while(M.q.length&&M.q[0].t<=now){const e=M.q.shift();const L=document.querySelectorAll('#lights .lt'),A=document.querySelectorAll('#lights .and');if(!e.off){L.forEach((l,i)=>l.classList.toggle('on',i===e.beat));A.forEach(a=>a.classList.remove('on'))}else{A.forEach((a,i)=>a.classList.toggle('on',i===e.beat))}}requestAnimationFrame(drawM)}
+async function mStart(){ac();M.on=true;M.step=0;M.q=[];M.next=M.ctx.currentTime+.1;sched();M.iv=setInterval(sched,25);requestAnimationFrame(drawM);paintDock();try{M.wl=await navigator.wakeLock.request('screen')}catch(e){}}
+function mStop(){M.on=false;clearInterval(M.iv);M.q=[];document.querySelectorAll('#lights .on').forEach(l=>l.classList.remove('on'));paintDock();try{M.wl&&M.wl.release();M.wl=null}catch(e){}}
+function setBpm(v,quiet){M.bpm=Math.max(40,Math.min(200,Math.round(v)));saveM();paintDock();if(!quiet)refreshRuns()}
+function paintDock(){$('#bpmn').textContent=M.bpm;$('#bpmr').value=M.bpm;$('#bpmr-v').textContent=M.bpm;
+ $('#play').innerHTML=M.on?'<svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="2" fill="currentColor"/></svg>':'<svg viewBox="0 0 20 20"><path d="M5 2.5v15l13-7.5z" fill="currentColor"/></svg>';
+ $('#play').setAttribute('aria-label',M.on?'หยุดเมโทรนอม':'เริ่มเมโทรนอม');
+ $('#subbtn').textContent='เขบ็ต 1 ชั้น (1-และ-2-และ): '+(M.sub===2?'เปิด':'ปิด');$('#subbtn').setAttribute('aria-pressed',M.sub===2);
+ document.querySelectorAll('#lights .and').forEach(a=>a.hidden=M.sub!==2)}
+$('#lights').innerHTML=[1,2,3,4].map(i=>`<span class="lt${i===1?' one':''}">${i}</span><span class="and"></span>`).join('');
+$('#play').onclick=()=>M.on?mStop():mStart();
+$('#minus').onclick=()=>setBpm(M.bpm-1);$('#plus').onclick=()=>setBpm(M.bpm+1);
+$('#bpmr').oninput=e=>setBpm(+e.target.value,true);$('#bpmr').onchange=()=>refreshRuns();
+$('#bpmv').onclick=()=>{const d=$('#dmore');d.hidden=!d.hidden;$('#bpmv').setAttribute('aria-expanded',!d.hidden)};
+$('#subbtn').onclick=()=>{M.sub=M.sub===2?1:2;saveM();paintDock();if(M.on){mStop();mStart()}};
+document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>setBpm(+b.dataset.set));
+function startAt(bpm,id){setBpm(bpm,true);M.last=id||null;if(M.on){mStop()}mStart();refreshRuns();toast('เมโทรนอม '+bpm+' BPM — ฟัง 1 ห้องก่อน แล้วเริ่มดีดตรงเสียงสูง')}
+
+/* tone for timer + tuning */
+function chime(){const c=ac(),t=c.currentTime;[784,1046,1318].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.18);g.gain.exponentialRampToValueAtTime(.3,t+i*.18+.01);g.gain.exponentialRampToValueAtTime(.0001,t+i*.18+.6);o.connect(g);g.connect(c.destination);o.start(t+i*.18);o.stop(t+i*.18+.7)})}
+function pluck(f){const c=ac(),t=c.currentTime,o=c.createOscillator(),lp=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o.frequency.value=f;lp.type='lowpass';lp.frequency.setValueAtTime(1800,t);lp.frequency.exponentialRampToValueAtTime(300,t+2);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.4,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+3);o.connect(lp);lp.connect(g);g.connect(c.destination);o.start(t);o.stop(t+3.1)}
+
+/* ---------- practice timer ---------- */
+const T={id:null,left:0,run:false,iv:0,end:0};
+function tPaint(){document.querySelectorAll('[data-clock]').forEach(el=>{const id=el.dataset.clock,e=BYID[id];const v=T.id===id?T.left:e.min*60;el.textContent=fmt(v);el.classList.toggle('end',T.id===id&&T.left<=0)});
+ document.querySelectorAll('[data-act=tgo]').forEach(b=>{b.textContent=T.id===b.dataset.id&&T.run?'พัก':(T.id===b.dataset.id&&T.left>0&&T.left<BYID[b.dataset.id].min*60?'จับเวลาต่อ':'เริ่มจับเวลา')});
+ $('#tchip').textContent=T.id&&T.run?'⏱ '+BYID[T.id].code+' '+fmt(T.left):''}
+function tTick(){T.left=(T.end-Date.now())/1000;if(T.left<=0){T.left=0;T.run=false;clearInterval(T.iv);chime();try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}toast('ครบเวลา '+BYID[T.id].name+' แล้ว กด "ทำเสร็จแล้ว" ได้เลย')}tPaint()}
+function tGo(id){if(T.id!==id){clearInterval(T.iv);T.id=id;T.left=BYID[id].min*60;T.run=false}if(T.run){T.run=false;clearInterval(T.iv)}else{if(T.left<=0)T.left=BYID[id].min*60;T.run=true;T.end=Date.now()+T.left*1000;T.iv=setInterval(tTick,250);ac()}tPaint()}
+function tReset(id){if(T.id===id){clearInterval(T.iv);T.run=false;T.left=BYID[id].min*60}tPaint()}
+
+/* ---------- exercise card ---------- */
+function runsHTML(e){const s=st(e.id),n=s.clean.bpm===M.bpm?s.clean.n:0;
+ return `<div class="runs" data-runs="${e.id}"><span>เล่นไม่ผิดติดกันที่ ${M.bpm} BPM</span><span class="dots">${[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>
+ <button class="btn ok" data-act="clean" data-id="${e.id}">รอบนี้ไม่ผิด ✓</button><button class="btn ghost" data-act="miss" data-id="${e.id}">มีผิด เริ่มนับใหม่</button></div>
+ ${s.next&&s.next>(s.best||0)?`<p class="hint">เล่นได้ 3 รอบติดที่ ${s.best} BPM แล้ว ลองเพิ่มเป็น ${s.next} BPM <button class="btn" data-act="start" data-id="${e.id}" style="margin-left:6px">ตั้ง ${s.next} BPM</button></p>`:''}`}
+function card(e){const s=st(e.id);
+ return `<article class="card ex" id="ex-${e.id}">
+ <div class="ex-h"><code>${e.code}</code><div style="display:grid;gap:6px"><h3>${e.name} <span class="en">(${e.en})</span></h3>
+ <div class="meta"><span>เวลา <b>${e.min} นาที</b></span><span>เริ่มที่ <b>${e.bpm} BPM</b></span><span>สูงสุดที่เล่นได้ <b>${s.best?s.best+' BPM':'ยังไม่มี'}</b></span>${s.done?`<span>ทำแล้ว <b>${s.done} ครั้ง</b></span>`:''}</div></div></div>
+ <p class="goal"><b>เป้าหมาย:</b> ${e.goal}</p>
+ ${e.tabs.map(t=>(t.l?`<p class="tablbl">${t.l}</p>`:'')+`<pre class="tab">${tabHTML(t.t)}</pre>`).join('')}
+ <ul class="how">${e.how.map(h=>`<li>${h}</li>`).join('')}</ul>
+ <div class="tools">
+  <div class="row"><button class="btn hot" data-act="start" data-id="${e.id}">▶ เริ่มเมโทรนอมที่ ${recBpm(e)} BPM</button></div>
+  <div class="timer"><span class="clock" data-clock="${e.id}">${fmt(e.min*60)}</span><button class="btn" data-act="tgo" data-id="${e.id}">เริ่มจับเวลา</button><button class="btn ghost" data-act="treset" data-id="${e.id}">รีเซ็ต</button></div>
+  <div data-runwrap="${e.id}">${runsHTML(e)}</div>
+ </div>
+ <div class="row">${doneToday(e.id)?'<span class="done-tag">✓ ทำแล้ววันนี้</span>':''}<button class="btn ${doneToday(e.id)?'ghost':'ok'}" data-act="done" data-id="${e.id}">${doneToday(e.id)?'ทำอีกรอบ':'ทำเสร็จแล้ว'}</button></div>
+ </article>`}
+function refreshRuns(){document.querySelectorAll('[data-runwrap]').forEach(w=>w.innerHTML=runsHTML(BYID[w.dataset.runwrap]))}
+
+/* ---------- views ---------- */
+function planFor(){if(P.sess&&P.sess.date===today())return P.sess;const lessonOk=EX.filter(e=>e.grp==='l1').every(e=>st(e.id).done>=3);P.sess={date:today(),plan:lessonOk?'dr':'l1',idx:0};save();return P.sess}
+function home(){const s=streak(),set=new Set(P.days),sess=planFor(),list=EX.filter(e=>e.grp===sess.plan),dn=list.filter(e=>doneToday(e.id)).length;
+ const frets=Array.from({length:14},(_,i)=>{const d=back(13-i);return `<div class="fr${i===13?' today':''}" title="${d}">${set.has(d)?'<span class="pearl"></span>':'<span class="ghostp"></span>'}</div>`}).join('');
+ const lbl=Array.from({length:14},(_,i)=>{const d=new Date();d.setDate(d.getDate()-(13-i));return i===13?`<span style="color:var(--led);font-weight:700">${d.getDate()}</span>`:`<span>${i%2?'':d.getDate()}</span>`}).join('');
+ return `<section class="hero"><h1>ฝึกเบสทุกวัน วันละ 20–30 นาที</h1>
+ <div class="streak"><b>${s}</b><span>วันติดต่อกัน${s?'':' — เริ่มวันแรกวันนี้'}</span></div>
+ <div><div class="board" role="img" aria-label="วันที่ซ้อมใน 14 วันล่าสุด: ${P.days.filter(d=>d>=back(13)).length} วัน"><div class="frets">${frets}</div><div class="strings"><i></i><i></i><i></i><i></i></div></div><div class="daylbl">${lbl}</div>
+ <p class="note" style="margin-top:6px">แต่ละเฟร็ตคือ 1 วัน จุดมุกคือวันที่ซ้อม (14 วันล่าสุด เฟร็ตขวาสุดคือวันนี้)</p></div>
+ <div class="row"><a class="btn hot big" href="#practice">เริ่มซ้อมวันนี้ →</a><span class="note">วันนี้: ${PLANS[sess.plan].name} · เสร็จ ${dn}/${list.length}</span></div>
+ <div class="stats"><div class="stat"><b>${P.days.length}</b><small>วันที่ซ้อมทั้งหมด</small></div><div class="stat"><b>${EX.reduce((a,e)=>a+st(e.id).done,0)}</b><small>แบบฝึกที่ทำเสร็จ</small></div><div class="stat"><b>${Math.max(0,...EX.map(e=>st(e.id).best))||'–'}</b><small>BPM สูงสุด</small></div></div>
+ </section>
+ <section><h2>BPM สูงสุดของแต่ละแบบฝึก</h2><div class="list">${EX.map(e=>{const b=st(e.id).best;return `<a class="li" href="#${e.grp==='l1'?'lesson-1':'drills'}" data-jump="ex-${e.id}"><code>${e.code}</code><div>${e.name}${doneToday(e.id)?' <span class="check">✓</span>':''}<div class="meter"><i style="width:${b?Math.round((b-40)/160*100):0}%"></i></div></div><span class="bpm${b?'':' none'}">${b?b+' BPM':'–'}</span></a>`}).join('')}</div>
+ <p class="note">กฎเพิ่มความเร็ว: เล่นได้ 3 รอบติดโดยไม่ผิด แล้วค่อยเพิ่ม 5 BPM</p></section>`}
+function practice(){const s=planFor(),list=EX.filter(e=>e.grp===s.plan);if(s.idx>=list.length)s.idx=list.length;const all=list.every(e=>doneToday(e.id));
+ return `<section><h1>ซ้อมวันนี้</h1><p class="lead">ทำตามลำดับ จับเวลาแต่ละแบบฝึก แล้วกด "ทำเสร็จแล้ว" ระบบจะพาไปข้อถัดไป</p>
+ <div class="seg" role="group" aria-label="เลือกชุดซ้อม">${Object.entries(PLANS).map(([k,v])=>`<button data-act="plan" data-plan="${k}" aria-pressed="${s.plan===k}">${v.name} <span class="en">${v.mins}</span></button>`).join('')}</div>
+ <div class="steps">${list.map((e,i)=>`<button data-act="step" data-i="${i}" ${i===s.idx?'aria-current="step"':''} class="${doneToday(e.id)?'dn':''}">${doneToday(e.id)?'✓ ':''}${e.code}</button>`).join('')}</div></section>
+ ${s.idx<list.length?card(list[s.idx])+`<div class="row"><button class="btn ghost" data-act="step" data-i="${Math.max(0,s.idx-1)}" ${s.idx===0?'disabled':''}>← ข้อก่อนหน้า</button><button class="btn ghost" data-act="step" data-i="${s.idx+1}">ข้ามไปข้อถัดไป →</button></div>`:''}
+ ${s.idx>=list.length||all?`<section class="card"><h2>${all?'ซ้อมครบแล้ววันนี้':'ถึงข้อสุดท้ายแล้ว'}</h2><p>${all?'เก่งมาก streak ตอนนี้ '+streak()+' วัน พรุ่งนี้มาซ้อมต่อนะ':'ยังมีบางข้อที่ยังไม่ได้กด "ทำเสร็จแล้ว" กดที่ตัวเลขด้านบนเพื่อกลับไปทำ'}</p>${s.plan==='l1'?'<p class="note">ซ้อมบทเรียนที่ 1 ให้ได้ 3–4 วันจนคล่อง แล้วค่อยขยับเป็น 70–80 BPM หรือเปลี่ยนไปชุดแบบฝึก A–E</p>':''}<div class="row"><a class="btn" href="#home">กลับหน้าแรก</a></div></section>`:''}`}
+function knob(p,lbl,val){const a=-135+270*p/100,r=a*Math.PI/180,x=36+22*Math.sin(r),y=36-22*Math.cos(r);
+ const arc=(p>0)?(()=>{const s=-135*Math.PI/180,sx=36+30*Math.sin(s),sy=36-30*Math.cos(s),ex=36+30*Math.sin(r),ey=36-30*Math.cos(r);return `<path d="M${sx.toFixed(1)} ${sy.toFixed(1)} A30 30 0 ${270*p/100>180?1:0} 1 ${ex.toFixed(1)} ${ey.toFixed(1)}" stroke="#ff5b45" stroke-width="3" fill="none" stroke-linecap="round"/>`})():'';
+ return `<div class="knob"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30" fill="none" stroke="#4a3830" stroke-width="3" stroke-dasharray="141 47" transform="rotate(135 36 36)"/>${arc}<circle cx="36" cy="36" r="22" fill="#2b2523" stroke="#6b5d55"/><circle cx="36" cy="36" r="16" fill="#3a322f"/><line x1="36" y1="36" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#f1e6d3" stroke-width="3" stroke-linecap="round"/></svg><b>${lbl}</b><small>${val}</small></div>`}
+function setup(){const T5=[['E','41.2'],['A','55'],['D','73.4'],['G','98']];
+ return `<section><h1>เตรียมตัว</h1><p class="lead">จูนสายและจัดท่าทางให้ถูกก่อนเริ่มซ้อมทุกครั้ง</p></section>
+ <section class="card"><h2>การจูนสาย (เบส 4 สาย)</h2><p>E – A – D – G จากสายหนาสุดไปบางสุด กดปุ่มเพื่อฟังเสียงอ้างอิง (ใช้หูฟังจะได้ยินชัดกว่าลำโพงมือถือ)</p>
+ <div class="tune">${T5.map(([n,f])=>`<button data-act="pluck" data-f="${f}"><b>${n}</b><small>${f} Hz</small></button>`).join('')}</div>
+ <ul class="how"><li>ใช้แอปจูน เช่น GuitarTuna, Fender Tune, Pano Tuner (เลือกโหมด Bass)</li><li>เสียงต่ำไป (♭) หมุนให้ตึงขึ้น / เสียงสูงไป (♯) หมุนให้หย่อนลง</li><li>จูนจากต่ำขึ้นสูงเสมอ ถ้าเกินให้คลายลงก่อนแล้วหมุนขึ้นใหม่</li><li>จูนครบแล้วเช็กทุกสายอีกรอบ</li></ul>
+ <h3>ไม่มีเครื่องจูน: เทียบเฟร็ต 5</h3><pre class="tab">${tabHTML(`G|-----0-----|  ← เทียบกับ D เฟร็ต 5
+D|-5---0-----|  ← เทียบกับ A เฟร็ต 5
+A|-5---0-----|  ← เทียบกับ E เฟร็ต 5
+E|-5---------|`)}</pre>
+ <ul class="how"><li>เฟร็ต 5 สาย E = สาย A เปล่า</li><li>เฟร็ต 5 สาย A = สาย D เปล่า</li><li>เฟร็ต 5 สาย D = สาย G เปล่า</li></ul>
+ <p class="note">เบส 5 สาย: B – E – A – D – G <button class="btn ghost" data-act="pluck" data-f="30.87" style="margin-left:6px">ฟังเสียง B</button></p></section>
+ <section class="card"><h2>ท่าทาง</h2><ul class="how"><li><b>ท่านั่ง:</b> นั่งเก้าอี้ไม่มีพนักแขน วางเบสบนต้นขาขวา คอเบสเชิดขึ้นเล็กน้อย</li><li><b>มือขวา:</b> วางนิ้วโป้งบนปิ๊กอัพ ดีดสลับนิ้วชี้/นิ้วกลาง</li><li><b>มือซ้าย:</b> หนึ่งนิ้วต่อหนึ่งเฟร็ต กดใกล้เหล็กเฟร็ต ไม่ต้องกดแรง</li></ul></section>
+ <section class="card"><h2>วิธีอ่าน Tab</h2><p>เส้นแต่ละเส้นคือสาย (บนสุด = G, ล่างสุด = E) ตัวเลขคือเฟร็ตที่ต้องกด (0 = สายเปล่า) อ่านจากซ้ายไปขวา</p></section>`}
+function gear(){return `<section><h1>อุปกรณ์ของฉัน</h1><p class="lead">ค่าตั้งต้นสำหรับเบส PJ และแอมป์หูฟัง Valeton Rushead Max Bass</p></section>
+ <section class="card"><h2>เบส PJ <span class="en">(ปิ๊กอัพ 2 ตัว, 3 ปุ่ม)</span></h2>
+ <div class="knobs">${knob(100,'VOL P','ปุ่มบน · สุด')}${knob(100,'VOL J','ปุ่มกลาง · สุด')}${knob(85,'TONE','ปุ่มล่าง · 70–100%')}</div>
+ <table class="tbl"><tr><th>ปุ่มบน</th><td>Volume ปิ๊กอัพตัวบน (P) – เสียงหนา ทุ้ม กลม</td></tr><tr><th>ปุ่มกลาง</th><td>Volume ปิ๊กอัพตัวล่าง (J) – เสียงคม ชัด</td></tr><tr><th>ปุ่มล่าง</th><td>Tone – หมุนลงทุ้ม/นุ่ม หมุนขึ้นใส/แหลม</td></tr></table>
+ <p><b>วิธีเช็ก:</b> ดีดค้างแล้วหมุนทีละปุ่ม ปุ่มที่ทำให้เสียงเบาลงคือ Volume ปุ่มที่เปลี่ยนแค่ความทุ้ม/ใสคือ Tone</p></section>
+ <section class="card"><h2>Valeton Rushead Max Bass</h2><p>ค่าแนะนำสำหรับมือใหม่ (ปุ่มเรียงจากซ้ายไปขวา) · สวิตช์ขวาสุดตั้งที่ <b>CL</b> (เสียงคลีน)</p>
+ <div class="knobs">${knob(35,'LEVEL','ความดัง 30–40%')}${knob(50,'TONE','กลาง ๆ 12 นาฬิกา')}${knob(0,'AMBIENT','ลงสุด = ปิด')}${knob(0,'MOD','ลงสุด = ปิด')}${knob(25,'GAIN','20–30%')}</div>
+ <table class="tbl"><tr><th>ไฟ 4 ดวงด้านข้าง</th><td>ระดับแบตเตอรี่</td></tr><tr><th>AMBIENT</th><td>Echo / Reverb</td></tr><tr><th>MOD</th><td>Flow / Trem / Deep</td></tr><tr><th>ช่องต่อ</th><td>PHONES (หูฟัง 3.5 มม.), AUX IN (3.5 มม.), ชาร์จด้วย micro USB ใช้งานได้ประมาณ 5 ชั่วโมง</td></tr></table>
+ <h3>ลองทีหลัง</h3><ul class="how"><li>OD + เพิ่ม GAIN = เสียงร็อก</li><li>AMBIENT แบบ REVERB 10–20% = เสียงมีมิติ</li></ul>
+ <h3>เล่นตามเพลง</h3><p>ใช้สาย AUX 3.5 มม. ตัวผู้–ตัวผู้ แบบสเตอริโอ (TRS หัวมี 2 ขีด) ต่อจากมือถือหรือโน้ตบุ๊กเข้า AUX IN ไม่ควรใช้สาย TRRS (3 ขีด) ปรับเสียงเพลงที่อุปกรณ์ และปรับเสียงเบสด้วย LEVEL</p>
+ <p>ระหว่างยังไม่มีสาย AUX: เปิดเพลงหรือเมโทรนอมจากลำโพงเบา ๆ แล้วใส่หูฟังแอมป์ข้างเดียว</p>
+ <p class="note"><b>ข้อจำกัด:</b> อัดเสียงเข้าคอมไม่ได้ ถ้าต้องการอัดให้ใช้ Audio Interface เช่น Behringer UM2, M-Audio M-Track Solo</p>
+ <p class="warn"><b>ข้อควรระวัง:</b> ห้ามบิดหรือกระแทกตัวแอมป์ขณะเสียบอยู่กับเบส และไม่ควรเปิดหูฟังดังเกินไป</p></section>`}
+function metro(){return `<section><h1>เข้าใจเมโทรนอม</h1><p class="lead">ดีดทุกครั้งที่มีเสียงคลิก ทั้งเสียงสูงและเสียงต่ำ เสียงสูงคือจังหวะที่ 1 ของห้องเพลง (1 ห้อง = 4 จังหวะ)</p></section>
+ <section class="card"><pre class="tab">${esc(`เสียง:  สูง  ต่ำ  ต่ำ  ต่ำ | สูง  ต่ำ  ต่ำ  ต่ำ
+นับ:    1    2    3    4  | 1    2    3    4
+ดีด:    ✓    ✓    ✓    ✓  | ✓    ✓    ✓    ✓`)}</pre>
+ <p class="note">ไฟบนแถบเมโทรนอมด้านล่าง: ดวงแรกสีแดง = เสียงสูง (จังหวะ 1) ดวงที่ 2–4 สีขาว = เสียงต่ำ</p>
+ <div class="row"><button class="btn hot" data-act="startbpm" data-b="60">▶ ลองฟังที่ 60 BPM</button></div></section>
+ <section class="card"><h2>ใช้เสียงสูงให้เป็นประโยชน์</h2><ul class="how"><li><b>จุดเริ่ม:</b> ฟังไป 1 ห้องก่อน แล้วค่อยเริ่มดีดตรงเสียงสูง</li><li><b>เปลี่ยนคอร์ด:</b> เปลี่ยนตรงเสียงสูงทุกครั้ง</li><li><b>เช็กตัวเอง:</b> แบบฝึก 1-2-3-4 นิ้วชี้ต้องลงตรงเสียงสูงทุกครั้ง</li></ul></section>
+ <section class="card"><h2>ขั้นต่อไป: เขบ็ต 1 ชั้น</h2><p>ดีด 2 ครั้งต่อ 1 คลิก นับ "1-และ-2-และ-3-และ-4-และ" เปิดได้จากแถบเมโทรนอม (แตะตัวเลข BPM) จะมีเสียงคลิกเบา ๆ และจุดเล็กกระพริบตรง "และ"</p>
+ <pre class="tab">${esc(`นับ:  1  และ  2  และ  3  และ  4  และ
+ดีด:  ✓   ✓   ✓   ✓   ✓   ✓   ✓   ✓`)}</pre>
+ <div class="row"><button class="btn" data-act="sub8">▶ ลองโหมดเขบ็ต 1 ชั้นที่ 60 BPM</button></div></section>`}
+function group(g,title,lead,extra){return `<section><h1>${title}</h1><p class="lead">${lead}</p></section>${EX.filter(e=>e.grp===g).map(card).join('')}${extra||''}`}
+function noaux(){return `<section><h1>สิ่งที่ทำได้ระหว่างยังไม่มีสาย AUX</h1></section><section class="card"><ol class="how">
+ <li>ฝึก<a href="#lesson-1">บทเรียนที่ 1</a>กับเมโทรนอมในเว็บนี้</li><li>ฝึกริฟฟ์ Seven Nation Army ให้คล่อง</li><li>ลองเทียบเสียง CL / OD / DIST และปุ่มบนตัวเบส (ดู<a href="#gear">อุปกรณ์ของฉัน</a>)</li><li>ฝึกหู: ฟังเพลงจริงแล้วตั้งใจฟังแค่เบส นับ 1-2-3-4 ตามกลอง</li><li>เล่นเบสโดยไม่เสียบแอมป์ เพื่อฝึกนิ้วตอนดูคลิปหรือดู Tab</li></ol>
+ <p class="note">เปิดเพลงหรือเมโทรนอมจากลำโพงเบา ๆ แล้วใส่หูฟังแอมป์ข้างเดียว</p></section>`}
+function nextv(){return `<section><h1>ขั้นต่อไป</h1><p class="lead">เมื่อบทเรียนที่ 1 และชุดแบบฝึกคล่องแล้ว</p></section>
+ <section class="card"><h2>เส้นทางต่อไป</h2><ul class="how"><li><b>จำโน้ตบนคอเบส</b> เริ่มจากสาย E และ A ใช้จุด (dot) ที่เฟร็ต 3, 5, 7, 9, 12 เป็นหมุด</li><li><b>Major / Minor scale</b> และ <b>Arpeggio</b> (1-3-5)</li><li><b>เทคนิค</b> Slide, Hammer-on, Muting</li></ul>
+ <pre class="tab">${esc(`เฟร็ต:   3   5   7   9   12
+สาย E:  G   A   B   C#  E
+สาย A:  C   D   E   F#  A`)}</pre>
+ <h3>แหล่งเรียนเพิ่ม</h3><div class="row"><a class="btn" href="https://www.youtube.com/@BassBuzz" target="_blank" rel="noopener">BassBuzz (YouTube) ↗</a><a class="btn" href="https://www.songsterr.com" target="_blank" rel="noopener">Songsterr ↗</a><a class="btn" href="https://www.ultimate-guitar.com" target="_blank" rel="noopener">Ultimate Guitar ↗</a></div></section>
+ <section class="card"><h2>ทิปส์ทั่วไป</h2><ul class="how"><li>เล่นช้าแต่ถูก ดีกว่าเร็วแต่ผิด</li><li>ซ้อมทุกวัน วันละ 20–30 นาที ได้ผลดีกว่าซ้อมนานแค่อาทิตย์ละครั้ง</li><li>หน้าที่หลักของเบสคือเล่นคู่กับกลองให้แน่น</li><li>วิธีอ่าน Tab: เส้นแต่ละเส้นคือสาย (บนสุด = G, ล่างสุด = E) ตัวเลขคือเฟร็ต (0 = สายเปล่า)</li></ul></section>
+ <section class="card"><h2>ล้างข้อมูลความคืบหน้า</h2><p class="note">ข้อมูลเก็บไว้ในเบราว์เซอร์นี้เท่านั้น ถ้าเปลี่ยนเครื่องหรือล้างข้อมูลเบราว์เซอร์ ความคืบหน้าจะหายไป</p><div class="row" id="resetrow"><button class="btn ghost" data-act="reset1">ล้างข้อมูลทั้งหมด…</button></div></section>`}
+const VIEWS={home,practice,setup,gear,metronome:metro,
+ 'lesson-1':()=>group('l1','บทเรียนที่ 1','ประมาณ 20 นาที ที่ 60 BPM',`<section class="card"><h2>ข้อควรรู้</h2><ul class="how"><li>เจ็บปลายนิ้วนิดหน่อยเป็นเรื่องปกติ</li><li class="warn">ถ้าเจ็บข้อมือให้หยุดพัก</li><li>ซ้อม 3–4 วันจนคล่องแล้วค่อยขยับเป็น 70–80 BPM</li></ul></section>`),
+ drills:()=>group('dr','ชุดแบบฝึก','ประมาณ 25 นาที ที่ 60 BPM · แบบฝึกละ 5 นาที'),
+ 'no-aux':noaux,next:nextv};
+function render(jump){let r=location.hash.slice(1);if(!VIEWS[r])r='home';$('#view').innerHTML=VIEWS[r]();
+ $('#nav').innerHTML=ROUTES.map(([k,v])=>`<a href="#${k}" ${k===r?'aria-current="page"':''}>${v}</a>`).join('');
+ const cur=$('#nav [aria-current]');cur&&cur.scrollIntoView({block:'nearest',inline:'center'});
+ tPaint();if(jump){const el=document.getElementById(jump);el&&el.scrollIntoView()}else window.scrollTo(0,0)}
+let pendingJump=null;
+window.addEventListener('hashchange',()=>{render(pendingJump);pendingJump=null});
+
+/* ---------- actions ---------- */
+document.addEventListener('click',ev=>{const j=ev.target.closest('[data-jump]');if(j)pendingJump=j.dataset.jump;
+ const b=ev.target.closest('[data-act]');if(!b)return;const id=b.dataset.id,a=b.dataset.act,e=BYID[id];
+ if(a==='start')startAt(recBpm(e),id);
+ else if(a==='startbpm'){if(M.sub!==1){M.sub=1;paintDock()}startAt(+b.dataset.b)}
+ else if(a==='sub8'){M.sub=2;saveM();startAt(60)}
+ else if(a==='tgo')tGo(id);else if(a==='treset')tReset(id);
+ else if(a==='pluck')pluck(+b.dataset.f);
+ else if(a==='clean'){const s=st(id);if(s.clean.bpm!==M.bpm)s.clean={bpm:M.bpm,n:0};s.clean.n++;
+  if(s.clean.n>=3){s.best=Math.max(s.best||0,M.bpm);s.next=Math.min(200,M.bpm+5);s.clean={bpm:M.bpm,n:0};save();toast('เล่นได้ 3 รอบติดที่ '+M.bpm+' BPM! ลองเพิ่มเป็น '+s.next+' BPM');render('ex-'+id)}
+  else{save();refreshRuns()}}
+ else if(a==='miss'){st(id).clean={bpm:M.bpm,n:0};save();refreshRuns()}
+ else if(a==='done'){const s=st(id);s.done++;s.last=today();if(M.last===id)s.best=Math.max(s.best||0,M.bpm);markDay();if(T.id===id)tReset(id);
+  const r=location.hash.slice(1);if(r==='practice'){const ps=planFor(),list=EX.filter(x=>x.grp===ps.plan);let n=list.findIndex((x,i)=>i>ps.idx&&!doneToday(x.id));if(n<0)n=list.findIndex(x=>!doneToday(x.id));ps.idx=n<0?list.length:n;save();render()}else{save();render('ex-'+id)}
+  toast('บันทึกแล้ว · streak '+streak()+' วัน')}
+ else if(a==='plan'){const s=planFor();s.plan=b.dataset.plan;s.idx=Math.max(0,EX.filter(x=>x.grp===s.plan).findIndex(x=>!doneToday(x.id)));save();render()}
+ else if(a==='step'){const s=planFor();s.idx=+b.dataset.i;save();render()}
+ else if(a==='reset1'){$('#resetrow').innerHTML='<span>ลบ streak, BPM สูงสุด และประวัติทั้งหมด ย้อนกลับไม่ได้</span><button class="btn hot" data-act="reset2">ยืนยันลบ</button><button class="btn ghost" data-act="reset0">ยกเลิก</button>'}
+ else if(a==='reset0')render('resetrow');
+ else if(a==='reset2'){P={ex:{},days:[],sess:null};save();toast('ล้างข้อมูลแล้ว');location.hash='#home';render()}
+});
+document.addEventListener('keydown',ev=>{if(ev.code==='Space'&&!ev.target.closest('button,input,a,textarea')){ev.preventDefault();M.on?mStop():mStart()}});
+paintDock();render();
+}
+</script>
+</body>
+</html>
