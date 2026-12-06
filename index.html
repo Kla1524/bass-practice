@@ -237,6 +237,15 @@ pre.tab .s{color:var(--string)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .err{color:#ffb3a6;font-size:14px}
 code{font-family:var(--f-mono)}
+.reqbtn{flex:none;display:inline-flex;align-items:center;gap:6px;background:var(--led);color:#1b0b07;border:0;border-radius:22px;padding:8px 14px 8px 12px;min-height:42px;font:700 16px var(--f-head);white-space:nowrap;box-shadow:0 0 0 0 #ff5b4588;animation:glow 2.4s ease-out infinite}
+.reqbtn svg{width:18px;height:18px}
+@keyframes glow{0%{box-shadow:0 0 0 0 #ff5b4599}70%{box-shadow:0 0 0 10px #ff5b4500}100%{box-shadow:0 0 0 0 #ff5b4500}}
+.modal{position:fixed;inset:0;z-index:60;background:#000b;display:flex;justify-content:center;align-items:flex-start;overflow:auto;padding:calc(56px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+.sheet{background:var(--wood);border:1px solid var(--line);border-radius:16px;max-width:520px;width:100%;padding:18px;display:grid;gap:12px;box-shadow:0 20px 60px #000c}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.reqline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted)}
+@media (max-width:420px){.reqbtn{padding:8px 12px;font-size:15px}.brand{font-size:0;gap:0}.brand i{width:12px;height:12px}}
+@media (prefers-reduced-motion:reduce){.reqbtn{animation:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -244,7 +253,20 @@ code{font-family:var(--f-mono)}
 <header class="top"><div class="wrap">
   <a class="brand" href="#home"><i></i>ฝึกเบส</a>
   <nav class="nav" id="nav"></nav>
+  <button class="reqbtn" data-act="req-open" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3v9.2A3 3 0 1 0 10 15V7h5V3z" fill="currentColor"/></svg>ขอเพลง</button>
 </div></header>
+<div class="modal" id="reqm" hidden role="dialog" aria-modal="true" aria-labelledby="req-h">
+ <div class="sheet">
+  <div class="row" style="justify-content:space-between"><h2 id="req-h">ขอเพลง</h2><button class="btn ghost sm" data-act="req-close" aria-label="ปิด">✕</button></div>
+  <p class="note">อยากเล่นเพลงไหน บอกมาได้เลย คำขอจะส่งไปที่หน้า GitHub ของเว็บนี้ เจ้าของเว็บจะเห็นและเพิ่มเพลงให้</p>
+  <div class="fld"><label for="r-title">ชื่อเพลง *</label><input id="r-title" maxlength="80" placeholder="เช่น ทะเลใจ" autocomplete="off"></div>
+  <div class="fld"><label for="r-artist">ศิลปิน</label><input id="r-artist" maxlength="80" placeholder="เช่น คาราบาว" autocomplete="off"></div>
+  <div class="fld"><label for="r-msg">อยากให้มีอะไร (ไม่ใส่ก็ได้)</label><textarea id="r-msg" maxlength="500" style="min-height:80px;font-family:var(--f-body)" placeholder="เช่น ขอท่อนฮุก, ขอแบบง่าย ๆ"></textarea></div>
+  <div class="row"><a class="btn hot" id="r-send" href="#" target="_blank" rel="noopener" aria-disabled="true">ส่งคำขอ ↗</a><button class="btn ghost" data-act="req-copy">คัดลอกข้อความ</button></div>
+  <p class="note">การส่งต้องเข้าสู่ระบบ GitHub (สมัครฟรี) ถ้าไม่มีบัญชี กด "คัดลอกข้อความ" แล้วส่งให้เจ้าของเว็บทางช่องทางอื่น · ระหว่างรอ ลอง <a href="#songs" data-act="req-close">ใส่คอร์ดเอง</a> ในเมนูเล่นเพลงได้เลย</p>
+  <p class="err" id="r-err"></p>
+ </div>
+</div>
 <main class="wrap" id="view"><p class="lead">กำลังโหลด…</p></main>
 
 <div class="dock" id="dock"><div class="wrap">
@@ -709,12 +731,19 @@ E|-2---------------|`,note:'ริฟฟ์ต้นฉบับ 8 โน้ต�
 ];
 /* Thai hits: we don't ship their notes (we'd only be guessing); students look up the chords and the generator writes the bass line */
 const THAI=[
- ['ทะเลใจ','คาราบาว','old'],['บัวลอย','คาราบาว','old'],['เมดอินไทยแลนด์','คาราบาว','old'],['วณิพก','คาราบาว','old'],['เสือสองเล','คาราบาว','old'],
- ['บุษบา','Modern Dog','old'],['ดาว','Paradox','old'],['ซมซาน','Loso','old'],['ความเชื่อ','Bodyslam','old'],['คิดถึง','Bodyslam','old'],
- ['เรือเล็กควรออกจากฝั่ง','Bodyslam','old'],['ยาพิษ','Bodyslam','old'],['เล่นของสูง','Big Ass','old'],['ซ่อนกลิ่น','ปาล์มมี่','old'],['ใกล้','Scrubb','old'],['ดาวหางฮัลเลย์','fellow fellow','old'],
- ['ไกลแค่ไหนคือใกล้','Getsunova','new'],['คนมีเสน่ห์','ป้าง นครินทร์','new'],['ขอใจเธอแลกเบอร์โทร','หญิงลี ศรีจุมพล','new'],['เวลาเธอยิ้ม','Polycat','new'],
- ['ลาลาลอย','The Toys','new'],['ก่อนฤดูฝน','The Toys','new'],['ทางของฝุ่น','Atom ชนกันต์','new'],['คุกกี้เสี่ยงทาย','BNK48','new'],['ฝนตกไหม','Three Man Down','new'],['ถ้าเราเจอกันอีก','Tilly Birds','new']
+ ['ทะเลใจ','คาราบาว','life'],['บัวลอย','คาราบาว','life'],['เมดอินไทยแลนด์','คาราบาว','life'],['วณิพก','คาราบาว','life'],['เสือสองเล','คาราบาว','life'],['ลุงขี้เมา','คาราบาว','life'],['มนต์เพลงคาราบาว','คาราบาว','life'],
+ ['เดือนเพ็ญ','คาราวาน','life'],['สาวนาสั่งแฟน','พุ่มพวง ดวงจันทร์','life'],['กระแซะเข้ามาซิ','พุ่มพวง ดวงจันทร์','life'],['ยาใจคนจน','ไมค์ ภิรมย์พร','life'],['คนบ้านเดียวกัน','ไหมไทย ใจตะวัน','life'],['เต่างอย','จินตหรา พูนลาภ','life'],['ขอใจเธอแลกเบอร์โทร','หญิงลี ศรีจุมพล','life'],
+ ['ก็เคยสัญญา','อัสนี-วสันต์','old'],['ต้องมีสักวัน','เบิร์ด ธงไชย','old'],['ฝากฟ้าทะเลฝัน','เบิร์ด ธงไชย','old'],['ภูมิแพ้กรุงเทพ','เบิร์ด ธงไชย','old'],['คู่กัด','เบิร์ด ธงไชย','old'],['รักปอนปอน','ไมโคร','old'],
+ ['บุษบา','Modern Dog','old'],['ก่อน','Modern Dog','old'],['ดาว','Paradox','old'],['ซมซาน','Loso','old'],['ใจสั่งมา','Loso','old'],
+ ['ความเชื่อ','Bodyslam','old'],['คิดถึง','Bodyslam','old'],['เรือเล็กควรออกจากฝั่ง','Bodyslam','old'],['ยาพิษ','Bodyslam','old'],['แสงสุดท้าย','Bodyslam','old'],['งมงาย','Bodyslam','old'],['ชีวิตยังคงสวยงาม','Bodyslam','old'],
+ ['เล่นของสูง','Big Ass','old'],['ข้าน้อยสมควรตาย','Big Ass','old'],['ขอบคุณที่รักกัน','Potato','old'],['ยังรักกันอยู่ไหม','Labanoon','old'],['นาทีที่ยิ่งใหญ่','Labanoon','old'],
+ ['ซ่อนกลิ่น','ปาล์มมี่','old'],['ใกล้','Scrubb','old'],['ดาวหางฮัลเลย์','fellow fellow','old'],
+ ['ไกลแค่ไหนคือใกล้','Getsunova','new'],['คนมีเสน่ห์','ป้าง นครินทร์','new'],['เวลาเธอยิ้ม','Polycat','new'],['ดีใจด้วยนะ','Stamp','new'],['ไม่บอกเธอ','Bedroom Audio','new'],
+ ['ลาลาลอย','The Toys','new'],['ก่อนฤดูฝน','The Toys','new'],['ทางของฝุ่น','Atom ชนกันต์','new'],['Good Morning Teacher','Atom ชนกันต์','new'],['ลมหนาวและเธอ','Bowkylion','new'],
+ ['คุกกี้เสี่ยงทาย','BNK48','new'],['ฝนตกไหม','Three Man Down','new'],['ถ้าเราเจอกันอีก','Tilly Birds','new'],['เพื่อนเล่น ไม่เล่นเพื่อน','Tilly Birds','new']
 ];
+const ERA={life:'ลูกทุ่ง / เพื่อชีวิต',old:'เพลงเก่า',new:'เพลงใหม่'};
+const REPO='https://github.com/Kla1524/bass-practice';
 const songById=id=>SONGS.find(s=>s.id===id)||P.songs.find(s=>s.id===id);
 const STYLES=[['r4','โน้ตตัวต้น'],['r8','เขบ็ต 1 ชั้น'],['r5','Root–5th'],['r58','Root–5th–Octave']];
 
@@ -782,7 +811,7 @@ function spPaint(){const b=$('#sp-btn');if(b){b.textContent=SPL.on?'■ หย�
 let songFilter='all',form=null;
 const ytLink=(q,label)=>`<a class="btn ghost sm" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener">${label||'YouTube'} ↗</a>`;
 const chordLink=q=>`<a class="btn ghost sm" href="https://www.google.com/search?q=${encodeURIComponent('คอร์ด '+q)}" target="_blank" rel="noopener">หาคอร์ด ↗</a>`;
-function songRow(sg){return `<div class="sg"><div class="t"><b>${esc(sg.title)}</b><small>${esc(sg.artist||'')} · ${+sg.bpm} BPM · ${sg.lvl>1?'ปานกลาง':'ง่าย'}${sg.tag==='riff'?' · ริฟฟ์ต้นฉบับ':''}</small></div><a class="btn sm" href="#song-${esc(sg.id)}">▶ เล่น</a></div>`}
+function songRow(sg){return `<div class="sg" data-q="${esc((sg.title+' '+(sg.artist||'')).toLowerCase())}"><div class="t"><b>${esc(sg.title)}</b><small>${esc(sg.artist||'')} · ${+sg.bpm} BPM · ${sg.lvl>1?'ปานกลาง':'ง่าย'}${sg.tag==='riff'?' · ริฟฟ์ต้นฉบับ':''}</small></div><a class="btn sm" href="#song-${esc(sg.id)}">▶ เล่น</a></div>`}
 function formHTML(){const f=form;const {list,bad}=parseChords(f.chords,+f.beats||4);const prev=list.length?tabFrom(songRes({chords:f.chords,beats:+f.beats||4},f.style),2):'';
  return `<section class="card" id="songform"><h2>${f.editId?'แก้ไขเพลง':'เพิ่มเพลงของฉัน'}</h2>
  <p class="note">หาคอร์ดเพลงจากเว็บคอร์ด แล้วพิมพ์ทางคอร์ดลงมา เว็บจะสร้างไลน์เบส (โน้ตตัวต้นตามคอร์ด) และเล่นตามได้ทันที</p>
@@ -797,16 +826,17 @@ function formHTML(){const f=form;const {list,bad}=parseChords(f.chords,+f.beats|
  <div class="row"><button class="btn hot" data-act="my-save">บันทึกแล้วเล่นเลย</button><button class="btn ghost" data-act="my-cancel">ยกเลิก</button><span class="err" id="f-err"></span></div></section>`}
 function songsView(){const F=[['all','ทั้งหมด'],['riff','ริฟฟ์ดัง'],['intl','เพลงสากล'],['prog','ทางคอร์ดฝึก'],['thai','เพลงไทย'],['my','เพลงของฉัน']];
  const show=k=>songFilter==='all'||songFilter===k;const grp=(k,title,sub)=>{const L=SONGS.filter(s=>s.tag===k);return show(k)&&L.length?`<section><h2>${title}</h2>${sub?`<p class="note">${sub}</p>`:''}<div class="songs">${L.map(songRow).join('')}</div></section>`:''};
- const thaiRow=([t,a,era])=>`<div class="sg"><div class="t"><b>${t}</b><small>${a} · ${era==='old'?'เพลงเก่า':'เพลงใหม่'}</small></div><div class="row" style="justify-content:flex-end;gap:6px">${chordLink(t+' '+a)}${ytLink(t+' '+a)}<button class="btn sm" data-act="thai-add" data-t="${t}" data-a="${a}">ใส่คอร์ด</button></div></div>`;
+ const thaiRow=([t,a,era])=>`<div class="sg" data-q="${esc((t+' '+a).toLowerCase())}"><div class="t"><b>${t}</b><small>${a} · ${ERA[era]}</small></div><div class="row" style="justify-content:flex-end;gap:6px">${chordLink(t+' '+a)}${ytLink(t+' '+a)}<button class="btn sm" data-act="thai-add" data-t="${t}" data-a="${a}">ใส่คอร์ด</button></div></div>`;
  return `<section><h1>เล่นเพลง</h1><p class="lead">เลือกเพลง กด ▶ แล้วเล่นตามไฟที่ขึ้นบนคอเบส มีเสียงเบสตัวอย่างและเมโทรนอมเล่นไปพร้อมกัน</p>
- <div class="seg2" role="group" aria-label="กรองเพลง">${F.map(([k,v])=>`<button class="chip" data-act="sfilter" data-k="${k}" aria-pressed="${songFilter===k}">${v}</button>`).join('')}</div></section>
+ <div class="fld"><label for="s-q">ค้นหาเพลงหรือศิลปิน</label><input id="s-q" type="search" placeholder="เช่น Bodyslam, ทะเลใจ" autocomplete="off"></div>
+ <div class="seg2" role="group" aria-label="กรองเพลง">${F.map(([k,v])=>`<button class="chip" data-act="sfilter" data-k="${k}" aria-pressed="${songFilter===k}">${v}</button>`).join('')}</div>
+ <p class="reqline" id="s-none">ไม่เจอเพลงที่อยากเล่น? <button class="btn sm hot" data-act="req-open">ขอเพลง</button></p></section>
  ${form&&show('my')?formHTML():''}
  ${grp('riff','ริฟฟ์ดังที่มือใหม่เล่นได้','โน้ตตามริฟฟ์ต้นฉบับ')}
  ${grp('intl','เพลงสากลฮิต','ไลน์เบสแบบง่ายตามคอร์ดของเพลง เล่นเข้ากับเพลงจริงได้')}
  ${grp('prog','ทางคอร์ดยอดฮิต','รู้ทางคอร์ดพวกนี้แล้ว จะเล่นตามเพลงไทยและสากลได้อีกมาก')}
  ${show('thai')?`<section><h2>เพลงไทยยอดฮิต</h2><p class="note">เพลงไทยใช้วิธี "หาคอร์ด → ใส่คอร์ด → เว็บสร้างไลน์เบสให้" เพราะเว็บนี้ไม่เดาโน้ตเพลงไทยเอง จะได้ไม่สอนผิด กด "ใส่คอร์ด" แล้ววางทางคอร์ดท่อนที่ชอบ (เช่นท่อนฮุก) ลงไป</p>
-  <h3>เพลงเก่า</h3><div class="songs">${THAI.filter(x=>x[2]==='old').map(thaiRow).join('')}</div>
-  <h3>เพลงใหม่</h3><div class="songs">${THAI.filter(x=>x[2]==='new').map(thaiRow).join('')}</div></section>`:''}
+  ${Object.entries(ERA).map(([k,v])=>`<h3>${v} <span class="en">${THAI.filter(x=>x[2]===k).length} เพลง</span></h3><div class="songs">${THAI.filter(x=>x[2]===k).map(thaiRow).join('')}</div>`).join('')}</section>`:''}
  ${show('my')?`<section><h2>เพลงของฉัน</h2>${P.songs.length?`<div class="songs">${P.songs.map(songRow).join('')}</div>`:'<p class="note">ยังไม่มีเพลง เพิ่มเพลงที่ชอบได้เลย ใส่แค่ชื่อเพลงกับทางคอร์ด</p>'}${form?'':'<div class="row"><button class="btn" data-act="my-new">+ เพิ่มเพลงของฉัน</button></div>'}<p class="note">เพลงของฉันเก็บไว้ในเครื่องนี้เท่านั้น</p></section>`:''}`}
 function songView(id){const sg=songById(id);if(!sg)return `<section><h1>ไม่พบเพลงนี้</h1><div class="row"><a class="btn" href="#songs">← เพลงทั้งหมด</a></div></section>`;
  if(SPL.id!==id&&SPL.on)spStop();SPL.id=id;const style=styleOf(sg),r=songRes(sg,style),chordSong=!sg.notes&&!sg.tab;
@@ -952,6 +982,10 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');i
  else if(a==='pluck')pluck(+b.dataset.f);
  else if(a==='go')goPractice(id);
  else if(a==='sp-play'){SPL.on?spStop():spStart()}
+ else if(a==='req-open'){const q=$('#s-q');if(q&&q.value.trim()&&!$('#r-title').value)$('#r-title').value=q.value.trim();reqOpen()}
+ else if(a==='req-close')reqClose();
+ else if(a==='req-copy'){const r=reqText();if(!r.t){$('#r-err').textContent='ใส่ชื่อเพลงก่อน';return}const txt=r.title+'\n'+r.body;
+  navigator.clipboard.writeText(txt).then(()=>toast('คัดลอกแล้ว')).catch(()=>{$('#r-msg').value=txt;$('#r-msg').select();toast('เลือกข้อความไว้แล้ว กดคัดลอกเองได้เลย')})}
  else if(a==='sp-opt'||a==='sp-speed'||a==='sp-style'){const was=SPL.on,sg=songById(SPL.id);if(was)spStop();
   if(a==='sp-opt')SPL.opt[b.dataset.k]=!SPL.opt[b.dataset.k];else if(a==='sp-speed')SPL.speed=+b.dataset.v;else if(sg)SPL.style[sg.id]=b.dataset.v;
   saveSP();render(null,true);if(was)spStart()}
@@ -986,6 +1020,20 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');i
  else if(a==='reset0')render(null,true);
  else if(a==='reset2'){P={ex:{},days:[],log:{},start:{},sess:null};save();toast('ล้างข้อมูลแล้ว');location.hash='#home';render()}
 });
+/* song request dialog: builds a prefilled GitHub issue link */
+let reqBack=null;
+const reqText=()=>{const t=$('#r-title').value.trim(),a=$('#r-artist').value.trim(),m=$('#r-msg').value.trim();return {t,a,m,title:'[ขอเพลง] '+t+(a?' – '+a:''),body:'ชื่อเพลง: '+t+'\nศิลปิน: '+(a||'-')+'\n\n'+(m||'')+'\n\n(ส่งจากเว็บฝึกเบสทุกวัน)'}};
+function reqUpdate(){const r=reqText(),s=$('#r-send');if(r.t){s.href=REPO+'/issues/new?title='+encodeURIComponent(r.title)+'&body='+encodeURIComponent(r.body);s.setAttribute('aria-disabled','false')}else{s.href='#';s.setAttribute('aria-disabled','true')}}
+function reqOpen(){reqBack=document.activeElement;$('#reqm').hidden=false;$('#r-err').textContent='';reqUpdate();setTimeout(()=>$('#r-title').focus(),30)}
+function reqClose(){$('#reqm').hidden=true;try{reqBack&&reqBack.focus()}catch(e){}}
+$('#reqm').addEventListener('click',ev=>{if(ev.target.id==='reqm')reqClose()});
+$('#r-send').addEventListener('click',()=>{const r=reqText();if(!r.t)return;P.reqs=(P.reqs||[]).concat({t:r.t,a:r.a,d:today()}).slice(-50);save();toast('เปิดหน้า GitHub แล้ว กด "Submit new issue" เพื่อส่ง');setTimeout(reqClose,300)});
+document.addEventListener('input',ev=>{const id=ev.target.id;if(id==='r-title'||id==='r-artist'||id==='r-msg')reqUpdate();
+ if(id==='s-q'){const q=ev.target.value.trim().toLowerCase();let shown=0;document.querySelectorAll('.sg[data-q]').forEach(r=>{const ok=!q||r.dataset.q.includes(q);r.hidden=!ok;if(ok)shown++});
+  document.querySelectorAll('main .songs').forEach(g=>{const any=[...g.children].some(c=>!c.hidden);g.hidden=!any;const h=g.previousElementSibling;if(h&&h.tagName==='H3')h.hidden=!any});
+  const n=$('#s-none');if(n)n.firstChild.textContent=q&&!shown?'ไม่เจอ "'+ev.target.value.trim()+'" ในรายการ ':'ไม่เจอเพลงที่อยากเล่น? '}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('#reqm').hidden)reqClose()});
+
 /* song form: keep typed values and refresh the bass line preview */
 document.addEventListener('input',ev=>{const t=ev.target;if(!form||!t.id||!t.id.startsWith('f-'))return;const k={'f-title':'title','f-artist':'artist','f-bpm':'bpm','f-beats':'beats','f-chords':'chords','f-style':'style'}[t.id];if(!k)return;form[k]=t.value;
  if(k==='chords'||k==='beats'||k==='style'){const {list,bad}=parseChords(form.chords,+form.beats||4);const p=$('#f-prev');if(p)p.innerHTML=(list.length?'<p class="lbl">ตัวอย่างไลน์เบส</p>'+tabFrom(songRes({chords:form.chords,beats:+form.beats||4},form.style),2):'')+(bad.length?`<p class="err">อ่านคอร์ดนี้ไม่ออก: ${bad.map(esc).join(', ')}</p>`:'')}});
